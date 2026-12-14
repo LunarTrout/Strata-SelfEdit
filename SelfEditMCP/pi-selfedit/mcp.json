@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "strata-selfedit": {
+      "command": "C:\\Users\\epicc/Desktop/StrataPortable/Strata/runtime/bin/python/python.exe",
+      "args": [
+        "C:\\Users\\epicc/Desktop/StrataPortable/SelfEditMCP/server.py"
+      ],
+      "exposure": "direct",
+      "description": "Read before trials: C:/Users/epicc/Desktop/StrataPortable/SelfEditMCP/EVALUATION.md",
+      "env": {
+        "STRATA_TRIAL_SERVER": "http://127.0.0.1:8083",
+        "STRATA_TRIAL_MODEL": "qwen4-35b-a3b-q4km"
+      }
+    }
+  }
+}

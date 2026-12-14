@@ -1,0 +1,191 @@
+{
+ "name": "time-paired-m8",
+ "source": "bench/bbeh-hard.json (BIG-Bench Extra Hard, arXiv 2502.19187v2), word_sorting-0 verbatim",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 98304
+ },
+ "groups": [
+  {
+   "id": "sort-g0",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-0-copy-0",
+     "case_key": "time_arithmetic-0-copy-0",
+     "measurement_tag": "timem8-0",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 10 years to construct. They ended construction in September 25, 2016. What year did construction start? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Sophia was born on 2020-Jun-28 and Jack was born on 2022-Sep-28. Jack is M months younger than Sophia. Compute M.  You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, the tower took exactly 21 years to construct. They started construction in 28-07-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X + 3, Y' = Y - 22, and Z' = Z - 2025.\n\nUse these values to solve Question4.\n\nQuestion4: Jason, Emma, Joe, Bob, Dan have their exams at the following date/times( separated by ;): on September 23, 1996 at 23:26 (24hr); on 19-09-1997 at 19:42 (24hr); on 21 Aug, 2050 at 19:51 (24hr); on 18-09-1822 at 09:19 PM; and on 21 August, 2050 at 03:55:05 PM respectively. Find the persons whose exams are strictly before the cut off date/time of X'-Y'-Z' 18:49:42 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[bob, emma, jason]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g1",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-0-copy-1",
+     "case_key": "time_arithmetic-0-copy-1",
+     "measurement_tag": "timem8-1",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 10 years to construct. They ended construction in September 25, 2016. What year did construction start? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Sophia was born on 2020-Jun-28 and Jack was born on 2022-Sep-28. Jack is M months younger than Sophia. Compute M.  You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, the tower took exactly 21 years to construct. They started construction in 28-07-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X + 3, Y' = Y - 22, and Z' = Z - 2025.\n\nUse these values to solve Question4.\n\nQuestion4: Jason, Emma, Joe, Bob, Dan have their exams at the following date/times( separated by ;): on September 23, 1996 at 23:26 (24hr); on 19-09-1997 at 19:42 (24hr); on 21 Aug, 2050 at 19:51 (24hr); on 18-09-1822 at 09:19 PM; and on 21 August, 2050 at 03:55:05 PM respectively. Find the persons whose exams are strictly before the cut off date/time of X'-Y'-Z' 18:49:42 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[bob, emma, jason]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g2",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-0-copy-2",
+     "case_key": "time_arithmetic-0-copy-2",
+     "measurement_tag": "timem8-2",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 10 years to construct. They ended construction in September 25, 2016. What year did construction start? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Sophia was born on 2020-Jun-28 and Jack was born on 2022-Sep-28. Jack is M months younger than Sophia. Compute M.  You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, the tower took exactly 21 years to construct. They started construction in 28-07-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X + 3, Y' = Y - 22, and Z' = Z - 2025.\n\nUse these values to solve Question4.\n\nQuestion4: Jason, Emma, Joe, Bob, Dan have their exams at the following date/times( separated by ;): on September 23, 1996 at 23:26 (24hr); on 19-09-1997 at 19:42 (24hr); on 21 Aug, 2050 at 19:51 (24hr); on 18-09-1822 at 09:19 PM; and on 21 August, 2050 at 03:55:05 PM respectively. Find the persons whose exams are strictly before the cut off date/time of X'-Y'-Z' 18:49:42 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[bob, emma, jason]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g3",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-0-copy-3",
+     "case_key": "time_arithmetic-0-copy-3",
+     "measurement_tag": "timem8-3",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 10 years to construct. They ended construction in September 25, 2016. What year did construction start? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Sophia was born on 2020-Jun-28 and Jack was born on 2022-Sep-28. Jack is M months younger than Sophia. Compute M.  You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, the tower took exactly 21 years to construct. They started construction in 28-07-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X + 3, Y' = Y - 22, and Z' = Z - 2025.\n\nUse these values to solve Question4.\n\nQuestion4: Jason, Emma, Joe, Bob, Dan have their exams at the following date/times( separated by ;): on September 23, 1996 at 23:26 (24hr); on 19-09-1997 at 19:42 (24hr); on 21 Aug, 2050 at 19:51 (24hr); on 18-09-1822 at 09:19 PM; and on 21 August, 2050 at 03:55:05 PM respectively. Find the persons whose exams are strictly before the cut off date/time of X'-Y'-Z' 18:49:42 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[bob, emma, jason]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g4",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-0-copy-4",
+     "case_key": "time_arithmetic-0-copy-4",
+     "measurement_tag": "timem8-4",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 10 years to construct. They ended construction in September 25, 2016. What year did construction start? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Sophia was born on 2020-Jun-28 and Jack was born on 2022-Sep-28. Jack is M months younger than Sophia. Compute M.  You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, the tower took exactly 21 years to construct. They started construction in 28-07-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X + 3, Y' = Y - 22, and Z' = Z - 2025.\n\nUse these values to solve Question4.\n\nQuestion4: Jason, Emma, Joe, Bob, Dan have their exams at the following date/times( separated by ;): on September 23, 1996 at 23:26 (24hr); on 19-09-1997 at 19:42 (24hr); on 21 Aug, 2050 at 19:51 (24hr); on 18-09-1822 at 09:19 PM; and on 21 August, 2050 at 03:55:05 PM respectively. Find the persons whose exams are strictly before the cut off date/time of X'-Y'-Z' 18:49:42 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[bob, emma, jason]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g5",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-0-copy-5",
+     "case_key": "time_arithmetic-0-copy-5",
+     "measurement_tag": "timem8-5",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 10 years to construct. They ended construction in September 25, 2016. What year did construction start? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Sophia was born on 2020-Jun-28 and Jack was born on 2022-Sep-28. Jack is M months younger than Sophia. Compute M.  You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, the tower took exactly 21 years to construct. They started construction in 28-07-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X + 3, Y' = Y - 22, and Z' = Z - 2025.\n\nUse these values to solve Question4.\n\nQuestion4: Jason, Emma, Joe, Bob, Dan have their exams at the following date/times( separated by ;): on September 23, 1996 at 23:26 (24hr); on 19-09-1997 at 19:42 (24hr); on 21 Aug, 2050 at 19:51 (24hr); on 18-09-1822 at 09:19 PM; and on 21 August, 2050 at 03:55:05 PM respectively. Find the persons whose exams are strictly before the cut off date/time of X'-Y'-Z' 18:49:42 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[bob, emma, jason]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  }
+ ]
+}

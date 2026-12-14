@@ -1,0 +1,118 @@
+{
+ "name": "cand-time1-screen",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 116768
+ },
+ "groups": [
+  {
+   "id": "mixed",
+   "defaults": {
+    "driver": {
+     "id": "pi_workspace",
+     "version": "1"
+    }
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-r0",
+     "task": "bbeh_time_arithmetic",
+     "input": {
+      "prompt": "Let the answer to Question1 be X, Y, Z.\n\nQuestion1: The average time taken to clean a car is 57 minutes and 34 seconds. Calculate the time taken to clean 18 cars at the same rate. Your answer should be the value of X, Y, and Z, respectively (for example, 2, 5, 10).\n\nLet X' = X - 15, Y' = Y - 16, and Z' = Z - 2.\n\nLet the answer to Question2 be P, R, Q.\n\nQuestion2: It took runner1 X':Y':Z', runner2 2:10:40, and runner3 0:50:10 hours:minutes:seconds to finish the race. If on average, it took the three runners H:M:S to finish the rance, report the values of H, M and S. Your answer should be the hours, minutes, and seconds, respectively, without the units (for example, 1, 58, 10).\n\nLet P' = P + 1990, R' = R - 38, and Q' = Q + 16.\n\nUse these values to answer Question3.\n\nQuestion3: If the date for today in yyyy-mm-dd format is P'-R'-Q', what was the date 6 days ago in the same format? If the question cannot be answered, reply \"unanswerable\". Use the date format in the question to answer the question.",
+      "fresh_replay": true
+     },
+     "max_tokens": 8192,
+     "oracle": {
+      "answer": "unanswerable"
+     },
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "time_arithmetic-1"
+     },
+     "held_out": false,
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": false
+    },
+    {
+     "id": "time_arithmetic-r1",
+     "task": "bbeh_time_arithmetic",
+     "input": {
+      "prompt": "Let the answer to Question1 be X, Y, Z.\n\nQuestion1: The average time taken to clean a car is 57 minutes and 34 seconds. Calculate the time taken to clean 18 cars at the same rate. Your answer should be the value of X, Y, and Z, respectively (for example, 2, 5, 10).\n\nLet X' = X - 15, Y' = Y - 16, and Z' = Z - 2.\n\nLet the answer to Question2 be P, R, Q.\n\nQuestion2: It took runner1 X':Y':Z', runner2 2:10:40, and runner3 0:50:10 hours:minutes:seconds to finish the race. If on average, it took the three runners H:M:S to finish the rance, report the values of H, M and S. Your answer should be the hours, minutes, and seconds, respectively, without the units (for example, 1, 58, 10).\n\nLet P' = P + 1990, R' = R - 38, and Q' = Q + 16.\n\nUse these values to answer Question3.\n\nQuestion3: If the date for today in yyyy-mm-dd format is P'-R'-Q', what was the date 6 days ago in the same format? If the question cannot be answered, reply \"unanswerable\". Use the date format in the question to answer the question.",
+      "fresh_replay": true
+     },
+     "max_tokens": 8192,
+     "oracle": {
+      "answer": "unanswerable"
+     },
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "time_arithmetic-1"
+     },
+     "held_out": false,
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": false
+    },
+    {
+     "id": "cross-task-regression",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "05f2a901",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/05f2a901.json"
+     },
+     "driver": {
+      "id": "pi_workspace",
+      "version": "1"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 05f2a901. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0,0,0,0],[0,2,2,0,0,0,0,0,0,0],[0,2,2,0,0,0,0,0,0,0],[2,2,2,0,0,0,0,0,0,0],[0,2,2,0,0,0,8,8,0,0],[0,0,0,0,0,0,8,8,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]],\"output\":[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,2,2,0,0,0,0],[0,0,0,0,2,2,0,0,0,0],[0,0,0,2,2,2,0,0,0,0],[0,0,0,0,2,2,8,8,0,0],[0,0,0,0,0,0,8,8,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]]},{\"input\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,2,2,2,0,0,0,0,0],[2,2,0,2,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,8,8,0,0,0,0],[0,0,0,8,8,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]],\"output\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,2,2,2,0,0,0,0,0],[2,2,0,2,0,0,0,0,0],[0,0,0,8,8,0,0,0,0],[0,0,0,8,8,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]]},{\"input\":[[0,0,0,0,0,0,0,0,0,0],[0,0,0,8,8,0,0,0,0,0],[0,0,0,8,8,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,2,2,2,0,0,0,0],[0,2,2,2,2,2,0,0,0,0],[0,0,2,2,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]],\"output\":[[0,0,0,0,0,0,0,0,0,0],[0,0,0,8,8,0,0,0,0,0],[0,0,0,8,8,0,0,0,0,0],[0,0,0,2,2,2,0,0,0,0],[0,2,2,2,2,2,0,0,0,0],[0,0,2,2,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]]}],\"test\":[{\"input\":[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,2,0,0,0,0],[0,0,0,0,0,2,2,0,0,0],[0,8,8,0,0,2,2,0,0,0],[0,8,8,0,0,0,2,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 2, 0, 0, 0, 0, 0, 0], [0, 0, 0, 2, 2, 0, 0, 0, 0, 0], [0, 8, 8, 2, 2, 0, 0, 0, 0, 0], [0, 8, 8, 0, 2, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]]\n"
+     },
+     "regression": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,617 @@
+#include "strata/core/projection_diagnostic.hpp"
+#include "strata/core/geometry.hpp"
+
+#include <cuda_runtime.h>
+#include <cuda_fp16.h>
+#include <algorithm>
+#include <cmath>
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
+#include <vector>
+
+namespace strata::projection_diagnostic {
+namespace {
+
+struct Target {
+    std::string operation;
+    int64_t layer = -1;
+    int64_t position = -1;
+    std::string prefix;
+    std::vector<float> donor;
+    std::vector<float> left;
+    std::vector<float> right;
+    bool seen = false;
+};
+
+std::vector<Target> targets;
+
+std::vector<float> read_vector(const std::string& path, size_t max_values) {
+    std::ifstream file(path, std::ios::binary | std::ios::ate);
+    const auto size = static_cast<std::streamoff>(file.tellg());
+    if (size <= 0 || size > static_cast<std::streamoff>(max_values * sizeof(float)) ||
+        size % sizeof(float) != 0) throw std::runtime_error("Invalid diagnostic vector size.");
+    std::vector<float> values(static_cast<size_t>(size) / sizeof(float));
+    file.seekg(0);
+    if (!file.read(reinterpret_cast<char*>(values.data()), size) ||
+        !std::all_of(values.begin(), values.end(), [](float x) { return std::isfinite(x); })) {
+        throw std::runtime_error("Cannot read a finite diagnostic vector.");
+    }
+    return values;
+}
+
+void check(cudaError_t result) {
+    if (result != cudaSuccess) throw std::runtime_error(cudaGetErrorString(result));
+}
+
+void synchronize(void* stream_ptr) {
+    auto stream = reinterpret_cast<cudaStream_t>(stream_ptr);
+    cudaStreamCaptureStatus capture = cudaStreamCaptureStatusNone;
+    check(cudaStreamIsCapturing(stream, &capture));
+    if (capture != cudaStreamCaptureStatusNone)
+        throw std::runtime_error("Projection diagnostic requires uncaptured prefill.");
+    check(cudaStreamSynchronize(stream));
+}
+
+template <class T>
+std::vector<T> read_device(const T* values, int64_t width) {
+    std::vector<T> host(static_cast<size_t>(width));
+    check(cudaMemcpy(host.data(), values, host.size() * sizeof(T), cudaMemcpyDeviceToHost));
+    return host;
+}
+
+template <class T>
+void save(const std::string& path, const std::vector<T>& values) {
+    std::ofstream file(path, std::ios::binary);
+    if (!file.write(reinterpret_cast<const char*>(values.data()), values.size() * sizeof(T)))
+        throw std::runtime_error("Cannot write projection diagnostic artifact.");
+}
+
+void write_output(Target& target, float* ptr, const std::vector<float>& values) {
+    if (!std::all_of(values.begin(), values.end(), [](float x) { return std::isfinite(x); }))
+        throw std::runtime_error("Nonfinite diagnostic patch.");
+    check(cudaMemcpy(ptr, values.data(), values.size() * sizeof(float), cudaMemcpyHostToDevice));
+    save(target.prefix + ".after.f32", values);
+}
+
+float decode_half(uint16_t bits) {
+    const int exponent = (bits >> 10) & 31;
+    const int fraction = bits & 1023;
+    if (exponent == 31) throw std::runtime_error("Nonfinite projection input.");
+    const float magnitude = exponent == 0 ? std::ldexp(float(fraction), -24)
+                                         : std::ldexp(float(1024 + fraction), exponent - 25);
+    return bits & 0x8000 ? -magnitude : magnitude;
+}
+
+}  // namespace
+
+Request::~Request() { targets.clear(); }
+
+bool Request::begin(const std::string& manifest, std::string& error) {
+    std::ifstream file(manifest);
+    std::string line;
+    try {
+        while (std::getline(file, line)) {
+            if (line.empty()) continue;
+            Target target;
+            std::string edit, left_path, right_path, trailing;
+            std::istringstream row(line);
+            if (!(row >> target.operation >> target.layer >> target.position >> target.prefix >> edit) ||
+                target.layer < 0 || target.position < 0 || targets.size() >= 32)
+                throw std::runtime_error("Invalid diagnostic row or more than 32 targets.");
+            if (std::any_of(targets.begin(), targets.end(), [&](const Target& old) {
+                return old.prefix == target.prefix ||
+                       (old.operation == target.operation && old.layer == target.layer && old.position == target.position);
+            })) throw std::runtime_error("Duplicate diagnostic target or artifact prefix.");
+            const bool projection = target.operation == "qsa_output" || target.operation == "ssm_output" ||
+                                    target.operation == "qsa_query" || target.operation == "qsa_key" ||
+                                    target.operation == "qsa_value" || target.operation == "gdn_qkv" ||
+                                    target.operation == "gdn_gate" || target.operation == "moe_shared_output";
+            if (edit == "rank1") {
+                if (!projection || !(row >> left_path >> right_path))
+                    throw std::runtime_error("Rank-one requires a projection and both factor files.");
+                target.left = read_vector(left_path, 65536);
+                target.right = read_vector(right_path, 65536);
+            } else if (edit != "-") {
+                if (target.operation == "moe_route") throw std::runtime_error("Selected routes are read-only. Patch router logits.");
+                target.donor = read_vector(edit, 1 << 22);
+            }
+            if (row >> trailing) throw std::runtime_error("Unexpected diagnostic row field.");
+            targets.push_back(std::move(target));
+        }
+        if (targets.empty()) throw std::runtime_error("Missing or empty diagnostic manifest.");
+    } catch (const std::exception& exc) {
+        targets.clear();
+        error = exc.what();
+        return false;
+    }
+    return true;
+}
+
+bool Request::complete() const {
+    return !targets.empty() && std::all_of(targets.begin(), targets.end(), [](const Target& t) { return t.seen; });
+}
+
+void observe(const char* operation, int64_t layer, int64_t first_position, int64_t count,
+             const uint16_t* input, int64_t input_width, int64_t input_stride,
+             float* output, int64_t output_width, void* stream) {
+    for (auto& target : targets) {
+        if (target.layer != layer || target.operation != operation) continue;
+        const auto row = target.position - first_position;
+        if (row < 0 || row >= count) continue;
+        const auto out_width = static_cast<size_t>(output_width);
+        if (target.seen || input_stride < input_width || !input || !output ||
+            (!target.donor.empty() && target.donor.size() != out_width) ||
+            (!target.left.empty() && (target.left.size() != out_width ||
+                                      target.right.size() != static_cast<size_t>(input_width))))
+            throw std::runtime_error("Incompatible or duplicated projection diagnostic target.");
+        synchronize(stream);
+        const auto x = read_device(input + row * input_stride, input_width);
+        float* destination = output + row * output_width;
+        const auto y = read_device(destination, output_width);
+        save(target.prefix + ".input.u16", x);
+        save(target.prefix + ".before.f32", y);
+        if (!target.donor.empty()) write_output(target, destination, target.donor);
+        if (!target.left.empty()) {
+            double gain = 0;
+            for (size_t i = 0; i < x.size(); ++i) gain += double(decode_half(x[i])) * target.right[i];
+            auto edited = y;
+            for (size_t i = 0; i < y.size(); ++i)
+                edited[i] = static_cast<float>(y[i] + gain * target.left[i]);
+            write_output(target, destination, edited);
+        }
+        target.seen = true;
+    }
+}
+
+void observe_f32(const char* operation, int64_t layer, int64_t position,
+                 const float* input, int64_t input_width, float* output, int64_t output_width, void* stream) {
+    for (auto& target : targets) {
+        if (target.layer != layer || target.operation != operation) continue;
+        if (target.position != position) {
+            std::fprintf(stderr, "observe_f32 miss %s L=%lld pos=%lld want=%lld\n", operation,
+                         static_cast<long long>(layer), static_cast<long long>(position),
+                         static_cast<long long>(target.position));
+            continue;
+        }
+        if (target.seen || !input || !output || input_width <= 0 || output_width <= 0 ||
+            (!target.donor.empty() && target.donor.size() != static_cast<size_t>(output_width)))
+            throw std::runtime_error("Incompatible or duplicated decode projection diagnostic target.");
+        synchronize(stream);
+        save(target.prefix + ".input.f32", read_device(input, input_width));
+        save(target.prefix + ".before.f32", read_device(output, output_width));
+        if (!target.donor.empty()) write_output(target, output, target.donor);
+        target.seen = true;
+    }
+}
+
+namespace {
+struct DecodeCapture {
+    static constexpr int kSlots = 8;
+    int64_t max_input_width = 0;
+    int64_t input_width = 0;
+    int64_t output_width = 0;
+    int32_t* target = nullptr;
+    float* ring = nullptr;
+    int32_t* count = nullptr;
+};
+DecodeCapture capture;
+
+__global__ void capture_kernel(int64_t layer, const int32_t* position, const float* input, int input_width,
+                               const float* output, int output_width, int32_t* target, float* ring,
+                               int32_t* count) {
+    if (target == nullptr || position == nullptr || target[0] != layer || target[1] != *position) return;
+    const int slot = atomicAdd(count, 1);
+    float* base = ring + static_cast<size_t>(slot % DecodeCapture::kSlots) *
+                             static_cast<size_t>(input_width + output_width);
+    for (int i = threadIdx.x; i < input_width; i += blockDim.x) base[i] = input[i];
+    for (int i = threadIdx.x; i < output_width; i += blockDim.x)
+        base[input_width + i] = output[i];
+}
+}  // namespace
+
+void capture_init(int64_t input_width, int64_t output_width) {
+    if (capture.ring != nullptr || input_width <= 0 || output_width <= 0) return;
+    int32_t off[2] = {-1, -1};
+    capture.max_input_width = input_width;
+    capture.output_width = output_width;
+    if (cudaMalloc(&capture.target, sizeof off) != cudaSuccess ||
+        cudaMemcpy(capture.target, off, sizeof off, cudaMemcpyHostToDevice) != cudaSuccess ||
+        cudaMalloc(&capture.ring, static_cast<size_t>(DecodeCapture::kSlots) *
+                                      static_cast<size_t>(input_width + output_width) * sizeof(float)) != cudaSuccess ||
+        cudaMalloc(&capture.count, sizeof(int32_t)) != cudaSuccess ||
+        cudaMemset(capture.count, 0, sizeof(int32_t)) != cudaSuccess) {
+        if (capture.target) cudaFree(capture.target);
+        if (capture.ring) cudaFree(capture.ring);
+        if (capture.count) cudaFree(capture.count);
+        capture = {};
+    }
+}
+
+bool capture_arm(int64_t layer, int64_t position, std::string& error) {
+    if (capture.ring == nullptr) { error = "Decode capture ring is not initialized."; return false; }
+    const auto& g = strata::core::kCompiledGeometry;
+    if (layer < 0 || layer >= g.n_layers || position < 0 || position > INT32_MAX) {
+        error = "Decode capture layer or position is outside the compiled model.";
+        return false;
+    }
+    try {
+        const int32_t target[2] = {static_cast<int32_t>(layer), static_cast<int32_t>(position)};
+        check(cudaMemcpy(capture.target, target, sizeof target, cudaMemcpyHostToDevice));
+        check(cudaMemset(capture.count, 0, sizeof(int32_t)));
+        capture.input_width = strata::core::is_qsa_layer(g, layer) ? g.n_head * g.head_dim : g.ssm_value_dim;
+        return true;
+    } catch (const std::exception& exc) {
+        error = exc.what();
+        return false;
+    }
+}
+
+void capture_observe(int64_t layer, const int32_t* position, const float* input, int64_t input_width,
+                     const float* output, int64_t output_width, void* stream) {
+    if (capture.ring == nullptr || input_width > capture.max_input_width || output_width != capture.output_width)
+        return;
+    capture_kernel<<<1, 128, 0, reinterpret_cast<cudaStream_t>(stream)>>>(
+        layer, position, input, static_cast<int>(input_width), output, static_cast<int>(output_width),
+        capture.target, capture.ring, capture.count);
+    cudaGetLastError();
+}
+
+bool capture_read(const char* prefix, std::string& error) {
+    if (capture.ring == nullptr || prefix == nullptr || *prefix == '\0') {
+        error = "Decode capture ring is not initialized.";
+        return false;
+    }
+    try {
+        int32_t count = 0;
+        check(cudaDeviceSynchronize());
+        check(cudaMemcpy(&count, capture.count, sizeof count, cudaMemcpyDeviceToHost));
+        if (count <= 0) { error = "Decode capture target was not executed."; return false; }
+        std::vector<float> row(static_cast<size_t>(capture.input_width + capture.output_width));
+        check(cudaMemcpy(row.data(), capture.ring, row.size() * sizeof(float), cudaMemcpyDeviceToHost));
+        const auto split = row.begin() + capture.input_width;
+        save(std::string(prefix) + ".input.f32", std::vector<float>(row.begin(), split));
+        save(std::string(prefix) + ".before.f32", std::vector<float>(split, row.end()));
+        return true;
+    } catch (const std::exception& exc) {
+        error = exc.what();
+        return false;
+    }
+}
+
+void capture_release() {
+    if (capture.target == nullptr) return;
+    const int32_t off[2] = {-1, -1};
+    cudaMemcpy(capture.target, off, sizeof off, cudaMemcpyHostToDevice);
+    if (capture.count) cudaMemset(capture.count, 0, sizeof(int32_t));
+}
+
+void observe_state(const char* operation, int64_t layer, int64_t position,
+                   float* values, int64_t width, void* stream) {
+    for (auto& target : targets) {
+        if (target.layer != layer || target.operation != operation || target.position != position) continue;
+        if (target.seen || width <= 0 || (!target.donor.empty() && target.donor.size() != static_cast<size_t>(width)))
+            throw std::runtime_error("Incompatible or duplicated state diagnostic target.");
+        synchronize(stream);
+        save(target.prefix + ".before.f32", read_device(values, width));
+        if (!target.donor.empty()) write_output(target, values, target.donor);
+        target.seen = true;
+    }
+}
+
+void observe_state_rows(const char* operation, int64_t layer, int64_t first_position, int64_t count,
+                        float* values, int64_t width, void* stream) {
+    for (const auto& target : targets) {
+        if (target.layer != layer || target.operation != operation) continue;
+        const auto row = target.position - first_position;
+        if (row >= 0 && row < count)
+            observe_state(operation, layer, target.position, values + row * width, width, stream);
+    }
+}
+
+void observe_routes(int64_t layer, int64_t first_position, int64_t count,
+                    const int32_t* ids, const float* weights, int64_t top_k, void* stream) {
+    for (auto& target : targets) {
+        if (target.layer != layer || target.operation != "moe_route") continue;
+        const auto row = target.position - first_position;
+        if (row < 0 || row >= count) continue;
+        if (target.seen) throw std::runtime_error("Duplicated route diagnostic target.");
+        synchronize(stream);
+        save(target.prefix + ".experts.i32", read_device(ids + row * top_k, top_k));
+        save(target.prefix + ".weights.f32", read_device(weights + row * top_k, top_k));
+        target.seen = true;
+    }
+}
+
+namespace {
+struct FactoredAdapter {
+    int64_t layer = -1;
+    int64_t input_width = 0;
+    int64_t output_width = 0;
+    int64_t rank = 1;
+    int64_t active_rank = 1;
+    float* left = nullptr;
+    float* right = nullptr;
+    int* device_rank = nullptr;
+};
+constexpr int kFactoredSlots = static_cast<int>(strata::core::kCompiledGeometry.n_layers);
+FactoredAdapter factored[kFactoredSlots];
+int factored_current = 0;
+bool factored_multi_selected[kFactoredSlots]{};
+
+__device__ float as_float(float value) { return value; }
+__device__ float as_float(uint16_t value) { return __half2float(__ushort_as_half(value)); }
+
+template <class Input>
+__global__ void factored_kernel(const Input* input, const float* left, const float* right,
+                                const int* device_rank, float* output, int input_width,
+                                int input_stride, int output_width) {
+    // The CUDA graph captures the buffer address. Rank is read on every launch.
+    const int rank = *device_rank;
+    if (rank == 0) return;
+    constexpr int threads = 128;
+    const auto* x = input + static_cast<size_t>(blockIdx.x) * input_stride;
+    auto* y = output + static_cast<size_t>(blockIdx.x) * output_width;
+    __shared__ float partial[threads];
+    for (int r = 0; r < rank; ++r) {
+        float sum = 0;
+        for (int i = threadIdx.x; i < input_width; i += threads)
+            sum = fmaf(as_float(x[i]), right[static_cast<size_t>(r) * input_width + i], sum);
+        partial[threadIdx.x] = sum;
+        __syncthreads();
+        for (int step = threads / 2; step; step /= 2) {
+            if (threadIdx.x < step) partial[threadIdx.x] += partial[threadIdx.x + step];
+            __syncthreads();
+        }
+        for (int i = threadIdx.x; i < output_width; i += threads)
+            y[i] = fmaf(left[static_cast<size_t>(r) * output_width + i], partial[0], y[i]);
+        __syncthreads();
+    }
+}
+
+template <class Input>
+void apply_factored(int64_t layer, int64_t rows, const Input* input, int64_t input_width,
+                    int64_t input_stride, float* output, int64_t output_width, void* stream) {
+    if (layer < 0 || layer >= kFactoredSlots) return;
+    const auto& adapter = factored[layer];
+    if (adapter.left == nullptr) return;
+    if (input_width != adapter.input_width || output_width != adapter.output_width ||
+        input_stride < input_width || !input || !output || rows <= 0)
+        throw std::runtime_error("Factored adapter projection shape mismatch.");
+    factored_kernel<<<static_cast<unsigned>(rows), 128, 0, reinterpret_cast<cudaStream_t>(stream)>>>(
+        input, adapter.left, adapter.right, adapter.device_rank, output,
+        static_cast<int>(input_width), static_cast<int>(input_stride), static_cast<int>(output_width));
+    check(cudaGetLastError());
+}
+}  // namespace
+
+bool configure_rank_one(const char* path, std::string& error) {
+    // Configure every library line before the graphs capture; each line is one layer slot.
+    try {
+        std::ifstream file(path);
+        std::string line;
+        int slot = 0;
+        while (std::getline(file, line)) {
+            if (line.empty()) continue;
+            std::istringstream row(line);
+            std::string first, left_path, right_path, trailing;
+            int64_t layer;
+            if (!(row >> layer >> first) || layer < 0)
+                throw std::runtime_error("Expected layer, optional rank and two factor paths for a factored adapter.");
+            int64_t rank = 1;
+            if (first.find_first_not_of("0123456789") == std::string::npos) {
+                rank = std::stoll(first);
+                if (!(row >> left_path >> right_path))
+                    throw std::runtime_error("Expected two factor paths after the rank.");
+            } else {
+                left_path = first;
+                if (!(row >> right_path))
+                    throw std::runtime_error("Expected two factor paths for a factored adapter.");
+            }
+            if ((row >> trailing) || rank < 1 || rank > 64)
+                throw std::runtime_error("Factored adapter rank must be in [1, 64] and end after the paths.");
+            auto left = read_vector(left_path, 1 << 20), right = read_vector(right_path, 1 << 20);
+            const auto& geometry = strata::core::kCompiledGeometry;
+            if (layer >= geometry.n_layers || factored[layer].left != nullptr)
+                throw std::runtime_error("Invalid or duplicate factored adapter layer.");
+            const int64_t input_width = strata::core::is_qsa_layer(geometry, layer)
+                ? geometry.n_head * geometry.head_dim : geometry.ssm_value_dim;
+            if (
+                left.size() != static_cast<size_t>(rank * geometry.n_embd) ||
+                right.size() != static_cast<size_t>(rank * input_width))
+                throw std::runtime_error("Factored runtime adapter requires a projection with matching dimensions.");
+            auto& adapter = factored[layer];
+            check(cudaMalloc(&adapter.left, left.size() * sizeof(float)));
+            check(cudaMalloc(&adapter.right, right.size() * sizeof(float)));
+            check(cudaMalloc(&adapter.device_rank, sizeof(int)));
+            check(cudaMemcpy(adapter.left, left.data(), left.size() * sizeof(float), cudaMemcpyHostToDevice));
+            check(cudaMemcpy(adapter.right, right.data(), right.size() * sizeof(float), cudaMemcpyHostToDevice));
+            check(cudaMemset(adapter.device_rank, 0, sizeof(int)));
+            adapter.input_width = right.size() / rank;
+            adapter.output_width = left.size() / rank;
+            adapter.layer = layer;
+            adapter.rank = rank;
+            adapter.active_rank = 1;
+            if (slot == 0) factored_current = static_cast<int>(layer);
+            ++slot;
+        }
+        if (slot == 0) throw std::runtime_error("Empty factored adapter file.");
+        return true;
+    } catch (const std::exception& exc) {
+        for (auto& adapter : factored) {
+            if (adapter.left) cudaFree(adapter.left);
+            if (adapter.right) cudaFree(adapter.right);
+            if (adapter.device_rank) cudaFree(adapter.device_rank);
+            adapter = {};
+        }
+        error = exc.what();
+        return false;
+    }
+}
+
+std::string factored_slots() {
+    std::string result;
+    for (const auto& slot : factored) {
+        if (slot.left == nullptr) continue;
+        if (!result.empty()) result += ',';
+        result += std::to_string(slot.layer) + ':' + std::to_string(slot.rank) + ':' +
+                  std::to_string(slot.input_width) + ':' + std::to_string(slot.output_width) + ':' +
+                  (strata::core::is_qsa_layer(strata::core::kCompiledGeometry, slot.layer) ? "qsa" : "gdn");
+    }
+    return result.empty() ? "-" : result;
+}
+
+bool set_rank_one(bool enabled, std::string& error) {
+    auto& current = factored[factored_current];
+    if (current.layer < 0) {
+        error = "No factored adapter is configured.";
+        return false;
+    }
+    try {
+        check(cudaDeviceSynchronize());
+        for (int i = 0; i < kFactoredSlots; ++i) {
+            if (factored[i].device_rank == nullptr) continue;
+            const int rank = (enabled && i == factored_current) ? static_cast<int>(factored[i].active_rank) : 0;
+            check(cudaMemcpy(factored[i].device_rank, &rank, sizeof(int), cudaMemcpyHostToDevice));
+        }
+        return true;
+    } catch (const std::exception& exc) {
+        error = exc.what();
+        return false;
+    }
+}
+
+bool set_multi(bool enabled, std::string& error) {
+    try {
+        check(cudaDeviceSynchronize());
+        for (int i = 0; i < kFactoredSlots; ++i) {
+            if (factored[i].device_rank == nullptr) continue;
+            const int rank = (enabled && factored_multi_selected[i]) ? static_cast<int>(factored[i].active_rank) : 0;
+            check(cudaMemcpy(factored[i].device_rank, &rank, sizeof(int), cudaMemcpyHostToDevice));
+        }
+        return true;
+    } catch (const std::exception& exc) {
+        error = exc.what();
+        return false;
+    }
+}
+
+bool reload_rank_one(const char* path, std::string& error) {
+    try {
+        std::ifstream file(path);
+        std::string line;
+        std::getline(file, line);
+        std::istringstream row(line);
+        int64_t layer;
+        std::string first, left_path, right_path, trailing;
+        if (!(row >> layer >> first) || layer < 0)
+            throw std::runtime_error("Expected a layer, optional rank and two factor paths.");
+        int64_t rank = 1;
+        if (first.find_first_not_of("0123456789") == std::string::npos) {
+            rank = std::stoll(first);
+            if (!(row >> left_path >> right_path))
+                throw std::runtime_error("Expected two factor paths after the rank.");
+        } else {
+            left_path = first;
+            if (!(row >> right_path))
+                throw std::runtime_error("Expected two factor paths for a factored adapter.");
+        }
+        if ((row >> trailing) || rank < 1)
+            throw std::runtime_error("Factored adapter reload rank must be positive.");
+        int found = -1;
+        for (int i = 0; i < kFactoredSlots; ++i)
+            if (factored[i].layer == layer && factored[i].left != nullptr) { found = i; break; }
+        if (found < 0)
+            throw std::runtime_error("Factored adapter layer is not configured at server startup.");
+        auto& adapter = factored[found];
+        if (rank > adapter.rank)
+            throw std::runtime_error("Factored adapter reload rank must be within the configured maximum.");
+        const auto left = read_vector(left_path, 1 << 20), right = read_vector(right_path, 1 << 20);
+        if (left.size() != static_cast<size_t>(rank * adapter.output_width) ||
+            right.size() != static_cast<size_t>(rank * adapter.input_width))
+            throw std::runtime_error("Factored adapter shape mismatch.");
+        check(cudaDeviceSynchronize());
+        int off = 0;
+        check(cudaMemcpy(adapter.device_rank, &off, sizeof(int), cudaMemcpyHostToDevice));
+        check(cudaMemcpy(adapter.left, left.data(), left.size() * sizeof(float), cudaMemcpyHostToDevice));
+        check(cudaMemcpy(adapter.right, right.data(), right.size() * sizeof(float), cudaMemcpyHostToDevice));
+        adapter.active_rank = rank;
+        factored_current = found;
+        return true;
+    } catch (const std::exception& exc) {
+        error = exc.what();
+        return false;
+    }
+}
+bool reload_factored_multi(const char* path, std::string& error) {
+    try {
+        struct Staged {
+            int slot;
+            int64_t rank;
+            std::vector<float> left, right;
+        };
+        std::vector<Staged> staged;
+        bool selected[kFactoredSlots]{};
+        std::ifstream file(path);
+        std::string line;
+        while (std::getline(file, line)) {
+            if (line.empty()) continue;
+            std::istringstream row(line);
+            int64_t layer;
+            std::string first, left_path, right_path, trailing;
+            if (!(row >> layer >> first) || layer < 0)
+                throw std::runtime_error("Expected a layer, optional rank and two factor paths.");
+            int64_t rank = 1;
+            if (first.find_first_not_of("0123456789") == std::string::npos) {
+                rank = std::stoll(first);
+                if (!(row >> left_path >> right_path))
+                    throw std::runtime_error("Expected two factor paths after the rank.");
+            } else {
+                left_path = first;
+                if (!(row >> right_path))
+                    throw std::runtime_error("Expected two factor paths for a factored adapter.");
+            }
+            if ((row >> trailing) || rank < 1)
+                throw std::runtime_error("Factored adapter reload rank must be positive.");
+            int found = -1;
+            for (int i = 0; i < kFactoredSlots; ++i)
+                if (factored[i].layer == layer && factored[i].left != nullptr) { found = i; break; }
+            if (found < 0)
+                throw std::runtime_error("Factored adapter layer is not configured at server startup.");
+            if (selected[found])
+                throw std::runtime_error("Factored adapter descriptor contains a duplicate layer.");
+            auto& adapter = factored[found];
+            if (rank > adapter.rank)
+                throw std::runtime_error("Factored adapter reload rank must be within the configured maximum.");
+            auto left = read_vector(left_path, 1 << 20), right = read_vector(right_path, 1 << 20);
+            if (left.size() != static_cast<size_t>(rank * adapter.output_width) ||
+                right.size() != static_cast<size_t>(rank * adapter.input_width))
+                throw std::runtime_error("Factored adapter shape mismatch.");
+            selected[found] = true;
+            staged.push_back({found, rank, std::move(left), std::move(right)});
+        }
+        if (staged.empty()) throw std::runtime_error("Empty factored adapter file.");
+        if (!set_multi(false, error)) return false;
+        for (const auto& factors : staged) {
+            auto& adapter = factored[factors.slot];
+            check(cudaMemcpy(adapter.left, factors.left.data(), factors.left.size() * sizeof(float), cudaMemcpyHostToDevice));
+            check(cudaMemcpy(adapter.right, factors.right.data(), factors.right.size() * sizeof(float), cudaMemcpyHostToDevice));
+            adapter.active_rank = factors.rank;
+        }
+        std::copy_n(selected, kFactoredSlots, factored_multi_selected);
+        return true;
+    } catch (const std::exception& exc) {
+        error = exc.what();
+        return false;
+    }
+}
+void apply_rank_one_f16(int64_t layer, int64_t rows, const uint16_t* input, int64_t input_width,
+                        int64_t input_stride, float* output, int64_t output_width, void* stream) {
+    apply_factored(layer, rows, input, input_width, input_stride, output, output_width, stream);
+}
+void apply_rank_one_f32(int64_t layer, int64_t rows, const float* input, int64_t input_width,
+                        float* output, int64_t output_width, void* stream) {
+    apply_factored(layer, rows, input, input_width, input_width, output, output_width, stream);
+}
+
+}  // namespace strata::projection_diagnostic

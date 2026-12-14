@@ -1,0 +1,142 @@
+{
+ "name": "traj320-economy",
+ "promotion": "diagnostic",
+ "note": "economy-at-joint-pass measure: retained (91 ties / 125 pairs, base stable) copied verbatim + word_sorting-0 (19 ties / 32). No new gold, no prompt changes. FIX: explicit per-case max_tokens (previous run inherited 1024 for retained and truncated both legs). FIX2: wall 16000 caused infra abort on pi_workspace leg; use 6000.",
+ "experiment": {
+  "source_family": "ARC-AGI-2 replay + BIG-Bench Extra Hard",
+  "local_trial": "1849b8709b63c6245ec742d2"
+ },
+ "budget": {
+  "max_total_tokens": 30000
+ },
+ "groups": [
+  {
+   "id": "economy",
+   "cases": [
+    {
+     "diagnostic_role": "observed",
+     "driver": {
+      "id": "pi_workspace"
+     },
+     "family": "ARC-AGI-2",
+     "fresh_replay": true,
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "id": "retained",
+     "input": {
+      "capture_checkpoints": true,
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],\"output\":[[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,2,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},{\"input\":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],\"output\":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,2,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,2,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,2,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,2,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]}],\"test\":[{\"input\":[[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]}]}"
+      },
+      "max_steps": 2,
+      "resume_messages": [
+       {
+        "content": "",
+        "role": "system",
+        "sections": {
+         "cwd": "<cwd>\nC:/Users/epicc/Desktop/StrataPortable/SelfEditMCP/pi-trials/runs/ffc7247e-39e9-463b-b562-37d982880ee3\n</cwd>",
+         "preamble": "Use trial_workspace to complete the task in its private workspace. Report completion when done."
+        },
+        "timestamp": 1797166227792,
+        "toolsAdded": [
+         {
+          "description": "List, read, or write a text file in the task's private workspace. Write replaces the whole file.",
+          "name": "trial_workspace",
+          "parameters": {
+           "properties": {
+            "content": {
+             "type": "string"
+            },
+            "op": {
+             "anyOf": [
+              {
+               "const": "list",
+               "type": "string"
+              },
+              {
+               "const": "read",
+               "type": "string"
+              },
+              {
+               "const": "write",
+               "type": "string"
+              }
+             ]
+            },
+            "path": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "op"
+           ],
+           "type": "object"
+          }
+         }
+        ]
+       },
+       {
+        "content": [
+         {
+          "text": "ARC-AGI-2 0b17323b. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys. Verify your solution before submitting. Once the final answer.json is written, respond only with Done. Do not write notes or repeat the solution in chat.",
+          "type": "text"
+         }
+        ],
+        "role": "user",
+        "timestamp": 1797166227792
+       }
+      ],
+      "step_tokens": 6000,
+      "task": "Continue from the archived checkpoint."
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]]\n"
+     },
+     "regression": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "grader": "exact grids, pass@1",
+      "id": "0b17323b",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/0b17323b.json"
+     },
+     "max_tokens": 6000
+    },
+    {
+     "id": "word_sorting-0",
+     "family": "BBEH-balanced",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "word_sorting-0",
+      "grader": "declared dual: exact_answer plus boxed regex; target unchanged",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "2",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 4096,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "\nYou are an expert in word sorting. You will be provided with a list of words and the steps taken, in the form of thoughts, to arrange them in alphabetical order.\nYour job is to identify the first step that was a mistake in reasoning about the order of the words. This can be misunderstanding the order of\nthe alphabet or getting the word or letter wrong or missing a word entirely.\nQ: Sort the following words alphabetically: List: bragging stimuli tinny acton dome bolivia gardner posit thinnish polymerase markovian trachea easy liquidate bag perjure beard aborigine\nThought 1: I should start by looking at the first letter of the words in the list. The first letter: \"bragging\": \"b\" (2). \"stimuli\": \"s\" (19). \"tinny\": \"t\" (20). \"acton\": \"a\" (1). \"dome\": \"d\" (4). \"bolivia\": \"b\" (2). \"gardner\": \"g\" (7). \"posit\": \"p\" (16). \"thinnish\": \"t\" (20). \"polymerase\": \"p\" (16). \"markovian\": \"m\" (13). \"trachea\": \"t\" (20). \"easy\": \"e\" (5). \"liquidate\": \"l\" (12). \"bag\": \"b\" (2). \"perjure\": \"p\" (16). \"beard\": \"b\" (2). \"aborigine\": \"a\" (1).\nThought 2: We now have: (1) [\"aborigine\" ? \"acton\" ? \"easy\"] < (2) [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < (4) \"dome\" < (5) \"easy\" < (7) \"gardner\" < (12) \"liquidate\" < (13) \"markovian\" < (16) [\"posit\" ? \"polymerase\" ? \"perjure\"] < (19) \"stimuli\" < (20) [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 3: Now let's sort this subpart [\"aborigine\" ? \"acton\" ? \"easy\"] by looking at their second letters. The second letter: \"aborigine\": \"b\" (2). \"acton\": \"c\" (3). \"easy\": \"a\" (1).\nThought 4: We now have: (1) \"easy\" < (2) \"aborigine\" < (3) \"acton\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 5: Now let's sort this subpart [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] by looking at their second letters. The second letter: \"bag\": \"a\" (1). \"bolivia\": \"o\" (15). \"beard\": \"e\" (5). \"bragging\": \"r\" (18).\nThought 6: We now have: (1) \"bag\" < (5) \"beard\" < (15) \"bolivia\" < (18) \"bragging\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 7: Now let's sort this subpart [\"posit\" ? \"polymerase\" ? \"perjure\"] by looking at their second letters. The second letter: \"posit\": \"o\" (15). \"polymerase\": \"o\" (15). \"perjure\": \"e\" (5).\nThought 8: We now have: (5) \"perjure\" < (15) [\"posit\" ? \"polymerase\"] for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < [\"posit\" ? \"polymerase\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 9: Now let's sort this subpart [\"posit\" ? \"polymerase\"] by looking at their third letters. The third letter: \"posit\": \"s\" (19). \"polymerase\": \"y\" (25).\nThought 10: We now have: (19) \"posit\" < (25) \"polymerase\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 11: Now let's sort this subpart [\"tinny\" ? \"thinnish\" ? \"trachea\"] by looking at their second letters. The second letter: \"tinny\": \"i\" (9). \"thinnish\": \"i\" (9). \"trachea\": \"r\" (18).\nThought 12: We now have: (9) [\"tinny\" ? \"thinnish\"] < (18) \"trachea\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < \"tinny\" < \"thinnish\" < \"trachea\".\nThought 13: I have now sorted all the words. The answer is aborigine acton bag beard bolivia bragging dome easy gardner liquidate markovian perjure posit polymerase stimuli tinny thinnish trachea\nQ: Is there a mistake in this sequence? Write \"No\" if there are no mistakes, or the number N if there is a mistake in Thought N.\n\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    }
+   ]
+  }
+ ]
+}

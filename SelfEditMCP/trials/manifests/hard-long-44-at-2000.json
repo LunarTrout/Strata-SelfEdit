@@ -1,0 +1,43 @@
+{
+  "name": "hard-long-44-at-2000",
+  "promotion": "diagnostic",
+  "max_tokens": 2400,
+  "reasoning_effort": "max",
+  "reasoning_budget_tokens": 2000,
+  "budget": {
+    "max_total_tokens": 20000
+  },
+  "groups": [
+    {
+      "id": "tight",
+      "defaults": {
+        "driver": {
+          "id": "pi_prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "regex"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "hard-long-44-b2000",
+          "input": {
+            "prompt": "Each person initially owns the same-index object (P0 owns O0, etc.). Every operation swaps the objects held by the two named people. Work through these swaps in order:\n1. P7<->P6\n2. P2<->P0\n3. P4<->P7\n4. P6<->P1\n5. P5<->P0\n6. P3<->P4\n7. P1<->P2\n8. P6<->P0\n9. P2<->P0\n10. P7<->P2\n11. P0<->P5\n12. P6<->P4\n13. P6<->P0\n14. P4<->P7\n15. P5<->P4\n16. P7<->P0\n17. P1<->P7\n18. P7<->P0\n19. P3<->P2\n20. P6<->P7\n21. P5<->P6\n22. P7<->P6\n23. P6<->P2\n24. P2<->P0\n25. P6<->P1\n26. P0<->P7\n27. P0<->P3\n28. P6<->P2\n29. P3<->P0\n30. P2<->P3\n31. P7<->P6\n32. P4<->P0\n33. P5<->P0\n34. P7<->P4\n35. P0<->P2\n36. P7<->P6\n37. P5<->P2\n38. P5<->P2\n39. P3<->P4\n40. P1<->P3\n41. P2<->P6\n42. P1<->P5\n43. P1<->P4\n44. P6<->P4\nNow process one more swap: P2<->P1. Give four values precisely as BEFORE P2 (object) P1 (object); AFTER P2 (object) P1 (object). No other text in the final answer."
+          },
+          "oracle": {
+            "pattern": "(?is)^(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*\\bO3\\b(?:(?!\\bO\\d+\\b).)*\\bO3\\b(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*$"
+          },
+          "graders": [
+            {
+              "id": "regex"
+            }
+          ],
+          "note": "44 swaps, seed 4401, one-more swap P2<->P1 (differs from swap 44)"
+        }
+      ]
+    }
+  ]
+}

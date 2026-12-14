@@ -1,0 +1,25 @@
+{
+ "hypothesis": "Output projection fitted from matched failure and success decode rows of two independent examples.",
+ "sites": [
+  {
+   "layer": 35,
+   "input_format": "f32",
+   "rank": 1,
+   "pairs": [
+    {
+     "trial_id": "bc21df655b32de2e4d3714fd",
+     "source": "trials/projection/606fee5684554a39b226c9f916d4d818/output/decode.input.f32",
+     "donor": "trials/projection/1302631f360c4fc9b7c968217255a990/output/decode.input.f32"
+    },
+    {
+     "trial_id": "4f774826c90ce8c05ac017c1",
+     "source": "trials/projection/a755fad6196248c1bfa80bd0957540a6/output/decode.input.f32",
+     "donor": "trials/projection/ebd389f1c2334d239834d22471d3c502/output/decode.input.f32"
+    }
+   ],
+   "protected": [
+    "trials/projection/1302631f360c4fc9b7c968217255a990/output/decode.input.f32"
+   ]
+  }
+ ]
+}

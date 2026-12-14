@@ -1,0 +1,112 @@
+{
+ "name": "cand-ws-timepair",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 73152
+ },
+ "groups": [
+  {
+   "id": "mixed",
+   "defaults": {
+    "driver": {
+     "id": "pi_workspace",
+     "version": "1"
+    }
+   },
+   "cases": [
+    {
+     "id": "word_sorting-r0",
+     "task": "bbeh_word_sorting",
+     "input": {
+      "prompt": "\nYou are an expert in word sorting. You will be provided with a list of words and the steps taken, in the form of thoughts, to arrange them in alphabetical order.\nYour job is to identify the first step that was a mistake in reasoning about the order of the words. This can be misunderstanding the order of\nthe alphabet or getting the word or letter wrong or missing a word entirely.\nQ: Sort the following words alphabetically: List: bragging stimuli tinny acton dome bolivia gardner posit thinnish polymerase markovian trachea easy liquidate bag perjure beard aborigine\nThought 1: I should start by looking at the first letter of the words in the list. The first letter: \"bragging\": \"b\" (2). \"stimuli\": \"s\" (19). \"tinny\": \"t\" (20). \"acton\": \"a\" (1). \"dome\": \"d\" (4). \"bolivia\": \"b\" (2). \"gardner\": \"g\" (7). \"posit\": \"p\" (16). \"thinnish\": \"t\" (20). \"polymerase\": \"p\" (16). \"markovian\": \"m\" (13). \"trachea\": \"t\" (20). \"easy\": \"e\" (5). \"liquidate\": \"l\" (12). \"bag\": \"b\" (2). \"perjure\": \"p\" (16). \"beard\": \"b\" (2). \"aborigine\": \"a\" (1).\nThought 2: We now have: (1) [\"aborigine\" ? \"acton\" ? \"easy\"] < (2) [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < (4) \"dome\" < (5) \"easy\" < (7) \"gardner\" < (12) \"liquidate\" < (13) \"markovian\" < (16) [\"posit\" ? \"polymerase\" ? \"perjure\"] < (19) \"stimuli\" < (20) [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 3: Now let's sort this subpart [\"aborigine\" ? \"acton\" ? \"easy\"] by looking at their second letters. The second letter: \"aborigine\": \"b\" (2). \"acton\": \"c\" (3). \"easy\": \"a\" (1).\nThought 4: We now have: (1) \"easy\" < (2) \"aborigine\" < (3) \"acton\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 5: Now let's sort this subpart [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] by looking at their second letters. The second letter: \"bag\": \"a\" (1). \"bolivia\": \"o\" (15). \"beard\": \"e\" (5). \"bragging\": \"r\" (18).\nThought 6: We now have: (1) \"bag\" < (5) \"beard\" < (15) \"bolivia\" < (18) \"bragging\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 7: Now let's sort this subpart [\"posit\" ? \"polymerase\" ? \"perjure\"] by looking at their second letters. The second letter: \"posit\": \"o\" (15). \"polymerase\": \"o\" (15). \"perjure\": \"e\" (5).\nThought 8: We now have: (5) \"perjure\" < (15) [\"posit\" ? \"polymerase\"] for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < [\"posit\" ? \"polymerase\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 9: Now let's sort this subpart [\"posit\" ? \"polymerase\"] by looking at their third letters. The third letter: \"posit\": \"s\" (19). \"polymerase\": \"y\" (25).\nThought 10: We now have: (19) \"posit\" < (25) \"polymerase\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 11: Now let's sort this subpart [\"tinny\" ? \"thinnish\" ? \"trachea\"] by looking at their second letters. The second letter: \"tinny\": \"i\" (9). \"thinnish\": \"i\" (9). \"trachea\": \"r\" (18).\nThought 12: We now have: (9) [\"tinny\" ? \"thinnish\"] < (18) \"trachea\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < \"tinny\" < \"thinnish\" < \"trachea\".\nThought 13: I have now sorted all the words. The answer is aborigine acton bag beard bolivia bragging dome easy gardner liquidate markovian perjure posit polymerase stimuli tinny thinnish trachea\nQ: Is there a mistake in this sequence? Write \"No\" if there are no mistakes, or the number N if there is a mistake in Thought N.\n",
+      "fresh_replay": true
+     },
+     "max_tokens": 8192,
+     "oracle": {
+      "answer": "2"
+     },
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "word_sorting-0"
+     },
+     "held_out": false,
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": false
+    },
+    {
+     "id": "word_sorting-r1",
+     "task": "bbeh_word_sorting",
+     "input": {
+      "prompt": "\nYou are an expert in word sorting. You will be provided with a list of words and the steps taken, in the form of thoughts, to arrange them in alphabetical order.\nYour job is to identify the first step that was a mistake in reasoning about the order of the words. This can be misunderstanding the order of\nthe alphabet or getting the word or letter wrong or missing a word entirely.\nQ: Sort the following words alphabetically: List: bragging stimuli tinny acton dome bolivia gardner posit thinnish polymerase markovian trachea easy liquidate bag perjure beard aborigine\nThought 1: I should start by looking at the first letter of the words in the list. The first letter: \"bragging\": \"b\" (2). \"stimuli\": \"s\" (19). \"tinny\": \"t\" (20). \"acton\": \"a\" (1). \"dome\": \"d\" (4). \"bolivia\": \"b\" (2). \"gardner\": \"g\" (7). \"posit\": \"p\" (16). \"thinnish\": \"t\" (20). \"polymerase\": \"p\" (16). \"markovian\": \"m\" (13). \"trachea\": \"t\" (20). \"easy\": \"e\" (5). \"liquidate\": \"l\" (12). \"bag\": \"b\" (2). \"perjure\": \"p\" (16). \"beard\": \"b\" (2). \"aborigine\": \"a\" (1).\nThought 2: We now have: (1) [\"aborigine\" ? \"acton\" ? \"easy\"] < (2) [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < (4) \"dome\" < (5) \"easy\" < (7) \"gardner\" < (12) \"liquidate\" < (13) \"markovian\" < (16) [\"posit\" ? \"polymerase\" ? \"perjure\"] < (19) \"stimuli\" < (20) [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 3: Now let's sort this subpart [\"aborigine\" ? \"acton\" ? \"easy\"] by looking at their second letters. The second letter: \"aborigine\": \"b\" (2). \"acton\": \"c\" (3). \"easy\": \"a\" (1).\nThought 4: We now have: (1) \"easy\" < (2) \"aborigine\" < (3) \"acton\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 5: Now let's sort this subpart [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] by looking at their second letters. The second letter: \"bag\": \"a\" (1). \"bolivia\": \"o\" (15). \"beard\": \"e\" (5). \"bragging\": \"r\" (18).\nThought 6: We now have: (1) \"bag\" < (5) \"beard\" < (15) \"bolivia\" < (18) \"bragging\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 7: Now let's sort this subpart [\"posit\" ? \"polymerase\" ? \"perjure\"] by looking at their second letters. The second letter: \"posit\": \"o\" (15). \"polymerase\": \"o\" (15). \"perjure\": \"e\" (5).\nThought 8: We now have: (5) \"perjure\" < (15) [\"posit\" ? \"polymerase\"] for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < [\"posit\" ? \"polymerase\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 9: Now let's sort this subpart [\"posit\" ? \"polymerase\"] by looking at their third letters. The third letter: \"posit\": \"s\" (19). \"polymerase\": \"y\" (25).\nThought 10: We now have: (19) \"posit\" < (25) \"polymerase\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 11: Now let's sort this subpart [\"tinny\" ? \"thinnish\" ? \"trachea\"] by looking at their second letters. The second letter: \"tinny\": \"i\" (9). \"thinnish\": \"i\" (9). \"trachea\": \"r\" (18).\nThought 12: We now have: (9) [\"tinny\" ? \"thinnish\"] < (18) \"trachea\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < \"tinny\" < \"thinnish\" < \"trachea\".\nThought 13: I have now sorted all the words. The answer is aborigine acton bag beard bolivia bragging dome easy gardner liquidate markovian perjure posit polymerase stimuli tinny thinnish trachea\nQ: Is there a mistake in this sequence? Write \"No\" if there are no mistakes, or the number N if there is a mistake in Thought N.\n",
+      "fresh_replay": true
+     },
+     "max_tokens": 8192,
+     "oracle": {
+      "answer": "2"
+     },
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "word_sorting-0"
+     },
+     "held_out": false,
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": false
+    },
+    {
+     "id": "cross-task-regression",
+     "task": "bbeh_time_arithmetic",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 10 years to construct. They ended construction in September 25, 2016. What year did construction start? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Sophia was born on 2020-Jun-28 and Jack was born on 2022-Sep-28. Jack is M months younger than Sophia. Compute M.  You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, the tower took exactly 21 years to construct. They started construction in 28-07-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X + 3, Y' = Y - 22, and Z' = Z - 2025.\n\nUse these values to solve Question4.\n\nQuestion4: Jason, Emma, Joe, Bob, Dan have their exams at the following date/times( separated by ;): on September 23, 1996 at 23:26 (24hr); on 19-09-1997 at 19:42 (24hr); on 21 Aug, 2050 at 19:51 (24hr); on 18-09-1822 at 09:19 PM; and on 21 August, 2050 at 03:55:05 PM respectively. Find the persons whose exams are strictly before the cut off date/time of X'-Y'-Z' 18:49:42 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "max_tokens": 8192,
+     "oracle": {
+      "answer": "[bob, emma, jason]"
+     },
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "time_arithmetic-0"
+     },
+     "held_out": false,
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": true,
+     "fresh_replay": true
+    }
+   ]
+  }
+ ]
+}

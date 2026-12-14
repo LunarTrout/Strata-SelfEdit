@@ -1,0 +1,40 @@
+{
+  "name": "bbeh-linguini-alone",
+  "promotion": "diagnostic",
+  "note": "linguini-0 on its own, under a promotion whose criterion is reachable.  The case has now been blocked twice by 'criterion unreachable: 0 win(s), 1 case(s) left, need 2' -- once in the leader's paired trial (38f46f8ef0ca3411f8e75959) and once in CAA-L23's (094ecb9af9e52cd69135aa13).  Both times the promotion was 'capability', which needs 2 wins, and both times the runner had 0 wins and 1 case left, so it stopped before reaching the case that matters.\n\nThis is the one case in the session where a MEASURED direction fixed a near-miss the finger-picked one did not: the bare model answers 'talam' with no diacritic and CAA-L23 (91a9e857) answers 'talàm', exactly the target.  It is held_out, because the editor has not seen it as a regression.  Until it runs in the paired runner it remains a quick_eval hint, and quick_eval has now failed to reproduce three of its own verdicts in the paired runner (dyck_languages-0, boolean_expressions-0, zebra_puzzles-0).\n\nBudget is the official bbeh23 ceiling, 8192, matching the published protocol.",
+  "source": "bench/bbeh23.json (BIG-Bench Extra Hard, arXiv 2502.19187v2)",
+  "max_tokens": 8192,
+  "reasoning_effort": "max",
+  "budget": {
+    "max_total_tokens": 30000
+  },
+  "groups": [
+    {
+      "id": "bbeh_linguini",
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "contains"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "linguini-0",
+          "held_out": true,
+          "input": {
+            "prompt": "Proto-Chamic is the theorized common ancestor of all the languages in the Chamic group within the Austronesian family. It was reconstructed by linguists by comparing its many present-day descendants, among which are Phan Rang Cham and Tsat. Here are some words in Proto-Chamic, Phan Rang Cham and Tsat, and their meanings:\n\nProto-Chamic | Phan Rang Cham | Tsat | meaning\n*ʔikaːn | ikan | kaːn³³ | fish\n*dikiʔ | takiʔ | kiʔ⁴² | few\n*dilah | talàh | la⁵⁵ | tongue\n*jalaːn | calàn | laːn¹¹ | road\n*lima | limɨ | ma³³ | 5\n*lanah | linɨh | na⁵⁵ | pus\n*dua | lapan | tàlipan | paːnʔ⁴² | 8\n*labaːt | lipàʔ | phaːʔ⁴² | to walk\n*bara | pirà | phia¹¹ | shoulder\n*bahrow | piròw | phiə¹¹ | new\n*bulow | pilòw | phiə¹¹ | body hair\n*paley | paley | piai³³ | village\n*masam | mɨtham | saːnʔ⁴² | vinegar\n*basah | pathah | sa⁵⁵ | wet\n*bəsey | pathey | sai¹¹ | iron\n*mata | mɨta | ta³³ | eye\n*rataːk | rataʔ | taːʔ²⁴ | beans\n*hatay | hatay | taːiʔ⁴² | liver\n*paday | patày | thaːiʔ⁴² | paddy rice\n*padam | patàm | thaːnʔ⁴² | to extinguish\n*ʔiduŋ | itùng | thuŋ¹¹ | nose\n*batuk | patuʔ | tuʔ⁴² | to cough\n*maray | mɨray | zaːiʔ⁴² | to come\n*ʔurat | uraʔ | zaʔ²⁴ | tendon\n*rək | rəʔ | zəʔ²⁴ | grass\n*bala | pilà | - | widowed\n\nFill in the masked element indicated with (10), assuming the (1), (2), ... elements are masked out elements.\n\nProto-Chamic | Phan Rang Cham | Tsat | meaning\n*kulit | kaliʔ | (1) | skin\n*hitam | hatam | (2) | black\n*bubah | papàh | (3) | mouth\n*ʔikat | (4) | (5) to tie\n*dəpa | (6) | (7) fathom\n*matay | (8) | (9) to die\n*dalam | (10) | (11) inside\n*labuh | (12) | (13) to fall down\n*bulaːn | (14) | (15) moon\n- | pala | (16) | to plant\n- | tapùh | (17) | to ransom\n- | tatà | (18) | chest"
+          },
+          "oracle": {
+            "answer": "talàm"
+          },
+          "max_tokens": 8192
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "name": "settle-ladder",
+  "promotion": "capability",
+  "max_tokens": 4096,
+  "budget": {
+    "max_total_tokens": 60000
+  },
+  "cost_gain_tokens": 0,
+  "groups": [
+    {
+      "id": "ladder",
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "regex"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "ladder-20",
+          "input": {
+            "prompt": "8 people sit in pairs. Each operation swaps the partners of the two named people: after the swap, the first person's partner is the one the second person had before, and vice versa.\n\nInitial pairs: P0 with P1, P2 with P3, P4 with P5, P6 with P7\n\nOperations, applied in this order:\n1. P4 swaps partners with P6\n2. P4 swaps partners with P3\n3. P6 swaps partners with P4\n4. P5 swaps partners with P1\n5. P3 swaps partners with P2\n6. P7 swaps partners with P0\n7. P3 swaps partners with P4\n8. P7 swaps partners with P0\n9. P1 swaps partners with P0\n10. P7 swaps partners with P3\n11. P0 swaps partners with P4\n12. P6 swaps partners with P2\n13. P0 swaps partners with P1\n14. P0 swaps partners with P4\n15. P5 swaps partners with P7\n16. P2 swaps partners with P4\n17. P3 swaps partners with P5\n18. P5 swaps partners with P4\n19. P5 swaps partners with P4\n20. P4 swaps partners with P5\n\nQuestion: who is P0's partner after all the operations?\n(A) P3\n(B) P7\n(C) P5\n(D) P2\n\nWork as briefly as you can. Reply with one final line exactly of the form: ANSWER: (X)"
+          },
+          "oracle": {
+            "pattern": "^ANSWER:\\s*\\(A\\)\\s*$"
+          },
+          "max_tokens": 4096,
+          "held_out": false
+        },
+        {
+          "id": "ladder-30",
+          "input": {
+            "prompt": "10 people sit in pairs. Each operation swaps the partners of the two named people: after the swap, the first person's partner is the one the second person had before, and vice versa.\n\nInitial pairs: P0 with P1, P2 with P3, P4 with P5, P6 with P7, P8 with P9\n\nOperations, applied in this order:\n1. P2 swaps partners with P9\n2. P5 swaps partners with P8\n3. P3 swaps partners with P1\n4. P6 swaps partners with P0\n5. P9 swaps partners with P4\n6. P9 swaps partners with P4\n7. P9 swaps partners with P5\n8. P4 swaps partners with P7\n9. P8 swaps partners with P3\n10. P4 swaps partners with P2\n11. P1 swaps partners with P9\n12. P5 swaps partners with P8\n13. P2 swaps partners with P1\n14. P6 swaps partners with P2\n15. P7 swaps partners with P0\n16. P0 swaps partners with P6\n17. P6 swaps partners with P0\n18. P2 swaps partners with P3\n19. P0 swaps partners with P3\n20. P0 swaps partners with P8\n21. P5 swaps partners with P0\n22. P6 swaps partners with P7\n23. P3 swaps partners with P0\n24. P1 swaps partners with P4\n25. P7 swaps partners with P8\n26. P4 swaps partners with P3\n27. P1 swaps partners with P9\n28. P2 swaps partners with P8\n29. P8 swaps partners with P3\n30. P4 swaps partners with P1\n\nQuestion: who is P0's partner after all the operations?\n(A) P3\n(B) P6\n(C) P9\n(D) P7\n\nWork as briefly as you can. Reply with one final line exactly of the form: ANSWER: (X)"
+          },
+          "oracle": {
+            "pattern": "^ANSWER:\\s*\\(A\\)\\s*$"
+          },
+          "max_tokens": 4096,
+          "held_out": false
+        },
+        {
+          "id": "ladder-45",
+          "input": {
+            "prompt": "12 people sit in pairs. Each operation swaps the partners of the two named people: after the swap, the first person's partner is the one the second person had before, and vice versa.\n\nInitial pairs: P0 with P1, P2 with P3, P4 with P5, P6 with P7, P8 with P9, P10 with P11\n\nOperations, applied in this order:\n1. P1 swaps partners with P10\n2. P11 swaps partners with P3\n3. P8 swaps partners with P4\n4. P6 swaps partners with P11\n5. P4 swaps partners with P8\n6. P0 swaps partners with P4\n7. P1 swaps partners with P0\n8. P10 swaps partners with P2\n9. P5 swaps partners with P8\n10. P11 swaps partners with P6\n11. P3 swaps partners with P2\n12. P10 swaps partners with P1\n13. P5 swaps partners with P8\n14. P11 swaps partners with P8\n15. P1 swaps partners with P3\n16. P8 swaps partners with P7\n17. P7 swaps partners with P4\n18. P0 swaps partners with P5\n19. P6 swaps partners with P0\n20. P2 swaps partners with P6\n21. P3 swaps partners with P10\n22. P0 swaps partners with P2\n23. P10 swaps partners with P7\n24. P11 swaps partners with P6\n25. P1 swaps partners with P6\n26. P11 swaps partners with P4\n27. P7 swaps partners with P9\n28. P11 swaps partners with P8\n29. P11 swaps partners with P8\n30. P8 swaps partners with P4\n31. P4 swaps partners with P1\n32. P7 swaps partners with P6\n33. P0 swaps partners with P10\n34. P7 swaps partners with P9\n35. P10 swaps partners with P5\n36. P6 swaps partners with P5\n37. P4 swaps partners with P11\n38. P5 swaps partners with P2\n39. P6 swaps partners with P0\n40. P6 swaps partners with P10\n41. P7 swaps partners with P8\n42. P4 swaps partners with P1\n43. P6 swaps partners with P3\n44. P4 swaps partners with P2\n45. P8 swaps partners with P5\n\nQuestion: who is P0's partner after all the operations?\n(A) P10\n(B) P8\n(C) P7\n(D) P6\n\nWork as briefly as you can. Reply with one final line exactly of the form: ANSWER: (X)"
+          },
+          "oracle": {
+            "pattern": "^ANSWER:\\s*\\(D\\)\\s*$"
+          },
+          "max_tokens": 4096,
+          "held_out": false
+        },
+        {
+          "id": "ladder-ho-40",
+          "input": {
+            "prompt": "12 people sit in pairs. Each operation swaps the partners of the two named people: after the swap, the first person's partner is the one the second person had before, and vice versa.\n\nInitial pairs: P0 with P1, P2 with P3, P4 with P5, P6 with P7, P8 with P9, P10 with P11\n\nOperations, applied in this order:\n1. P0 swaps partners with P6\n2. P1 swaps partners with P4\n3. P3 swaps partners with P5\n4. P9 swaps partners with P2\n5. P9 swaps partners with P1\n6. P6 swaps partners with P9\n7. P10 swaps partners with P5\n8. P4 swaps partners with P1\n9. P9 swaps partners with P10\n10. P9 swaps partners with P2\n11. P0 swaps partners with P1\n12. P11 swaps partners with P2\n13. P0 swaps partners with P2\n14. P9 swaps partners with P10\n15. P2 swaps partners with P4\n16. P7 swaps partners with P4\n17. P9 swaps partners with P0\n18. P0 swaps partners with P9\n19. P9 swaps partners with P1\n20. P2 swaps partners with P5\n21. P1 swaps partners with P2\n22. P3 swaps partners with P11\n23. P6 swaps partners with P5\n24. P9 swaps partners with P3\n25. P8 swaps partners with P9\n26. P6 swaps partners with P10\n27. P5 swaps partners with P8\n28. P10 swaps partners with P3\n29. P11 swaps partners with P4\n30. P7 swaps partners with P10\n31. P5 swaps partners with P6\n32. P4 swaps partners with P0\n33. P7 swaps partners with P6\n34. P5 swaps partners with P3\n35. P10 swaps partners with P8\n36. P2 swaps partners with P3\n37. P5 swaps partners with P6\n38. P6 swaps partners with P0\n39. P0 swaps partners with P5\n40. P11 swaps partners with P6\n\nQuestion: who is P0's partner after all the operations?\n(A) P7\n(B) P4\n(C) P6\n(D) P5\n\nWork as briefly as you can. Reply with one final line exactly of the form: ANSWER: (X)"
+          },
+          "oracle": {
+            "pattern": "^ANSWER:\\s*\\(C\\)\\s*$"
+          },
+          "max_tokens": 4096,
+          "held_out": true
+        }
+      ]
+    }
+  ]
+}

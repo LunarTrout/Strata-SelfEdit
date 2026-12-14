@@ -1,0 +1,70 @@
+{
+  "budget": {
+    "max_total_tokens": 14000
+  },
+  "groups": [
+    {
+      "cases": [
+        {
+          "graders": [
+            {
+              "id": "regex"
+            }
+          ],
+          "id": "state-step-37",
+          "input": {
+            "prompt": "Each person initially owns the same-index object (P0 owns O0, etc.). Every operation swaps the objects held by the two named people. Work through these swaps in order:\n1. P1<->P4\n2. P0<->P5\n3. P5<->P3\n4. P1<->P5\n5. P7<->P4\n6. P4<->P3\n7. P6<->P3\n8. P2<->P6\n9. P0<->P7\n10. P6<->P0\n11. P4<->P2\n12. P6<->P7\n13. P5<->P7\n14. P0<->P6\n15. P3<->P4\n16. P6<->P0\n17. P0<->P7\n18. P5<->P0\nNow process one more swap: P3<->P0. Give four values precisely as BEFORE P3 (object) P0 (object); AFTER P3 (object) P0 (object). No other text in the final answer."
+          },
+          "oracle": {
+            "pattern": "(?is)^(?:(?!\\bO\\d+\\b).)*\\bO7\\b(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*\\bO7\\b(?:(?!\\bO\\d+\\b).)*$"
+          }
+        },
+        {
+          "graders": [
+            {
+              "id": "regex"
+            }
+          ],
+          "id": "state-step-43",
+          "input": {
+            "prompt": "Each person initially owns the same-index object (P0 owns O0, etc.). Every operation swaps the objects held by the two named people. Work through these swaps in order:\n1. P0<->P2\n2. P2<->P3\n3. P5<->P7\n4. P1<->P3\n5. P7<->P4\n6. P0<->P4\n7. P6<->P4\n8. P5<->P4\n9. P6<->P3\n10. P2<->P0\n11. P1<->P6\n12. P1<->P3\n13. P2<->P0\n14. P2<->P4\n15. P7<->P1\n16. P6<->P4\n17. P4<->P7\n18. P2<->P3\n19. P1<->P0\n20. P0<->P1\n21. P0<->P6\n22. P2<->P7\n23. P4<->P0\n24. P1<->P6\nNow process one more swap: P0<->P7. Give four values precisely as BEFORE P0 (object) P7 (object); AFTER P0 (object) P7 (object). No other text in the final answer."
+          },
+          "oracle": {
+            "pattern": "(?is)^(?:(?!\\bO\\d+\\b).)*\\bO2\\b(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*\\bO2\\b(?:(?!\\bO\\d+\\b).)*$"
+          }
+        },
+        {
+          "graders": [
+            {
+              "id": "regex"
+            }
+          ],
+          "id": "state-step-59",
+          "input": {
+            "prompt": "Each person initially owns the same-index object (P0 owns O0, etc.). Every operation swaps the objects held by the two named people. Work through these swaps in order:\n1. P3<->P0\n2. P7<->P0\n3. P2<->P6\n4. P4<->P5\n5. P0<->P5\n6. P0<->P6\n7. P7<->P3\n8. P7<->P6\n9. P4<->P6\n10. P2<->P5\n11. P5<->P7\n12. P2<->P4\n13. P1<->P0\n14. P5<->P7\n15. P0<->P6\n16. P5<->P2\n17. P1<->P0\n18. P3<->P5\n19. P1<->P4\n20. P1<->P2\n21. P4<->P0\n22. P1<->P6\n23. P5<->P4\n24. P2<->P5\n25. P6<->P0\n26. P1<->P3\n27. P4<->P7\n28. P3<->P2\n29. P6<->P5\n30. P4<->P7\nNow process one more swap: P2<->P6. Give four values precisely as BEFORE P2 (object) P6 (object); AFTER P2 (object) P6 (object). No other text in the final answer."
+          },
+          "oracle": {
+            "pattern": "(?is)^(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*\\bO7\\b(?:(?!\\bO\\d+\\b).)*\\bO7\\b(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*$"
+          }
+        }
+      ],
+      "defaults": {
+        "driver": {
+          "id": "pi_prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "exact_answer"
+          }
+        ]
+      },
+      "id": "transition"
+    }
+  ],
+  "max_tokens": 2400,
+  "name": "state-transition-semantic-max",
+  "promotion": "diagnostic",
+  "reasoning_budget_tokens": 2000,
+  "reasoning_effort": "max"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "rank3-paired-confirmation",
+  "promotion": "diagnostic",
+  "note": "Paired confirmation of c89b2192aec3427826e683e5 -- rank 3 on blk.23.attn_output.weight, packed from a THREE-row fit after build_projection_program showed that requesting rank 3 with one row silently returns rank 1.  Its bbeh-hard screen returned wins 2 / losses 0 against bare, and both wins cost the candidate FEWER tokens than base.\n\nThis package asks the three questions the screen cannot: does it survive the paired runner (which compares against the parent, not bare), does either win repeat, and was the wall binding web_of_lies-1?\n\nNote what is being confirmed: rank 3 at DEFAULT protection, i.e. the variant whose protected_shift_rms was 36x larger than rank 1's.  If this confirms, the disturbance carries signal and the protection trade-off was measuring the wrong axis.",
+  "source": "bench/bbeh-hard.json (BIG-Bench Extra Hard subset, arXiv 2502.19187v2)",
+  "reasoning_effort": "max",
+  "budget": {
+    "max_total_tokens": 200000
+  },
+  "groups": [
+    {
+      "id": "rank3_confirm",
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "contains"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "word_sorting-0",
+          "why": "quick_eval win: base failed with an empty tail at 700, candidate passed 'Final answer: 2' at 504",
+          "fresh_replay": true,
+          "held_out": true,
+          "input": {
+            "prompt": "\nYou are an expert in word sorting. You will be provided with a list of words and the steps taken, in the form of thoughts, to arrange them in alphabetical order.\nYour job is to identify the first step that was a mistake in reasoning about the order of the words. This can be misunderstanding the order of\nthe alphabet or getting the word or letter wrong or missing a word entirely.\nQ: Sort the following words alphabetically: List: bragging stimuli tinny acton dome bolivia gardner posit thinnish polymerase markovian trachea easy liquidate bag perjure beard aborigine\nThought 1: I should start by looking at the first letter of the words in the list. The first letter: \"bragging\": \"b\" (2). \"stimuli\": \"s\" (19). \"tinny\": \"t\" (20). \"acton\": \"a\" (1). \"dome\": \"d\" (4). \"bolivia\": \"b\" (2). \"gardner\": \"g\" (7). \"posit\": \"p\" (16). \"thinnish\": \"t\" (20). \"polymerase\": \"p\" (16). \"markovian\": \"m\" (13). \"trachea\": \"t\" (20). \"easy\": \"e\" (5). \"liquidate\": \"l\" (12). \"bag\": \"b\" (2). \"perjure\": \"p\" (16). \"beard\": \"b\" (2). \"aborigine\": \"a\" (1).\nThought 2: We now have: (1) [\"aborigine\" ? \"acton\" ? \"easy\"] < (2) [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < (4) \"dome\" < (5) \"easy\" < (7) \"gardner\" < (12) \"liquidate\" < (13) \"markovian\" < (16) [\"posit\" ? \"polymerase\" ? \"perjure\"] < (19) \"stimuli\" < (20) [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 3: Now let's sort this subpart [\"aborigine\" ? \"acton\" ? \"easy\"] by looking at their second letters. The second letter: \"aborigine\": \"b\" (2). \"acton\": \"c\" (3). \"easy\": \"a\" (1).\nThought 4: We now have: (1) \"easy\" < (2) \"aborigine\" < (3) \"acton\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 5: Now let's sort this subpart [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] by looking at their second letters. The second letter: \"bag\": \"a\" (1). \"bolivia\": \"o\" (15). \"beard\": \"e\" (5). \"bragging\": \"r\" (18).\nThought 6: We now have: (1) \"bag\" < (5) \"beard\" < (15) \"bolivia\" < (18) \"bragging\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 7: Now let's sort this subpart [\"posit\" ? \"polymerase\" ? \"perjure\"] by looking at their second letters. The second letter: \"posit\": \"o\" (15). \"polymerase\": \"o\" (15). \"perjure\": \"e\" (5).\nThought 8: We now have: (5) \"perjure\" < (15) [\"posit\" ? \"polymerase\"] for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < [\"posit\" ? \"polymerase\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 9: Now let's sort this subpart [\"posit\" ? \"polymerase\"] by looking at their third letters. The third letter: \"posit\": \"s\" (19). \"polymerase\": \"y\" (25).\nThought 10: We now have: (19) \"posit\" < (25) \"polymerase\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 11: Now let's sort this subpart [\"tinny\" ? \"thinnish\" ? \"trachea\"] by looking at their second letters. The second letter: \"tinny\": \"i\" (9). \"thinnish\": \"i\" (9). \"trachea\": \"r\" (18).\nThought 12: We now have: (9) [\"tinny\" ? \"thinnish\"] < (18) \"trachea\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < \"tinny\" < \"thinnish\" < \"trachea\".\nThought 13: I have now sorted all the words. The answer is aborigine acton bag beard bolivia bragging dome easy gardner liquidate markovian perjure posit polymerase stimuli tinny thinnish trachea\nQ: Is there a mistake in this sequence? Write \"No\" if there are no mistakes, or the number N if there is a mistake in Thought N.\n"
+          },
+          "oracle": {
+            "answer": "2"
+          },
+          "max_tokens": 700
+        },
+        {
+          "id": "web_of_lies-0",
+          "why": "quick_eval win AND the one case rank-3 flipped relative to the rank-1 leader's screen",
+          "fresh_replay": true,
+          "held_out": true,
+          "input": {
+            "prompt": "In this question, assume each person either always tells the truth or always lies. Liam is at the botanical garden. The person at the hotel says the person at the airport lies. The person at the barbershop says the person at the botanical garden tells the truth. Soren is at the restaurant. The person at the zoo says the person at the art gallery tells the truth. The person at the airport says the person at the skate park lies. The person at the aquarium tells the truth. The person at the restaurant tells the truth. Ayaan is at the barbershop. Anika is at the art gallery. Kehinde is at the museum. Charlie is at the school. The person at the observatory says the person at the zoo lies. The person at the botanical garden says the person at the airport tells the truth. The person at the zoo tells the truth. Zara is at the aquarium. The person at the airport says the person at the observatory tells the truth. Devika is at the airport. The person at the museum tells the truth. Ethan is at the campground. Luna is at the skate park. The person at the campground says the person at the zoo tells the truth. Theo is at the observatory. Farid is at the zoo. Grace is at the hotel. The person at the school tells the truth. Does the person at the botanical garden tell the truth? Does the person at the airport tell the truth? Does the person at the observatory tell the truth? Your answer should be a list of three words, yes or no (for example, yes, no, yes)."
+          },
+          "oracle": {
+            "answer": "no, no, no"
+          },
+          "max_tokens": 500
+        },
+        {
+          "id": "web_of_lies-1",
+          "why": "budget control: both_failed at 1200/1200 in the screen; ceiling raised to test sufficiency",
+          "fresh_replay": true,
+          "held_out": false,
+          "input": {
+            "prompt": "In this question, assume each person either always tells the truth or always lies. Osborne says Meredith tells the truth. Inga says Sherrie lies. Vina says Raymond tells the truth. Odette says Mandy lies. Leda says Jerry lies. Melinda says Orin tells the truth. Teressa says either exactly two of Tamika, Osborne and Meredith tell the truth or none of them. Jamey says exactly one of Phoebe, Mina and Ocean tells the truth.Ocean says Mina lies. Ophelia says Olivia lies. Rashida says either exactly two of Andree, Orla and Millicent tell the truth or none of them. Shaunda says either all three of Ryan, Odysseus and Maxwell lie, or two of them tell the truth. Shenna says Jaymie tells the truth. Ottoline says Mercedes lies. Sima says Sal lies. Orla says Millicent tells the truth. Oswin says Mike lies. Tamika tells the truth. Mickey says Oona lies. Kristian says either all three of Shaunda, Micah and Owen tell the truth or only one of them. Micah says Owen tells the truth. Odysseus says Maxwell tells the truth. Sal says either exactly two of Inga, Mia and Otis tell the truth or none of them. Millicent says Orla tells the truth. Olympia says Sanket lies. Ryan says Sima, Octavia and Milo all tell the truth. Milo says Megan lies. Otis says Mia tells the truth. Yoland says exactly one of Antwan, Oona and Mickey tell the truth. Otto says Olaf lies. Andree says either all three of Kristian, Melanie and Melvin tell the truth or only one of them. Olivia says Ophelia lies. Antwan says only one of Teressa, Oliver and Odette tells the truth. Sanket says Olympia lies. Mina says Ocean lies. Oona says Mickey lies. Maxwell says Odysseus tells the truth. Sherrie says exactly one of Vina, Mike and Oswin tell the truth. Meredith says Osborne tells the truth. Jaymie says Jamey, Milton and Ottoline all tell the truth. Willian says exactly one of Shenna, Olivia and Ophelia tells the truth.Melanie says Melvin tells the truth. Kandi says either all three of Willian, Orin and Melinda tell the truth or only one of them. Mike says Oswin lies. Jerry says exactly one of Rashida, Sanket and Olympia tells the truth.Oliver says Mandy tells the truth. Olaf says Otto lies. Phoebe says exactly two of Yoland, Olaf and Otto tells the truth. Owen says Micah tells the truth. Milton says Mercedes tells the truth. Orin says Melinda tells the truth. Melvin says Melanie tells the truth. Mia says Otis tells the truth. Octavia says Megan tells the truth. Raymond says Kandi tells the truth. Do Sherrie, Raymond, and Leda tell the truth? Your answer should be a list of three words separated by commas. Each of them must be either yes (if the person tells the truth), no (if the person lies), or unknown (if the person's truth cannot be determined). For example, <unknown, no, yes> or <yes, yes, yes>."
+          },
+          "oracle": {
+            "answer": "no, yes, no"
+          },
+          "max_tokens": 8192,
+          "ceiling_raised_from": 1200
+        }
+      ]
+    }
+  ]
+}

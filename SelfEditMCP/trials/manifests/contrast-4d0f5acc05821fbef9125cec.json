@@ -1,0 +1,192 @@
+{
+  "budget": {
+    "max_total_tokens": 496384
+  },
+  "experiment": {
+    "contrast_replay": true,
+    "control": [
+      "84dac113561387605a59415c",
+      "time_arithmetic-0"
+    ],
+    "origin": [
+      "84dac113561387605a59415c",
+      "hyperbaton-0"
+    ]
+  },
+  "groups": [
+    {
+      "cases": [
+        {
+          "driver": {
+            "id": "pi_prompt",
+            "version": "1"
+          },
+          "family": "short-answer-wide",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "exact_answer"
+            }
+          ],
+          "held_out": false,
+          "id": "probe-0",
+          "input": {
+            "prompt": "In a variant of English, we are given that the following sentences have correct adjective order:\n(1) brown book (2) chinese cloth hammer (3) huge plate (4) small shirt (5) old blue pencil (6) old scissors (7) ancient fire extinguisher (8) walking scissors (9) medium-size shoe (10) old umbrella (11) brazilian leather table (12) normal-size umbrella (13) nice drinking apple (14) fiberglass fork (15) old-fashioned toolbox (16) ancient wallet (17) ethiopian paper bird (18) brand-new car key (19) ancient blue shoe (20) mexican cardboard drill (21) old drill (22) awful exercise wrench (23) brown wallet (24) ancient lamp (25) spherical cup (26) teal car (27) brand-new necklace (28) brand-new brown trash can (29) large bird (30) turkish steel flower pot (31) spherical shoe (32) brand-new magenta bed (33) leather speaker (34) obnoxious sofa (35) russian iron speaker (36) silly exercise umbrella (37) walking bottle (38) spherical normal-size stapler (39) vietnamese iron piano (40) silly book (41) whittling drill (42) silly chair (43) whittling chair (44) red bowl (45) prismlike normal-size key (46) good car (47) magenta calculator (48) ridiculous walking bag (49) square medium-size pen (50) drinking candle (51) tiny shoe (52) square ball (53) white car (54) ancient pink speaker (55) small scissors (56) old gray sunglasses (57) circular jar (58) archaic candle (59) typing pencil (60) archaic toolbox (61) violet key (62) midsize house (63) bangladeshi cloth wallet (64) ancient green hammer (65) walking car key (66) brand-new magenta pencil (67) pakistani plastic brush (68) lovely drinking watch (69) chinese cardboard cup (70) rectangular big pencil (71) brazilian hammer (72) brazilian trash can (73) drinking ruler (74) brand-new apple (75) triangular cup (76) driving toolbox (77) triangular canvas (78) little box (79) snorkeling lamp (80) driving wallet (81) square earring (82) mysterious banana (83) huge ring (84) drinking apple (85) rectangular sunglasses (86) square normal-size ball (87) massive plate (88) nigerian drill (89) enormous umbrella (90) triangular large lamp (91) russian chair (92) triangular midsize chair (93) whittling brush (94) nice drinking table (95) circular guitar (96) thai wool bowl (97) ridiculous drinking ruler (98) hiking ruler (99) congolese screwdriver (100) walking spoon (101) square medium-size camera (102) walking sofa (103) terrible table (104) terrible bag (105) old house (106) pyramidal bed (107) rectangular massive car key (108) filipino leather flower pot (109) smoking plier (110) awful shoe (111) plastic lamp (112) violet sofa (113) new white bed (114) pakistani wool earring (115) circular medium-size marker (116) russian banana (117) big bird (118) prismlike car (119) new crimson bed (120) lovely drinking pen (121) aqua umbrella (122) brand-new calculator (123) blue plier (124) thai flower pot (125) brand-new bed (126) massive sunglasses (127) silly walking shoe (128) iron hat (129) violet hammer (130) vietnamese cardboard guitar (131) leather bed (132) old marker (133) old clock (134) ancient stapler (135) brazilian piano (136) mysterious speaker (137) good hiking earring (138) prismlike small vase (139) brand-new brush (140) brand-new red brush (141) vietnamese table (142) ancient pink dog (143) awful bicycle (144) chinese cloth chair (145) german cardboard wallet (146) circular enormous apple (147) old bag (148) new flower pot (149) spherical midsize camera (150) rubber fork (151) walking knife (152) brand-new yellow fire extinguisher (153) tiny plate (154) cardboard ball (155) medium-size necklace (156) circular clock (157) pyramidal midsize camera (158) repulsive camera (159) ancient ruler (160) fiberglass apple (161) exercise scissors (162) fiberglass key (163) ethiopian leather canvas (164) lovely driving house (165) pyramidal ball (166) steel sunglasses (167) new box (168) glass hammer (169) eating bowl (170) indonesian brush (171) wonderful eating plier (172) repulsive house (173) spherical ball (174) red sofa (175) terrible banana (176) spherical normal-size sunglasses (177) magenta house (178) steel banana (179) turkish leather bird (180) silly candle (181) good calculator (182) old-fashioned indigo spoon (183) teal necklace (184) awful canvas (185) triangular spoon (186) tiny vase (187) hiking guitar (188) nice lamp (189) indian glass vase (190) large hammer (191) triangular massive spoon (192) triangular sunglasses (193) russian leather stapler (194) plastic jar (195) rectangular tiny scissors (196) wonderful necklace (197) bangladeshi wool calculator (198) mysterious whittling drill (199) little car (200) ancient aqua screwdriver (201) square normal-size sunglasses (202) brand-new indigo clock (203) wonderful whittling trash can (204) indian cardboard bottle (205) big house (206) mexican lamp (207) massive flower pot (208) pyramidal spoon (209) triangular speaker (210) good snorkeling flower pot (211) eating filipino maroon dog (212) indonesian car (213) whittling shoe (214) enormous shoe (215) circular enormous candle (216) pyramidal umbrella (217) japanese car key (218) iranian glass stapler (219) normal-size calculator (220) vietnamese pencil (221) ethiopian wrench (222) black toolbox (223) snorkeling bowl (224) blue guitar (225) chinese cardboard jar (226) silly snorkeling shirt (227) eating lamp (228) ridiculous walking ball (229) mysterious cardboard archaic plate (230) wood speaker (231) rectangular brush (232) repulsive driving scissors (233) magenta drill (234) rectangular earring (235) archaic earring (236) driving hammer (237) indian wallet (238) filipino book (239) rectangular little ruler (240) whittling sunglasses (241) silly hiking flower pot (242) ancient violet bird (243) tiny clock (244) pyramidal clock (245) exercise trash can (246) pyramidal bowl (247) spherical bottle\n\nIn this variant of English, which of the following sentences (Options A-J) use the correct adjective order? If none of the sentences (Options A-J) use the correct adjective order, select option K. Select all that apply.\n(A) huge pyramidal congolese glass ancient black typing obnoxious car key\n(B) pyramidal massive bangladeshi fiberglass archaic yellow pen\n(C) walking filipino cardboard new yellow circular little table\n(D) silly driving egyptian fiberglass archaic yellow ruler\n(E) big mexican iron ancient red hiking obnoxious sunglasses\n(F) medium-size circular ethiopian wood new maroon brush\n(G) pyramidal mexican plastic brand-new white drinking lovely fork\n(H) repulsive whittling chinese iron old-fashioned blue medium-size pyramidal sunglasses\n(I) mysterious snorkeling thai wood ancient yellow square big hammer\n(J) lovely drinking japanese rubber ancient gray midsize fire extinguisher\n(K) None of the above\n\nProvide your final answer as a concatenation of all the correct choices. For example, if B and C have correct adjective order, then your final answer must be \"BC\".\nReply with only the final value, nothing else."
+          },
+          "max_tokens": 2048,
+          "oracle": {
+            "answer": "D"
+          },
+          "reasoning_budget_tokens": 2048,
+          "reasoning_effort": "max",
+          "regression": false,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "BIG-Bench Extra Hard",
+            "grader": "exact_answer unchanged; prompt requests the value only",
+            "id": "hyperbaton-0",
+            "revision": "arXiv 2502.19187v2",
+            "url": "https://arxiv.org/abs/2502.19187"
+          }
+        },
+        {
+          "driver": {
+            "id": "pi_prompt",
+            "version": "1"
+          },
+          "family": "short-answer-wide",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "exact_answer"
+            }
+          ],
+          "held_out": false,
+          "id": "probe-1",
+          "input": {
+            "prompt": "In a variant of English, we are given that the following sentences have correct adjective order:\n(1) brown book (2) chinese cloth hammer (3) huge plate (4) small shirt (5) old blue pencil (6) old scissors (7) ancient fire extinguisher (8) walking scissors (9) medium-size shoe (10) old umbrella (11) brazilian leather table (12) normal-size umbrella (13) nice drinking apple (14) fiberglass fork (15) old-fashioned toolbox (16) ancient wallet (17) ethiopian paper bird (18) brand-new car key (19) ancient blue shoe (20) mexican cardboard drill (21) old drill (22) awful exercise wrench (23) brown wallet (24) ancient lamp (25) spherical cup (26) teal car (27) brand-new necklace (28) brand-new brown trash can (29) large bird (30) turkish steel flower pot (31) spherical shoe (32) brand-new magenta bed (33) leather speaker (34) obnoxious sofa (35) russian iron speaker (36) silly exercise umbrella (37) walking bottle (38) spherical normal-size stapler (39) vietnamese iron piano (40) silly book (41) whittling drill (42) silly chair (43) whittling chair (44) red bowl (45) prismlike normal-size key (46) good car (47) magenta calculator (48) ridiculous walking bag (49) square medium-size pen (50) drinking candle (51) tiny shoe (52) square ball (53) white car (54) ancient pink speaker (55) small scissors (56) old gray sunglasses (57) circular jar (58) archaic candle (59) typing pencil (60) archaic toolbox (61) violet key (62) midsize house (63) bangladeshi cloth wallet (64) ancient green hammer (65) walking car key (66) brand-new magenta pencil (67) pakistani plastic brush (68) lovely drinking watch (69) chinese cardboard cup (70) rectangular big pencil (71) brazilian hammer (72) brazilian trash can (73) drinking ruler (74) brand-new apple (75) triangular cup (76) driving toolbox (77) triangular canvas (78) little box (79) snorkeling lamp (80) driving wallet (81) square earring (82) mysterious banana (83) huge ring (84) drinking apple (85) rectangular sunglasses (86) square normal-size ball (87) massive plate (88) nigerian drill (89) enormous umbrella (90) triangular large lamp (91) russian chair (92) triangular midsize chair (93) whittling brush (94) nice drinking table (95) circular guitar (96) thai wool bowl (97) ridiculous drinking ruler (98) hiking ruler (99) congolese screwdriver (100) walking spoon (101) square medium-size camera (102) walking sofa (103) terrible table (104) terrible bag (105) old house (106) pyramidal bed (107) rectangular massive car key (108) filipino leather flower pot (109) smoking plier (110) awful shoe (111) plastic lamp (112) violet sofa (113) new white bed (114) pakistani wool earring (115) circular medium-size marker (116) russian banana (117) big bird (118) prismlike car (119) new crimson bed (120) lovely drinking pen (121) aqua umbrella (122) brand-new calculator (123) blue plier (124) thai flower pot (125) brand-new bed (126) massive sunglasses (127) silly walking shoe (128) iron hat (129) violet hammer (130) vietnamese cardboard guitar (131) leather bed (132) old marker (133) old clock (134) ancient stapler (135) brazilian piano (136) mysterious speaker (137) good hiking earring (138) prismlike small vase (139) brand-new brush (140) brand-new red brush (141) vietnamese table (142) ancient pink dog (143) awful bicycle (144) chinese cloth chair (145) german cardboard wallet (146) circular enormous apple (147) old bag (148) new flower pot (149) spherical midsize camera (150) rubber fork (151) walking knife (152) brand-new yellow fire extinguisher (153) tiny plate (154) cardboard ball (155) medium-size necklace (156) circular clock (157) pyramidal midsize camera (158) repulsive camera (159) ancient ruler (160) fiberglass apple (161) exercise scissors (162) fiberglass key (163) ethiopian leather canvas (164) lovely driving house (165) pyramidal ball (166) steel sunglasses (167) new box (168) glass hammer (169) eating bowl (170) indonesian brush (171) wonderful eating plier (172) repulsive house (173) spherical ball (174) red sofa (175) terrible banana (176) spherical normal-size sunglasses (177) magenta house (178) steel banana (179) turkish leather bird (180) silly candle (181) good calculator (182) old-fashioned indigo spoon (183) teal necklace (184) awful canvas (185) triangular spoon (186) tiny vase (187) hiking guitar (188) nice lamp (189) indian glass vase (190) large hammer (191) triangular massive spoon (192) triangular sunglasses (193) russian leather stapler (194) plastic jar (195) rectangular tiny scissors (196) wonderful necklace (197) bangladeshi wool calculator (198) mysterious whittling drill (199) little car (200) ancient aqua screwdriver (201) square normal-size sunglasses (202) brand-new indigo clock (203) wonderful whittling trash can (204) indian cardboard bottle (205) big house (206) mexican lamp (207) massive flower pot (208) pyramidal spoon (209) triangular speaker (210) good snorkeling flower pot (211) eating filipino maroon dog (212) indonesian car (213) whittling shoe (214) enormous shoe (215) circular enormous candle (216) pyramidal umbrella (217) japanese car key (218) iranian glass stapler (219) normal-size calculator (220) vietnamese pencil (221) ethiopian wrench (222) black toolbox (223) snorkeling bowl (224) blue guitar (225) chinese cardboard jar (226) silly snorkeling shirt (227) eating lamp (228) ridiculous walking ball (229) mysterious cardboard archaic plate (230) wood speaker (231) rectangular brush (232) repulsive driving scissors (233) magenta drill (234) rectangular earring (235) archaic earring (236) driving hammer (237) indian wallet (238) filipino book (239) rectangular little ruler (240) whittling sunglasses (241) silly hiking flower pot (242) ancient violet bird (243) tiny clock (244) pyramidal clock (245) exercise trash can (246) pyramidal bowl (247) spherical bottle\n\nIn this variant of English, which of the following sentences (Options A-J) use the correct adjective order? If none of the sentences (Options A-J) use the correct adjective order, select option K. Select all that apply.\n(A) huge pyramidal congolese glass ancient black typing obnoxious car key\n(B) pyramidal massive bangladeshi fiberglass archaic yellow pen\n(C) walking filipino cardboard new yellow circular little table\n(D) silly driving egyptian fiberglass archaic yellow ruler\n(E) big mexican iron ancient red hiking obnoxious sunglasses\n(F) medium-size circular ethiopian wood new maroon brush\n(G) pyramidal mexican plastic brand-new white drinking lovely fork\n(H) repulsive whittling chinese iron old-fashioned blue medium-size pyramidal sunglasses\n(I) mysterious snorkeling thai wood ancient yellow square big hammer\n(J) lovely drinking japanese rubber ancient gray midsize fire extinguisher\n(K) None of the above\n\nProvide your final answer as a concatenation of all the correct choices. For example, if B and C have correct adjective order, then your final answer must be \"BC\".\nReply with only the final value, nothing else."
+          },
+          "max_tokens": 2048,
+          "oracle": {
+            "answer": "D"
+          },
+          "reasoning_budget_tokens": 2048,
+          "reasoning_effort": "max",
+          "regression": false,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "BIG-Bench Extra Hard",
+            "grader": "exact_answer unchanged; prompt requests the value only",
+            "id": "hyperbaton-0",
+            "revision": "arXiv 2502.19187v2",
+            "url": "https://arxiv.org/abs/2502.19187"
+          }
+        },
+        {
+          "driver": {
+            "id": "pi_prompt",
+            "version": "1"
+          },
+          "family": "short-answer-wide",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "exact_answer"
+            }
+          ],
+          "held_out": false,
+          "id": "probe-2",
+          "input": {
+            "prompt": "In a variant of English, we are given that the following sentences have correct adjective order:\n(1) brown book (2) chinese cloth hammer (3) huge plate (4) small shirt (5) old blue pencil (6) old scissors (7) ancient fire extinguisher (8) walking scissors (9) medium-size shoe (10) old umbrella (11) brazilian leather table (12) normal-size umbrella (13) nice drinking apple (14) fiberglass fork (15) old-fashioned toolbox (16) ancient wallet (17) ethiopian paper bird (18) brand-new car key (19) ancient blue shoe (20) mexican cardboard drill (21) old drill (22) awful exercise wrench (23) brown wallet (24) ancient lamp (25) spherical cup (26) teal car (27) brand-new necklace (28) brand-new brown trash can (29) large bird (30) turkish steel flower pot (31) spherical shoe (32) brand-new magenta bed (33) leather speaker (34) obnoxious sofa (35) russian iron speaker (36) silly exercise umbrella (37) walking bottle (38) spherical normal-size stapler (39) vietnamese iron piano (40) silly book (41) whittling drill (42) silly chair (43) whittling chair (44) red bowl (45) prismlike normal-size key (46) good car (47) magenta calculator (48) ridiculous walking bag (49) square medium-size pen (50) drinking candle (51) tiny shoe (52) square ball (53) white car (54) ancient pink speaker (55) small scissors (56) old gray sunglasses (57) circular jar (58) archaic candle (59) typing pencil (60) archaic toolbox (61) violet key (62) midsize house (63) bangladeshi cloth wallet (64) ancient green hammer (65) walking car key (66) brand-new magenta pencil (67) pakistani plastic brush (68) lovely drinking watch (69) chinese cardboard cup (70) rectangular big pencil (71) brazilian hammer (72) brazilian trash can (73) drinking ruler (74) brand-new apple (75) triangular cup (76) driving toolbox (77) triangular canvas (78) little box (79) snorkeling lamp (80) driving wallet (81) square earring (82) mysterious banana (83) huge ring (84) drinking apple (85) rectangular sunglasses (86) square normal-size ball (87) massive plate (88) nigerian drill (89) enormous umbrella (90) triangular large lamp (91) russian chair (92) triangular midsize chair (93) whittling brush (94) nice drinking table (95) circular guitar (96) thai wool bowl (97) ridiculous drinking ruler (98) hiking ruler (99) congolese screwdriver (100) walking spoon (101) square medium-size camera (102) walking sofa (103) terrible table (104) terrible bag (105) old house (106) pyramidal bed (107) rectangular massive car key (108) filipino leather flower pot (109) smoking plier (110) awful shoe (111) plastic lamp (112) violet sofa (113) new white bed (114) pakistani wool earring (115) circular medium-size marker (116) russian banana (117) big bird (118) prismlike car (119) new crimson bed (120) lovely drinking pen (121) aqua umbrella (122) brand-new calculator (123) blue plier (124) thai flower pot (125) brand-new bed (126) massive sunglasses (127) silly walking shoe (128) iron hat (129) violet hammer (130) vietnamese cardboard guitar (131) leather bed (132) old marker (133) old clock (134) ancient stapler (135) brazilian piano (136) mysterious speaker (137) good hiking earring (138) prismlike small vase (139) brand-new brush (140) brand-new red brush (141) vietnamese table (142) ancient pink dog (143) awful bicycle (144) chinese cloth chair (145) german cardboard wallet (146) circular enormous apple (147) old bag (148) new flower pot (149) spherical midsize camera (150) rubber fork (151) walking knife (152) brand-new yellow fire extinguisher (153) tiny plate (154) cardboard ball (155) medium-size necklace (156) circular clock (157) pyramidal midsize camera (158) repulsive camera (159) ancient ruler (160) fiberglass apple (161) exercise scissors (162) fiberglass key (163) ethiopian leather canvas (164) lovely driving house (165) pyramidal ball (166) steel sunglasses (167) new box (168) glass hammer (169) eating bowl (170) indonesian brush (171) wonderful eating plier (172) repulsive house (173) spherical ball (174) red sofa (175) terrible banana (176) spherical normal-size sunglasses (177) magenta house (178) steel banana (179) turkish leather bird (180) silly candle (181) good calculator (182) old-fashioned indigo spoon (183) teal necklace (184) awful canvas (185) triangular spoon (186) tiny vase (187) hiking guitar (188) nice lamp (189) indian glass vase (190) large hammer (191) triangular massive spoon (192) triangular sunglasses (193) russian leather stapler (194) plastic jar (195) rectangular tiny scissors (196) wonderful necklace (197) bangladeshi wool calculator (198) mysterious whittling drill (199) little car (200) ancient aqua screwdriver (201) square normal-size sunglasses (202) brand-new indigo clock (203) wonderful whittling trash can (204) indian cardboard bottle (205) big house (206) mexican lamp (207) massive flower pot (208) pyramidal spoon (209) triangular speaker (210) good snorkeling flower pot (211) eating filipino maroon dog (212) indonesian car (213) whittling shoe (214) enormous shoe (215) circular enormous candle (216) pyramidal umbrella (217) japanese car key (218) iranian glass stapler (219) normal-size calculator (220) vietnamese pencil (221) ethiopian wrench (222) black toolbox (223) snorkeling bowl (224) blue guitar (225) chinese cardboard jar (226) silly snorkeling shirt (227) eating lamp (228) ridiculous walking ball (229) mysterious cardboard archaic plate (230) wood speaker (231) rectangular brush (232) repulsive driving scissors (233) magenta drill (234) rectangular earring (235) archaic earring (236) driving hammer (237) indian wallet (238) filipino book (239) rectangular little ruler (240) whittling sunglasses (241) silly hiking flower pot (242) ancient violet bird (243) tiny clock (244) pyramidal clock (245) exercise trash can (246) pyramidal bowl (247) spherical bottle\n\nIn this variant of English, which of the following sentences (Options A-J) use the correct adjective order? If none of the sentences (Options A-J) use the correct adjective order, select option K. Select all that apply.\n(A) huge pyramidal congolese glass ancient black typing obnoxious car key\n(B) pyramidal massive bangladeshi fiberglass archaic yellow pen\n(C) walking filipino cardboard new yellow circular little table\n(D) silly driving egyptian fiberglass archaic yellow ruler\n(E) big mexican iron ancient red hiking obnoxious sunglasses\n(F) medium-size circular ethiopian wood new maroon brush\n(G) pyramidal mexican plastic brand-new white drinking lovely fork\n(H) repulsive whittling chinese iron old-fashioned blue medium-size pyramidal sunglasses\n(I) mysterious snorkeling thai wood ancient yellow square big hammer\n(J) lovely drinking japanese rubber ancient gray midsize fire extinguisher\n(K) None of the above\n\nProvide your final answer as a concatenation of all the correct choices. For example, if B and C have correct adjective order, then your final answer must be \"BC\".\nReply with only the final value, nothing else."
+          },
+          "max_tokens": 2048,
+          "oracle": {
+            "answer": "D"
+          },
+          "reasoning_budget_tokens": 2048,
+          "reasoning_effort": "max",
+          "regression": false,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "BIG-Bench Extra Hard",
+            "grader": "exact_answer unchanged; prompt requests the value only",
+            "id": "hyperbaton-0",
+            "revision": "arXiv 2502.19187v2",
+            "url": "https://arxiv.org/abs/2502.19187"
+          }
+        },
+        {
+          "driver": {
+            "id": "pi_prompt",
+            "version": "1"
+          },
+          "family": "short-answer-wide",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "exact_answer"
+            }
+          ],
+          "held_out": false,
+          "id": "protected",
+          "input": {
+            "prompt": "Let the answer to Question1 be X.\n\nQuestion1: The birthdate of Camila is 1999-May-19. Today is 2002-Apr-22. Compute the age of Camila in days. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question2 be Y.\n\nQuestion2: Theodore was born on 2013-02-25. Compute his age in days on 2019-02-21. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question3 be Z.\n\nQuestion3: Joe was born on 2008-12-07. Compute his age in days on 2010-04-20. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet X' = X + 860, Y' = Y - 2183, and Z' = Z - 471.\n\nUse these values to solve Question4.\n\nQuestion4: Joe, Kyle, Jason, Lily, Emma have their exams at the following date/times( separated by ;): on April 23, 1865 at 16:36:30 (24hr); on 23 April, 1865 at 11 PM; on 04-19-1890; in July 2014; and on 14 Jul, 2014 at 01 PM respectively. Find the persons whose exams are strictly after the cut off date/time of X'-Y'-Z' 16:01:51 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].\nReply with only the final value, nothing else."
+          },
+          "max_tokens": 2048,
+          "oracle": {
+            "answer": "[emma, lily]"
+          },
+          "reasoning_budget_tokens": 2048,
+          "reasoning_effort": "max",
+          "regression": true,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "BIG-Bench Extra Hard",
+            "grader": "exact_answer unchanged; prompt requests the value only",
+            "id": "time_arithmetic-0",
+            "revision": "arXiv 2502.19187v2",
+            "url": "https://arxiv.org/abs/2502.19187"
+          }
+        }
+      ],
+      "id": "matched"
+    }
+  ],
+  "promotion": "diagnostic"
+}

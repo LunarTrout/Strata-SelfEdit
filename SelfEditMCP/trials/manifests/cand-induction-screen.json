@@ -1,0 +1,152 @@
+{
+ "name": "cand-induction-screen",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 160384
+ },
+ "groups": [
+  {
+   "id": "mixed",
+   "defaults": {
+    "driver": {
+     "id": "pi_workspace",
+     "version": "1"
+    }
+   },
+   "cases": [
+    {
+     "id": "arc-r0",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "017c7c7b",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/017c7c7b.json"
+     },
+     "driver": {
+      "id": "pi_workspace",
+      "version": "1"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 017c7c7b. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[0,1,0],[1,0,1],[0,1,0],[1,0,1],[0,1,0],[1,0,1]],\"output\":[[0,2,0],[2,0,2],[0,2,0],[2,0,2],[0,2,0],[2,0,2],[0,2,0],[2,0,2],[0,2,0]]},{\"input\":[[0,1,0],[1,1,0],[0,1,0],[0,1,1],[0,1,0],[1,1,0]],\"output\":[[0,2,0],[2,2,0],[0,2,0],[0,2,2],[0,2,0],[2,2,0],[0,2,0],[0,2,2],[0,2,0]]},{\"input\":[[0,1,0],[1,1,0],[0,1,0],[0,1,0],[1,1,0],[0,1,0]],\"output\":[[0,2,0],[2,2,0],[0,2,0],[0,2,0],[2,2,0],[0,2,0],[0,2,0],[2,2,0],[0,2,0]]}],\"test\":[{\"input\":[[1,1,1],[0,1,0],[0,1,0],[1,1,1],[0,1,0],[0,1,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 2, 2], [0, 2, 0], [0, 2, 0], [2, 2, 2], [0, 2, 0], [0, 2, 0], [2, 2, 2], [0, 2, 0], [0, 2, 0]]]\n"
+     },
+     "regression": false
+    },
+    {
+     "id": "arc-r1",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "017c7c7b",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/017c7c7b.json"
+     },
+     "driver": {
+      "id": "pi_workspace",
+      "version": "1"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 017c7c7b. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[0,1,0],[1,0,1],[0,1,0],[1,0,1],[0,1,0],[1,0,1]],\"output\":[[0,2,0],[2,0,2],[0,2,0],[2,0,2],[0,2,0],[2,0,2],[0,2,0],[2,0,2],[0,2,0]]},{\"input\":[[0,1,0],[1,1,0],[0,1,0],[0,1,1],[0,1,0],[1,1,0]],\"output\":[[0,2,0],[2,2,0],[0,2,0],[0,2,2],[0,2,0],[2,2,0],[0,2,0],[0,2,2],[0,2,0]]},{\"input\":[[0,1,0],[1,1,0],[0,1,0],[0,1,0],[1,1,0],[0,1,0]],\"output\":[[0,2,0],[2,2,0],[0,2,0],[0,2,0],[2,2,0],[0,2,0],[0,2,0],[2,2,0],[0,2,0]]}],\"test\":[{\"input\":[[1,1,1],[0,1,0],[0,1,0],[1,1,1],[0,1,0],[0,1,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 2, 2], [0, 2, 0], [0, 2, 0], [2, 2, 2], [0, 2, 0], [0, 2, 0], [2, 2, 2], [0, 2, 0], [0, 2, 0]]]\n"
+     },
+     "regression": false
+    },
+    {
+     "diagnostic_role": "observed",
+     "driver": {
+      "id": "workspace"
+     },
+     "family": null,
+     "fresh_replay": true,
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "id": "cross-task-regression",
+     "input": {
+      "capture_checkpoints": true,
+      "files": {
+       "check_move.py": "from move import move\r\n\r\nSAMPLE = [\r\n    [2, 2, 2, 2],\r\n    [0, 0, 0, 0],\r\n    [0, 0, 0, 0],\r\n    [4, 4, 8, 8],\r\n]\r\n\r\n# left\r\nb, s = move(SAMPLE, 'left')\r\nassert b == [[4, 4, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [8, 16, 0, 0]], b\r\nassert s == 32, s\r\n\r\n# right\r\nb, s = move(SAMPLE, 'right')\r\nassert b == [[0, 0, 4, 4], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 8, 16]], b\r\nassert s == 32, s\r\n\r\n# up\r\nb, s = move(SAMPLE, 'up')\r\nassert b == [[2, 2, 2, 2], [0, 0, 0, 0], [0, 0, 0, 0], [4, 4, 8, 8]], b\r\nassert s == 0, s\r\n\r\n# down\r\nb, s = move(SAMPLE, 'down')\r\nassert b == [[0, 0, 0, 0], [0, 0, 0, 0], [2, 2, 2, 2], [4, 4, 8, 8]], b\r\nassert s == 0, s\r\n\r\n# no chained merges: [4,2,2,0] -> [4,4,0,0], score 4\r\nb, s = move([[4, 2, 2, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left')\r\nassert b[0] == [4, 4, 0, 0] and s == 4, (b, s)\r\n\r\n# [2,2,4,4] -> [4,8,0,0], score 12\r\nb, s = move([[2, 2, 4, 4], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left')\r\nassert b[0] == [4, 8, 0, 0] and s == 12, (b, s)\r\n\r\n# [2,2,2,2] -> [4,4,0,0], score 8 (no triple merge)\r\nb, s = move([[2, 2, 2, 2], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left')\r\nassert b[0] == [4, 4, 0, 0] and s == 8, (b, s)\r\n\r\n# input not mutated, and result is a new object\r\norig = [[2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]\r\nsnapshot = [row[:] for row in orig]\r\nb, s = move(orig, 'left')\r\nassert orig == snapshot, orig\r\nassert b is not orig and b[0] is not orig[0]\r\nassert b == [[4, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]] and s == 4\r\n\r\n# empty board\r\nb, s = move([[0] * 4 for _ in range(4)], 'down')\r\nassert b == [[0] * 4 for _ in range(4)] and s == 0\r\n\r\nprint(\"all checks passed\")\r\n",
+       "move.py": "\"\"\"Single-move 2048 logic.\r\n\r\nmove(board, direction) -> (new_board, score)\r\n\"\"\"\r\n\r\nDIRECTIONS = ('left', 'right', 'up', 'down')\r\n\r\n\r\ndef move(board, direction):\r\n    \"\"\"Apply one 2048 move to a 4x4 board without mutating it.\r\n\r\n    Tiles slide as far as possible; equal adjacent tiles merge into their sum;\r\n    a tile produced by a merge cannot merge again in the same move.\r\n\r\n    Returns (new_board, score) where new_board is a fresh 4x4 list of lists and\r\n    score is the sum of all merged tile values.\r\n    \"\"\"\r\n    if direction not in DIRECTIONS:\r\n        raise ValueError(\"direction must be one of %s\" % (DIRECTIONS,))\r\n\r\n    n = len(board)\r\n    for row in board:\r\n        if len(row) != n:\r\n            raise ValueError(\"board must be square\")\r\n\r\n    reverse = direction in ('right', 'down')\r\n    horizontal = direction in ('left', 'right')\r\n\r\n    new_board = [[0] * n for _ in range(n)]\r\n    score = 0\r\n\r\n    for i in range(n):\r\n        # Collect the line, ordered so index 0 is the wall tiles slide toward.\r\n        if horizontal:\r\n            line = [board[i][j] for j in range(n)]\r\n        else:\r\n            line = [board[j][i] for j in range(n)]\r\n        if reverse:\r\n            line.reverse()\r\n\r\n        tiles = [t for t in line if t != 0]\r\n\r\n        merged = []\r\n        k = 0\r\n        while k < len(tiles):\r\n            if k + 1 < len(tiles) and tiles[k] == tiles[k + 1]:\r\n                value = tiles[k] + tiles[k + 1]\r\n                merged.append(value)\r\n                score += value\r\n                k += 2  # skip both: the new tile cannot merge again\r\n            else:\r\n                merged.append(tiles[k])\r\n                k += 1\r\n\r\n        merged.extend([0] * (n - len(merged)))\r\n        if reverse:\r\n            merged.reverse()\r\n\r\n        for j in range(n):\r\n            if horizontal:\r\n                new_board[i][j] = merged[j]\r\n            else:\r\n                new_board[j][i] = merged[j]\r\n\r\n    return new_board, score\r\n"
+      },
+      "max_steps": 3,
+      "resume_messages": [
+       {
+        "content": "You are a coding agent working alone in a sandbox directory. You act by replying with exactly one JSON object per turn, nothing else.\n\nAvailable actions:\n{\"tool\": \"list_dir\", \"args\": {\"path\": \".\"}}\n{\"tool\": \"read_file\", \"args\": {\"path\": \"evaler.py\"}}\n{\"tool\": \"write_file\", \"args\": {\"path\": \"evaler.py\", \"content\": \"<complete new file content>\"}}\n{\"tool\": \"run_shell\", \"args\": {\"command\": \"python repro.py\"}}\n\nWhen the task is done and verified, reply with {\"final\": \"<one short sentence>\"}.\nRules:\n- one JSON object per turn, no prose outside it;\n- paths are relative to the sandbox root; do not try to leave it;\n- write_file replaces the whole file, so include all of it;\n- run_shell is bash on Windows and has a short timeout;\n- diagnose before editing: read the reproduction, find the cause, then fix and re-run it.\n",
+        "role": "system"
+       },
+       {
+        "content": "Write Python code that defines exactly one function `move(board, direction)`. board is a 4x4 list of lists of ints (0 = empty), direction is 'left', 'right', 'up' or 'down'. Apply one 2048 move: all tiles slide as far as possible, equal adjacent tiles merge into their sum, a tile created by a merge cannot merge again in the same move, and no chained merges happen. Return a tuple `(new_board, score)` where new_board is a new 4x4 list of lists and score is the sum of all merged tile values. Do not mutate the input. Write it to move.py, then run a shell check that imports it and asserts the four directions on a sample board, and finish with {\"final\": ...} once the check passes.",
+        "role": "user"
+       },
+       {
+        "content": "{\"tool\": \"write_file\", \"args\": {\"path\": \"move.py\", \"content\": \"\\\"\\\"\\\"Single-move 2048 logic.\\n\\nmove(board, direction) -> (new_board, score)\\n\\\"\\\"\\\"\\n\\nDIRECTIONS = ('left', 'right', 'up', 'down')\\n\\n\\ndef move(board, direction):\\n    \\\"\\\"\\\"Apply one 2048 move to a 4x4 board without mutating it.\\n\\n    Tiles slide as far as possible; equal adjacent tiles merge into their sum;\\n    a tile produced by a merge cannot merge again in the same move.\\n\\n    Returns (new_board, score) where new_board is a fresh 4x4 list of lists and\\n    score is the sum of all merged tile values.\\n    \\\"\\\"\\\"\\n    if direction not in DIRECTIONS:\\n        raise ValueError(\\\"direction must be one of %s\\\" % (DIRECTIONS,))\\n\\n    n = len(board)\\n    for row in board:\\n        if len(row) != n:\\n            raise ValueError(\\\"board must be square\\\")\\n\\n    reverse = direction in ('right', 'down')\\n    horizontal = direction in ('left', 'right')\\n\\n    new_board = [[0] * n for _ in range(n)]\\n    score = 0\\n\\n    for i in range(n):\\n        # Collect the line, ordered so index 0 is the wall tiles slide toward.\\n        if horizontal:\\n            line = [board[i][j] for j in range(n)]\\n        else:\\n            line = [board[j][i] for j in range(n)]\\n        if reverse:\\n            line.reverse()\\n\\n        tiles = [t for t in line if t != 0]\\n\\n        merged = []\\n        k = 0\\n        while k < len(tiles):\\n            if k + 1 < len(tiles) and tiles[k] == tiles[k + 1]:\\n                value = tiles[k] + tiles[k + 1]\\n                merged.append(value)\\n                score += value\\n                k += 2  # skip both: the new tile cannot merge again\\n            else:\\n                merged.append(tiles[k])\\n                k += 1\\n\\n        merged.extend([0] * (n - len(merged)))\\n        if reverse:\\n            merged.reverse()\\n\\n        for j in range(n):\\n            if horizontal:\\n                new_board[i][j] = merged[j]\\n            else:\\n                new_board[j][i] = merged[j]\\n\\n    return new_board, score\\n\"}}\n\n\n{\"tool\": \"write_file\", \"args\": {\"path\": \"check_move.py\", \"content\": \"from move import move\\n\\nSAMPLE = [\\n    [2, 2, 2, 2],\\n    [0, 0, 0, 0],\\n    [0, 0, 0, 0],\\n    [4, 4, 8, 8],\\n]\\n\\n# left\\nb, s = move(SAMPLE, 'left')\\nassert b == [[4, 4, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [8, 16, 0, 0]], b\\nassert s == 32, s\\n\\n# right\\nb, s = move(SAMPLE, 'right')\\nassert b == [[0, 0, 4, 4], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 8, 16]], b\\nassert s == 32, s\\n\\n# up\\nb, s = move(SAMPLE, 'up')\\nassert b == [[2, 2, 2, 2], [0, 0, 0, 0], [0, 0, 0, 0], [4, 4, 8, 8]], b\\nassert s == 0, s\\n\\n# down\\nb, s = move(SAMPLE, 'down')\\nassert b == [[0, 0, 0, 0], [0, 0, 0, 0], [2, 2, 2, 2], [4, 4, 8, 8]], b\\nassert s == 0, s\\n\\n# no chained merges: [4,2,2,0] -> [4,4,0,0], score 4\\nb, s = move([[4, 2, 2, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left')\\nassert b[0] == [4, 4, 0, 0] and s == 4, (b, s)\\n\\n# [2,2,4,4] -> [4,8,0,0], score 12\\nb, s = move([[2, 2, 4, 4], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left')\\nassert b[0] == [4, 8, 0, 0] and s == 12, (b, s)\\n\\n# [2,2,2,2] -> [4,4,0,0], score 8 (no triple merge)\\nb, s = move([[2, 2, 2, 2], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left')\\nassert b[0] == [4, 4, 0, 0] and s == 8, (b, s)\\n\\n# input not mutated, and result is a new object\\norig = [[2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]\\nsnapshot = [row[:] for row in orig]\\nb, s = move(orig, 'left')\\nassert orig == snapshot, orig\\nassert b is not orig and b[0] is not orig[0]\\nassert b == [[4, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]] and s == 4\\n\\n# empty board\\nb, s = move([[0] * 4 for _ in range(4)], 'down')\\nassert b == [[0] * 4 for _ in range(4)] and s == 0\\n\\nprint(\\\"all checks passed\\\")\\n\"}}\n\n\n{\"tool\": \"run_shell\", \"args\": {\"command\": \"python check_move.py\"}}",
+        "role": "assistant"
+       },
+       {
+        "content": "OBSERVATION:\nwrote 1899 chars to move.py",
+        "role": "user"
+       },
+       {
+        "content": "{\"tool\": \"write_file\", \"args\": {\"path\": \"check_move.py\", \"content\": \"from move import move\\n\\nSAMPLE = [\\n    [2, 2, 2, 2],\\n    [0, 0, 0, 0],\\n    [0, 0, 0, 0],\\n    [4, 4, 8, 8],\\n]\\n\\n# left\\nb, s = move(SAMPLE, 'left')\\nassert b == [[4, 4, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [8, 16, 0, 0]], b\\nassert s == 32, s\\n\\n# right\\nb, s = move(SAMPLE, 'right')\\nassert b == [[0, 0, 4, 4], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 8, 16]], b\\nassert s == 32, s\\n\\n# up\\nb, s = move(SAMPLE, 'up')\\nassert b == [[2, 2, 2, 2], [0, 0, 0, 0], [0, 0, 0, 0], [4, 4, 8, 8]], b\\nassert s == 0, s\\n\\n# down\\nb, s = move(SAMPLE, 'down')\\nassert b == [[0, 0, 0, 0], [0, 0, 0, 0], [2, 2, 2, 2], [4, 4, 8, 8]], b\\nassert s == 0, s\\n\\n# no chained merges: [4,2,2,0] -> [4,4,0,0], score 4\\nb, s = move([[4, 2, 2, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left')\\nassert b[0] == [4, 4, 0, 0] and s == 4, (b, s)\\n\\n# [2,2,4,4] -> [4,8,0,0], score 12\\nb, s = move([[2, 2, 4, 4], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left')\\nassert b[0] == [4, 8, 0, 0] and s == 12, (b, s)\\n\\n# [2,2,2,2] -> [4,4,0,0], score 8 (no triple merge)\\nb, s = move([[2, 2, 2, 2], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left')\\nassert b[0] == [4, 4, 0, 0] and s == 8, (b, s)\\n\\n# input not mutated, and result is a new object\\norig = [[2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]\\nsnapshot = [row[:] for row in orig]\\nb, s = move(orig, 'left')\\nassert orig == snapshot, orig\\nassert b is not orig and b[0] is not orig[0]\\nassert b == [[4, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]] and s == 4\\n\\n# empty board\\nb, s = move([[0] * 4 for _ in range(4)], 'down')\\nassert b == [[0] * 4 for _ in range(4)] and s == 0\\n\\nprint(\\\"all checks passed\\\")\\n\"}}\n\n\n{\"tool\": \"run_shell\", \"args\": {\"command\": \"python check_move.py\"}}",
+        "role": "assistant"
+       },
+       {
+        "content": "OBSERVATION:\nwrote 1602 chars to check_move.py",
+        "role": "user"
+       }
+      ],
+      "step_tokens": 2048,
+      "task": "Continue from the archived checkpoint."
+     },
+     "oracle": {
+      "tests_code": "from move import move\n\ndef check(board, direction, want, score):\n    got, sc = move([row[:] for row in board], direction)\n    assert got == want, f\"{direction} {board}: got {got}, want {want}\"\n    assert sc == score, f\"{direction} {board}: score {sc}, want {score}\"\n\ncheck([[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 8)\ncheck([[2,2,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[4,4,8,8],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[8,16,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 24)\ncheck([[2,0,0,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,0,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,2,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,0,0,0],[2,0,0,0],[4,0,0,0],[4,0,0,0]], \"up\", [[4,0,0,0],[8,0,0,0],[0,0,0,0],[0,0,0,0]], 12)\ncheck([[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 0)\ncheck([[2,0,0,0],[0,0,0,0],[0,0,0,0],[2,0,0,0]], \"down\", [[0,0,0,0],[0,0,0,0],[0,0,0,0],[4,0,0,0]], 4)\nb = [[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]]\nsnap = [row[:] for row in b]\nnb, sc = move(b, \"left\")\nassert nb[0] == [4,4,0,0], nb\nassert b == snap, b\nassert nb is not b\nprint(\"OK\")"
+     },
+     "regression": true,
+     "source": null,
+     "max_tokens": 8192,
+     "held_out": false
+    }
+   ]
+  }
+ ]
+}

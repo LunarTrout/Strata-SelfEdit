@@ -1,0 +1,40 @@
+{
+  "name": "web_of_lies-1-only",
+  "promotion": "diagnostic",
+  "note": "Fourth new-serve reading for the most mobile matched pair (web_of_lies-1 at ceiling 4096), which the old file also measured at 4096.",
+  "source": "trials\\manifests\\fail3-hard-paired.json",
+  "reasoning_effort": "max",
+  "budget": {
+    "max_total_tokens": 200000
+  },
+  "groups": [
+    {
+      "id": "web_of_lies_1",
+      "cases": [
+        {
+          "id": "web_of_lies-1",
+          "held_out": true,
+          "input": {
+            "prompt": "In this question, assume each person either always tells the truth or always lies. Osborne says Meredith tells the truth. Inga says Sherrie lies. Vina says Raymond tells the truth. Odette says Mandy lies. Leda says Jerry lies. Melinda says Orin tells the truth. Teressa says either exactly two of Tamika, Osborne and Meredith tell the truth or none of them. Jamey says exactly one of Phoebe, Mina and Ocean tells the truth.Ocean says Mina lies. Ophelia says Olivia lies. Rashida says either exactly two of Andree, Orla and Millicent tell the truth or none of them. Shaunda says either all three of Ryan, Odysseus and Maxwell lie, or two of them tell the truth. Shenna says Jaymie tells the truth. Ottoline says Mercedes lies. Sima says Sal lies. Orla says Millicent tells the truth. Oswin says Mike lies. Tamika tells the truth. Mickey says Oona lies. Kristian says either all three of Shaunda, Micah and Owen tell the truth or only one of them. Micah says Owen tells the truth. Odysseus says Maxwell tells the truth. Sal says either exactly two of Inga, Mia and Otis tell the truth or none of them. Millicent says Orla tells the truth. Olympia says Sanket lies. Ryan says Sima, Octavia and Milo all tell the truth. Milo says Megan lies. Otis says Mia tells the truth. Yoland says exactly one of Antwan, Oona and Mickey tell the truth. Otto says Olaf lies. Andree says either all three of Kristian, Melanie and Melvin tell the truth or only one of them. Olivia says Ophelia lies. Antwan says only one of Teressa, Oliver and Odette tells the truth. Sanket says Olympia lies. Mina says Ocean lies. Oona says Mickey lies. Maxwell says Odysseus tells the truth. Sherrie says exactly one of Vina, Mike and Oswin tell the truth. Meredith says Osborne tells the truth. Jaymie says Jamey, Milton and Ottoline all tell the truth. Willian says exactly one of Shenna, Olivia and Ophelia tells the truth.Melanie says Melvin tells the truth. Kandi says either all three of Willian, Orin and Melinda tell the truth or only one of them. Mike says Oswin lies. Jerry says exactly one of Rashida, Sanket and Olympia tells the truth.Oliver says Mandy tells the truth. Olaf says Otto lies. Phoebe says exactly two of Yoland, Olaf and Otto tells the truth. Owen says Micah tells the truth. Milton says Mercedes tells the truth. Orin says Melinda tells the truth. Melvin says Melanie tells the truth. Mia says Otis tells the truth. Octavia says Megan tells the truth. Raymond says Kandi tells the truth. Do Sherrie, Raymond, and Leda tell the truth? Your answer should be a list of three words separated by commas. Each of them must be either yes (if the person tells the truth), no (if the person lies), or unknown (if the person's truth cannot be determined). For example, <unknown, no, yes> or <yes, yes, yes>."
+          },
+          "oracle": {
+            "answer": "no, yes, no"
+          },
+          "max_tokens": 4096,
+          "fresh_replay": true
+        }
+      ],
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "contains"
+          }
+        ]
+      }
+    }
+  ]
+}

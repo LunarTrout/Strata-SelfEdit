@@ -1,0 +1,64 @@
+{
+  "name": "stability-rep1",
+  "promotion": "diagnostic",
+  "note": "Three BBEH cases copied verbatim from bench/bbeh-hard.json, re-run to measure how often each bare verdict holds. Identifies the surface where noise is smaller than an edit.",
+  "source": "bench\\bbeh-hard.json (BIG-Bench Extra Hard, arXiv 2502.19187v2)",
+  "reasoning_effort": "max",
+  "budget": {
+    "max_total_tokens": 40000
+  },
+  "groups": [
+    {
+      "id": "stability",
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "contains"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "word_sorting-0",
+          "held_out": true,
+          "input": {
+            "prompt": "\nYou are an expert in word sorting. You will be provided with a list of words and the steps taken, in the form of thoughts, to arrange them in alphabetical order.\nYour job is to identify the first step that was a mistake in reasoning about the order of the words. This can be misunderstanding the order of\nthe alphabet or getting the word or letter wrong or missing a word entirely.\nQ: Sort the following words alphabetically: List: bragging stimuli tinny acton dome bolivia gardner posit thinnish polymerase markovian trachea easy liquidate bag perjure beard aborigine\nThought 1: I should start by looking at the first letter of the words in the list. The first letter: \"bragging\": \"b\" (2). \"stimuli\": \"s\" (19). \"tinny\": \"t\" (20). \"acton\": \"a\" (1). \"dome\": \"d\" (4). \"bolivia\": \"b\" (2). \"gardner\": \"g\" (7). \"posit\": \"p\" (16). \"thinnish\": \"t\" (20). \"polymerase\": \"p\" (16). \"markovian\": \"m\" (13). \"trachea\": \"t\" (20). \"easy\": \"e\" (5). \"liquidate\": \"l\" (12). \"bag\": \"b\" (2). \"perjure\": \"p\" (16). \"beard\": \"b\" (2). \"aborigine\": \"a\" (1).\nThought 2: We now have: (1) [\"aborigine\" ? \"acton\" ? \"easy\"] < (2) [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < (4) \"dome\" < (5) \"easy\" < (7) \"gardner\" < (12) \"liquidate\" < (13) \"markovian\" < (16) [\"posit\" ? \"polymerase\" ? \"perjure\"] < (19) \"stimuli\" < (20) [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 3: Now let's sort this subpart [\"aborigine\" ? \"acton\" ? \"easy\"] by looking at their second letters. The second letter: \"aborigine\": \"b\" (2). \"acton\": \"c\" (3). \"easy\": \"a\" (1).\nThought 4: We now have: (1) \"easy\" < (2) \"aborigine\" < (3) \"acton\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 5: Now let's sort this subpart [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] by looking at their second letters. The second letter: \"bag\": \"a\" (1). \"bolivia\": \"o\" (15). \"beard\": \"e\" (5). \"bragging\": \"r\" (18).\nThought 6: We now have: (1) \"bag\" < (5) \"beard\" < (15) \"bolivia\" < (18) \"bragging\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 7: Now let's sort this subpart [\"posit\" ? \"polymerase\" ? \"perjure\"] by looking at their second letters. The second letter: \"posit\": \"o\" (15). \"polymerase\": \"o\" (15). \"perjure\": \"e\" (5).\nThought 8: We now have: (5) \"perjure\" < (15) [\"posit\" ? \"polymerase\"] for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < [\"posit\" ? \"polymerase\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 9: Now let's sort this subpart [\"posit\" ? \"polymerase\"] by looking at their third letters. The third letter: \"posit\": \"s\" (19). \"polymerase\": \"y\" (25).\nThought 10: We now have: (19) \"posit\" < (25) \"polymerase\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 11: Now let's sort this subpart [\"tinny\" ? \"thinnish\" ? \"trachea\"] by looking at their second letters. The second letter: \"tinny\": \"i\" (9). \"thinnish\": \"i\" (9). \"trachea\": \"r\" (18).\nThought 12: We now have: (9) [\"tinny\" ? \"thinnish\"] < (18) \"trachea\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < \"tinny\" < \"thinnish\" < \"trachea\".\nThought 13: I have now sorted all the words. The answer is aborigine acton bag beard bolivia bragging dome easy gardner liquidate markovian perjure posit polymerase stimuli tinny thinnish trachea\nQ: Is there a mistake in this sequence? Write \"No\" if there are no mistakes, or the number N if there is a mistake in Thought N.\n",
+            "fresh_replay": true
+          },
+          "oracle": {
+            "answer": "2"
+          },
+          "max_tokens": 700
+        },
+        {
+          "id": "word_sorting-1",
+          "held_out": true,
+          "input": {
+            "prompt": "Consider a new alphabet whose letters have the same order as the English alphabet, except that j and p are the first two letters. Sort the following words with the new alphabet and separate them with comma: clergymen, niggle, threefold, coddington, murk, coachmen, justifications, embark, manipulations, manipulations, chauncey, allot, hobble, gazpacho, companion, disenfranchisement, pvc, granular, demonstrations, muslim, fatten, yeats, too, pristine, singlet",
+            "fresh_replay": true
+          },
+          "oracle": {
+            "answer": "justifications, pristine, pvc, allot, chauncey, clergymen, coachmen, coddington, companion, demonstrations, disenfranchisement, embark, fatten, gazpacho, granular, hobble, manipulations, manipulations, murk, muslim, niggle, singlet, threefold, too, yeats"
+          },
+          "max_tokens": 900
+        },
+        {
+          "id": "time_arithmetic-0",
+          "held_out": true,
+          "input": {
+            "prompt": "Let the answer to Question1 be X.\n\nQuestion1: The birthdate of Camila is 1999-May-19. Today is 2002-Apr-22. Compute the age of Camila in days. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question2 be Y.\n\nQuestion2: Theodore was born on 2013-02-25. Compute his age in days on 2019-02-21. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question3 be Z.\n\nQuestion3: Joe was born on 2008-12-07. Compute his age in days on 2010-04-20. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet X' = X + 860, Y' = Y - 2183, and Z' = Z - 471.\n\nUse these values to solve Question4.\n\nQuestion4: Joe, Kyle, Jason, Lily, Emma have their exams at the following date/times( separated by ;): on April 23, 1865 at 16:36:30 (24hr); on 23 April, 1865 at 11 PM; on 04-19-1890; in July 2014; and on 14 Jul, 2014 at 01 PM respectively. Find the persons whose exams are strictly after the cut off date/time of X'-Y'-Z' 16:01:51 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+            "fresh_replay": true
+          },
+          "oracle": {
+            "answer": "[emma, lily]"
+          },
+          "max_tokens": 1000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "fresh-branch-short-three-final-line",
+  "promotion": "diagnostic",
+  "note": "Identical cases and oracles as fresh-branch-short-three; only the grader changes to final_line because strict final answer formatting, not reasoning, caused the temporal_sequence failure.",
+  "source": "bench/bbeh23.json (BIG-Bench Extra Hard, arXiv 2502.19187v2)",
+  "max_tokens": 4096,
+  "reasoning_effort": "off",
+  "budget": {
+    "max_total_tokens": 12000
+  },
+  "groups": [
+    {
+      "id": "fresh_short_fl",
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "final_line"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "web_of_lies-0",
+          "held_out": false,
+          "input": {
+            "prompt": "In this question, assume each person either always tells the truth or always lies. Alejandro says either all three of Raymond, Morgan and Octavio lie, or two of them tell the truth. Melissa says Maximilian tells the truth. Shalonda says Jamey, Olivia and Orin all tell the truth. Crista says only one of Phoebe, Oswald and Morris tells the truth. Odin says Ollie lies. Miriam says Marina tells the truth. Madeleine says Orson tells the truth. Oswald says Obadiah tells the truth. Delfina says Shalonda tells the truth. Vernell says either all three of Antwan, Malcolm and Mary tell the truth or only one of them. Natasha says Murphy lies. Murphy says Natasha lies. Ollie says Odin lies. Owyn says Disha tells the truth. Lorine says either exactly two of Crista, Miriam and Marina tell the truth or none of them. Jamey says only one of Tamika, Odette and Milton lies. Margaret says Marty lies. Miles says Minnie tells the truth. Mario says Monica tells the truth. Fletcher says either exactly two of Amberly, Oakley and Molly tell the truth or none of them. Olivia says Mandy tells the truth. Oscar says Kate tells the truth. Matthew says Orhan lies. Orson says Madeleine tells the truth. Sal says exactly one of Fletcher, Murphy and Natasha tells the truth.Miller says Mallory tells the truth. Orla says Nicole tells the truth. Molly says Oakley tells the truth. Marina says Miriam tells the truth. Teressa says Yoland tells the truth. Amberly says exactly one of Sima, Marty and Margaret tells the truth.Muhammad says Maynard tells the truth. Milton says Olaf lies. Yoland says either exactly two of Alejandro, Mario and Monica tell the truth or none of them. Elanor says either all three of Ka, Melissa and Maximilian lie, or two of them tell the truth. Morgan says Octavio tells the truth. Maynard says Muhammad tells the truth. Malcolm says Mary tells the truth. Marty says Margaret lies. Oda says Kate lies. Tamika says exactly two of Fidel, Sanket and Octavian tell the truth. Audrie says either all three of Gwenn, Minnie and Miles tell the truth or only one of them. Raymond says exactly one of Willian, Orhan and Matthew tell the truth. Kristian says Inga tells the truth. Sima says either exactly one of Jim, Mallory and Miller tells the truth, or all three of them. Sanket says Octavian lies. Nicole says Orla tells the truth. Orin says Mandy lies. Fidel says exactly two of Sal, Madison and Millicent tell the truth. Mary says Malcolm tells the truth. Odette says Olaf tells the truth. Maximilian says Melissa tells the truth. Octavio says Morgan tells the truth. Phoebe says either exactly two of Audrie, Orla and Nicole tell the truth or none of them. Monica says Mario tells the truth. Ka says either exactly one of Kristian, Disha and Owyn tells the truth, or all three of them. Minnie says Miles tells the truth. Melinda says Odessa tells the truth. Morris says Obadiah lies. Inga says either exactly two of Ryan, Melinda and Odessa tell the truth or none of them. Oakley says Molly tells the truth. Gwenn says either all three of Delfina, Madeleine and Orson lie, or two of them tell the truth. Jim says only one of Teressa, Oscar and Oda lies. Orhan says Matthew lies. Octavian says Sanket lies. Willian says either all three of Vernell, Maynard and Muhammad tell the truth or only one of them. Antwan says exactly two of Elanor, Ollie and Odin tell the truth. Madison says Millicent lies. Disha says Owyn tells the truth. Ryan tells the truth. Mallory says Miller tells the truth. Millicent says Madison lies. Odessa says Melinda tells the truth. Do Shalonda, Audrie, and Lorine tell the truth? Your answer should be a list of three words separated by commas. Each of them must be either yes (if the person tells the truth), no (if the person lies), or unknown (if the person's truth cannot be determined). For example, <unknown, no, yes> or <yes, yes, yes>."
+          },
+          "oracle": {
+            "answer": "no, yes, no"
+          },
+          "max_tokens": 4096
+        },
+        {
+          "id": "sarc_triples-0",
+          "held_out": false,
+          "input": {
+            "prompt": "Here are three (post, reply) pairs from Reddit. Your task is to decide whether each reply is sarcastic. Specifically, label each pair with a \"0\" or \"1\", wherea \"1\" indicates that the reply is sarcastic, and a \"0\" indicates that the reply does not contain sarcasm, and provide your final answer as a comma-separated set of labels (e.g., \"1,0,0\" or \"0,0,0\").\n\nPOST 1: Create Your Own Kekkei Genkai I thought it'd be fun to have a thread where people can create their own clan/blood-line trait, just to see how creative the sub can really get lol Here is what it should include: -Clan Name: (could be your name or a made up name) -Clane Village: (what village the clan is affiliated with, could be made up) -Clan Symbol: (the symbol of the clan, like the Uchiha fan) -Kekkei Genkai: (what their special ability of the clan is, or something they excel at like binding spells with the Uzumaki) Here is mine: Clan Name: Tsuri Clan Village: Village Hidden In Frost Clan Symbol: A Snow Flake (simple design not too intricate) Clan Ability: Ice/Wood Release: An ability similar to wood release but not as strong, the user can create a forest of ice in the same manor as the 1st and control its shape by changing the ice from water and back)\nREPLY 1: in real life im really in clan , my nation is all based on a clan system , im Somali, country is fcked to the ground because all these clans are always fighting each other , civil war shit hole\n\nPOST 2: Tony Romo is about to become the ONLY QB in NFL history to have 6 games in a season w/ a 135.0+ QB rating.\nREPLY 2: For anyone wondering, Week 4 vs NO (137.4) Week 7 vs NYG (135.7) Week 10 vs JAX (138.8) Week 12 vs NYG (143.4 wow) Week 14 vs CHI (138.0) And now today.\n\nPOST 3: A doctor risks being deregistered because he allegedly refused a referral for an Indian couple who wanted to abort a healthy unborn baby girl at 19 weeks, simply because they wanted a boy.\nREPLY 3: Had an abortion because it wasn't the right sex, my god, they simply shouldn't be allowed to have kids!\n\n"
+          },
+          "oracle": {
+            "answer": "1,1,0"
+          },
+          "max_tokens": 4096
+        },
+        {
+          "id": "temporal_sequence-0",
+          "held_out": false,
+          "input": {
+            "prompt": "Claire, Charlotte, Amelia, Lisa, Rachel and Alice work from 9 to 5 their local time on weekdays. They want to have a meeting some time this week.\n\nThe schedule for Claire's week in their local time is as follows:\nMonday: Booked at the following times: from 9:35 to 10:15, from 10:40 to 12:05, from 13:35 to 13:45, from 15:00 to 16:10\nTuesday: Free only at the following times: from 9:00 to 9:40, from 9:55 to 11:10, from 12:25 to 13:35, from 15:05 to 15:50, anytime after 16:00\nWednesday: Booked at the following times: from 10:05 to 10:50, from 11:25 to 12:05, from 13:05 to 13:25, from 13:55 to 15:15\nThursday: Free only at the following times: anytime before 9:10, from 10:05 to 11:00, anytime after 12:25\nFriday: Booked at the following times: from 10:05 to 10:15, from 10:30 to 10:35, from 11:50 to 13:20\n\n\nThe schedule for Charlotte's week in their local time is as follows:\nMonday: Booked at the following times: from 9:30 to 9:40, from 10:40 to 11:55, from 12:35 to 12:50, from 13:50 to 14:25\nTuesday: Free only at the following times: anytime before 10:10, from 10:50 to 11:00, from 11:25 to 11:30, anytime after 11:55\nWednesday: Booked at the following times: from 10:25 to 11:30, from 12:15 to 13:05\nThursday: Booked at the following times: from 10:20 to 10:25, from 10:25 to 11:10, from 11:20 to 11:50\nFriday: Booked at the following times: from 9:20 to 10:30, from 11:55 to 12:55\n\n\nThe schedule for Amelia's week in their local time is as follows:\nMonday: Free only at the following times: from 9:00 to 9:05, from 9:10 to 10:00, from 10:05 to 10:50, from 10:55 to 11:20, from 11:25 to 17:00\nTuesday: Free only at the following times: from 9:00 to 10:15, from 10:40 to 11:05, from 12:05 to 12:05, from 13:35 to 17:00\nWednesday: Booked at the following times: from 10:05 to 10:20, from 11:25 to 12:45, from 14:00 to 15:30, from 16:50 to 16:55\nThursday: Free only at the following times: anytime before 9:10, from 9:30 to 10:15, from 10:30 to 12:00, anytime after 12:25\nFriday: Free only at the following times: from 9:00 to 9:45, from 10:00 to 10:10, from 11:40 to 11:50, from 12:50 to 13:30, anytime after 13:35\n\n\nThe schedule for Lisa's week in their local time is as follows:\nMonday: Booked at the following times: from 9:45 to 10:40, from 11:55 to 12:45, from 14:00 to 14:45, from 15:40 to 16:55\nTuesday: Free only at the following times: anytime before 9:20, from 10:30 to 10:55, from 11:30 to 12:20, anytime after 12:35\nWednesday: Free only at the following times: anytime before 10:00, from 11:30 to 11:35, from 12:35 to 14:05, from 14:55 to 15:00, anytime after 16:20\nThursday: Free only at the following times: anytime before 9:15, from 9:25 to 10:00, from 10:05 to 11:05, from 12:30 to 12:30, anytime after 13:35\nFriday: Booked at the following times: from 9:55 to 11:15, from 12:40 to 14:05, from 15:25 to 16:30\n\n\nThe schedule for Rachel's week in their local time is as follows:\nMonday: Booked at the following times: from 10:15 to 10:45, from 10:45 to 11:20\nTuesday: Booked at the following times: from 9:40 to 9:45, from 9:45 to 10:10, from 10:10 to 10:15\nWednesday: Free only at the following times: from 9:00 to 10:00, from 11:20 to 11:45, from 11:55 to 12:55, anytime after 13:55\nThursday: Free only at the following times: from 9:00 to 9:15, from 10:20 to 10:55, anytime after 11:45\nFriday: Booked at the following times: from 10:05 to 11:15, from 11:30 to 12:15, from 12:25 to 13:20, from 13:40 to 14:55\n\n\nThe schedule for Alice's week in their local time is as follows:\nMonday: Booked at the following times: from 10:05 to 10:40, from 11:40 to 11:45, from 12:00 to 12:20, from 13:35 to 14:10\nTuesday: Booked at the following times: from 9:05 to 10:35, from 10:50 to 11:10, from 11:20 to 11:55, from 12:10 to 12:35\nWednesday: Free only at the following times: from 9:00 to 9:15, from 9:20 to 9:35, from 10:05 to 10:55, from 11:45 to 17:00\nThursday: Free only at the following times: from 9:00 to 9:45, from 10:00 to 11:10, from 12:40 to 13:55, from 14:35 to 17:00\nFriday: Free only at the following times: anytime before 9:15, from 10:30 to 10:30, from 10:35 to 12:00, from 13:10 to 14:15, anytime after 15:40\n\n\nClaire feels tired late in the day and requires the meeting to end before 4pm\nCharlotte prefers short meetings on Mondays and Thursdays and accepts new meetings on these two days only if they are at most 1 hour long\nAmelia can clear their morning schedule from 9:00 to 9:45 (if blocked) everyday if needed\nLisa asks the meeting to be scheduled such that she has at least 10 minutes of free time after the meeting (the free time must fall within her 9am to 5pm)\nRachel is flexible to miss the last (at most) 10 minutes of the meeting\nAlice can clear any meeting of 30 minutes or less from their schedule to accommodate the meeting\nLet X be the length of the longest meeting (in minutes) that can be scheduled if the meeting has to start on the hour or half hour. Also, let Y be number of possible options of such meetings. Compute X and Y and report them separated by a comma (e.g., 45, 3). If X is 0, report 0, 0."
+          },
+          "oracle": {
+            "answer": "60, 1"
+          },
+          "max_tokens": 4096
+        }
+      ]
+    }
+  ]
+}

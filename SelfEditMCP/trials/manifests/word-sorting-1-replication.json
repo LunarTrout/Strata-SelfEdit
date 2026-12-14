@@ -1,0 +1,40 @@
+{
+  "name": "word_sorting-1-replication",
+  "promotion": "diagnostic",
+  "note": "Replicates trial 49d4c68207960cf30a2a0a1a's verified repair of word_sorting-1 under rank-1 1121f762 against bare. Prompt, answer and budget copied from bench/fail3.json; manifest shape mirrored from trials/manifests/fail3-hard-paired.json.",
+  "source": "bench\\fail3.json",
+  "reasoning_effort": "max",
+  "budget": {
+    "max_total_tokens": 240000
+  },
+  "groups": [
+    {
+      "id": "word_sorting_replication",
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "contains"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "word_sorting-1",
+          "held_out": true,
+          "fresh_replay": true,
+          "input": {
+            "prompt": "Consider a new alphabet whose letters have the same order as the English alphabet, except that j and p are the first two letters. Sort the following words with the new alphabet and separate them with comma: clergymen, niggle, threefold, coddington, murk, coachmen, justifications, embark, manipulations, manipulations, chauncey, allot, hobble, gazpacho, companion, disenfranchisement, pvc, granular, demonstrations, muslim, fatten, yeats, too, pristine, singlet"
+          },
+          "oracle": {
+            "answer": "justifications, pristine, pvc, allot, chauncey, clergymen, coachmen, coddington, companion, demonstrations, disenfranchisement, embark, fatten, gazpacho, granular, hobble, manipulations, manipulations, murk, muslim, niggle, singlet, threefold, too, yeats"
+          },
+          "max_tokens": 4096
+        }
+      ]
+    }
+  ]
+}

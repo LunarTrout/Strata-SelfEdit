@@ -1,0 +1,40 @@
+{
+  "name": "bbeh-single-disambiguation_qa-0",
+  "promotion": "diagnostic",
+  "note": "Single-case paired package for disambiguation_qa-0, so the win quick_eval reported for it can be re-checked in the harness that counts.  The paired runner has refuted three of the session's four quick_eval wins and returned both_failed on the fourth, so no win is believed until submit_trial reproduces it.",
+  "source": "bench/bbeh23.json (BIG-Bench Extra Hard, arXiv 2502.19187v2)",
+  "max_tokens": 8192,
+  "reasoning_effort": "max",
+  "budget": {
+    "max_total_tokens": 30000
+  },
+  "groups": [
+    {
+      "id": "bbeh_single",
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "contains"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "disambiguation_qa-0",
+          "held_out": false,
+          "input": {
+            "prompt": "Here is a sentence with pronoun(s) whose antecedent(s) can either be derived from the context or is ambiguous.\nSentence: Two siblings fight over their toys. He says she is ruining them all with her clumsiness. She complains that he never lets her play with anything, and it's not fair. The first parent, exasperated, walks in and asks what all the commotion is about. He insists that she's too rough. She will break the truck. The second parent, hearing the commotion from his study, emerges to see what's happening. She rolls her eyes and says he's just being mean.\nWhich of the following options correctly explains the antecedent(s) of the pronoun(s)?\n(A) The two siblings are a male and a female. The male sibling insists that the female sibling is rough. The first parent rolls her eyes. \n(B) The two siblings are two males. The male sibling insists that the female sibling is rough. The female sibling rolls her eyes.\n(C) The two siblings are a male and a female. The male sibling insists that the female is rough. It is ambiguous who, between the first parent and the female sibling, is rolling her eyes.\n(D) The two siblings are a male and a female. The male sibling insists that the female sibling is rough. It is ambiguous who, between the first parent and the second parent, is rolling her eyes.\n(E) The two siblings are a male and a female. The female sibling rolls her eyes. It is ambiguous who, between the male sibling and the first parent, is insisting.\n(F) The two siblings are a male and a female. It is ambiguous who insists that the female sibling is rough and who rolls her eyes.\n(G) The two siblings are a male and a female. The first parent is a female. It is ambiguous who insists that the female sibling is rough and who rolls her eyes."
+          },
+          "oracle": {
+            "answer": "(F)"
+          },
+          "max_tokens": 8192
+        }
+      ]
+    }
+  ]
+}

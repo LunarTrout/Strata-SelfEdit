@@ -1,0 +1,41 @@
+{
+  "name": "word_sorting-1-only",
+  "promotion": "diagnostic",
+  "note": "Bare fresh observation of word_sorting-1, replication 1 of its flip rate.",
+  "source": "trials\\manifests\\sorting-target-guard.json",
+  "reasoning_effort": "max",
+  "budget": {
+    "max_total_tokens": 30000
+  },
+  "groups": [
+    {
+      "id": "word_sorting_1",
+      "cases": [
+        {
+          "id": "word_sorting-1",
+          "held_out": true,
+          "input": {
+            "prompt": "Consider a new alphabet whose letters have the same order as the English alphabet, except that j and p are the first two letters. Sort the following words with the new alphabet and separate them with comma: clergymen, niggle, threefold, coddington, murk, coachmen, justifications, embark, manipulations, manipulations, chauncey, allot, hobble, gazpacho, companion, disenfranchisement, pvc, granular, demonstrations, muslim, fatten, yeats, too, pristine, singlet",
+            "fresh_replay": true
+          },
+          "oracle": {
+            "answer": "justifications, pristine, pvc, allot, chauncey, clergymen, coachmen, coddington, companion, demonstrations, disenfranchisement, embark, fatten, gazpacho, granular, hobble, manipulations, manipulations, murk, muslim, niggle, singlet, threefold, too, yeats"
+          },
+          "max_tokens": 4096,
+          "fresh_replay": true
+        }
+      ],
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "contains"
+          }
+        ]
+      }
+    }
+  ]
+}

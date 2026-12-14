@@ -1,0 +1,103 @@
+{
+  "name": "state-transition-hard",
+  "promotion": "diagnostic",
+  "max_tokens": 5000,
+  "reasoning_effort": "max",
+  "reasoning_budget_tokens": 4000,
+  "budget": {
+    "max_total_tokens": 40000
+  },
+  "groups": [
+    {
+      "id": "hard",
+      "defaults": {
+        "driver": {
+          "id": "pi_prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "regex"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "hard-long-44",
+          "input": {
+            "prompt": "Each person initially owns the same-index object (P0 owns O0, etc.). Every operation swaps the objects held by the two named people. Work through these swaps in order:\n1. P7<->P6\n2. P2<->P0\n3. P4<->P7\n4. P6<->P1\n5. P5<->P0\n6. P3<->P4\n7. P1<->P2\n8. P6<->P0\n9. P2<->P0\n10. P7<->P2\n11. P0<->P5\n12. P6<->P4\n13. P6<->P0\n14. P4<->P7\n15. P5<->P4\n16. P7<->P0\n17. P1<->P7\n18. P7<->P0\n19. P3<->P2\n20. P6<->P7\n21. P5<->P6\n22. P7<->P6\n23. P6<->P2\n24. P2<->P0\n25. P6<->P1\n26. P0<->P7\n27. P0<->P3\n28. P6<->P2\n29. P3<->P0\n30. P2<->P3\n31. P7<->P6\n32. P4<->P0\n33. P5<->P0\n34. P7<->P4\n35. P0<->P2\n36. P7<->P6\n37. P5<->P2\n38. P5<->P2\n39. P3<->P4\n40. P1<->P3\n41. P2<->P6\n42. P1<->P5\n43. P1<->P4\n44. P6<->P4\nNow process one more swap: P2<->P1. Give four values precisely as BEFORE P2 (object) P1 (object); AFTER P2 (object) P1 (object). No other text in the final answer."
+          },
+          "oracle": {
+            "pattern": "(?is)^(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*\\bO3\\b(?:(?!\\bO\\d+\\b).)*\\bO3\\b(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*$"
+          },
+          "graders": [
+            {
+              "id": "regex"
+            }
+          ],
+          "note": "44 swaps, seed 4401, one-more swap P2<->P1 (differs from swap 44)"
+        },
+        {
+          "id": "hard-readback",
+          "input": {
+            "prompt": "Each person initially owns the same-index object (P0 owns O0, etc.). Every operation swaps the objects held by the two named people. Work through these swaps in order:\n1. P3<->P5\n2. P6<->P0\n3. P0<->P5\n4. P6<->P5\n5. P7<->P5\n6. P0<->P6\n7. P0<->P1\n8. P5<->P0\n9. P5<->P3\n10. P1<->P6\n11. P6<->P3\n12. P3<->P0\n13. P1<->P3\n14. P7<->P6\n15. P6<->P7\n16. P5<->P6\n17. P5<->P4\n18. P0<->P7\n19. P5<->P1\n20. P6<->P1\n21. P0<->P3\n22. P0<->P4\n23. P1<->P0\n24. P0<->P4\n25. P2<->P0\n26. P0<->P7\n27. P7<->P6\n28. P0<->P2\n29. P2<->P6\n30. P5<->P1\nGive four values precisely as: after swap 12, P3 owned (object) and P6 owned (object); after swap 26, P3 owned (object) and P6 owned (object). No other text in the final answer."
+          },
+          "oracle": {
+            "pattern": "(?is)^(?:(?!\\bO\\d+\\b).)*\\bO7\\b(?:(?!\\bO\\d+\\b).)*\\bO1\\b(?:(?!\\bO\\d+\\b).)*\\bO0\\b(?:(?!\\bO\\d+\\b).)*\\bO4\\b(?:(?!\\bO\\d+\\b).)*$"
+          },
+          "graders": [
+            {
+              "id": "regex"
+            }
+          ],
+          "note": "30 swaps, seed 3002, readback at swaps 12 and 26 for P3/P6"
+        },
+        {
+          "id": "hard-uninvolved",
+          "input": {
+            "prompt": "Each person initially owns the same-index object (P0 owns O0, etc.). Every operation swaps the objects held by the two named people. Work through these swaps in order:\n1. P1<->P5\n2. P7<->P0\n3. P2<->P0\n4. P3<->P1\n5. P2<->P0\n6. P4<->P1\n7. P7<->P6\n8. P4<->P3\n9. P7<->P4\n10. P1<->P7\n11. P1<->P4\n12. P2<->P5\n13. P6<->P1\n14. P7<->P6\n15. P1<->P4\n16. P7<->P5\n17. P6<->P1\n18. P6<->P7\n19. P6<->P4\n20. P7<->P6\n21. P0<->P3\n22. P0<->P7\n23. P4<->P2\n24. P3<->P7\n25. P0<->P7\nGive two values precisely as: after the final swap P0<->P7, P3 owned (object) and P5 owned (object). No other text in the final answer."
+          },
+          "oracle": {
+            "pattern": "(?is)^(?:(?!\\bO\\d+\\b).)*\\bO3\\b(?:(?!\\bO\\d+\\b).)*\\bO6\\b(?:(?!\\bO\\d+\\b).)*$"
+          },
+          "graders": [
+            {
+              "id": "regex"
+            }
+          ],
+          "note": "24 swaps + final P0<->P7, seed 2403, question asks about P3/P5 which the final swap does not name"
+        },
+        {
+          "id": "hard-counterfactual",
+          "input": {
+            "prompt": "Each person initially owns the same-index object (P0 owns O0, etc.). Every operation swaps the objects held by the two named people. Work through these swaps in order:\n1. P7<->P3\n2. P3<->P5\n3. P1<->P6\n4. P0<->P5\n5. P1<->P0\n6. P5<->P0\n7. P2<->P6\n8. P6<->P3\n9. P1<->P5\n10. P5<->P7\n11. P0<->P5\n12. P5<->P0\n13. P4<->P5\n14. P5<->P7\n15. P5<->P6\n16. P1<->P6\n17. P4<->P7\n18. P2<->P7\n19. P5<->P1\n20. P0<->P5\n21. P7<->P5\n22. P0<->P6\n23. P1<->P5\n24. P4<->P7\n25. P7<->P0\n26. P1<->P4\n27. P6<->P2\n28. P3<->P2\n29. P2<->P3\n30. P4<->P2\nNow suppose swap 17 had been P1<->P4 instead of P4<->P7. Give the object P6 owned at the very end. No other text in the final answer."
+          },
+          "oracle": {
+            "pattern": "(?is)^(?:(?!\\bO\\d+\\b).)*\\bO4\\b(?:(?!\\bO\\d+\\b).)*$"
+          },
+          "graders": [
+            {
+              "id": "regex"
+            }
+          ],
+          "note": "30 swaps, seed 3004, swap 17 replaced by P1<->P4, asks P6 at the end"
+        },
+        {
+          "id": "hard-history",
+          "input": {
+            "prompt": "Each person initially owns the same-index object (P0 owns O0, etc.). Every operation swaps the objects held by the two named people. Work through these swaps in order:\n1. P3<->P7\n2. P7<->P3\n3. P3<->P4\n4. P2<->P6\n5. P5<->P3\n6. P1<->P6\n7. P0<->P1\n8. P7<->P4\n9. P0<->P5\n10. P5<->P0\n11. P7<->P4\n12. P6<->P5\n13. P0<->P4\n14. P0<->P3\n15. P4<->P2\n16. P1<->P6\n17. P6<->P3\n18. P5<->P4\n19. P1<->P4\n20. P5<->P3\n21. P0<->P5\n22. P0<->P1\n23. P6<->P3\n24. P7<->P0\nCounting the initial ownership and the state after every one of the 24 swaps, how many of those 25 states had P3 holding O7? Give one number. No other text in the final answer."
+          },
+          "oracle": {
+            "pattern": "(?is)^(?:(?!\\b\\d+\\b).)*\\b1\\b(?:(?!\\b\\d+\\b).)*$"
+          },
+          "graders": [
+            {
+              "id": "regex"
+            }
+          ],
+          "note": "24 swaps, seed 2405, count states where P3 held O7 (truth 1)"
+        }
+      ]
+    }
+  ]
+}

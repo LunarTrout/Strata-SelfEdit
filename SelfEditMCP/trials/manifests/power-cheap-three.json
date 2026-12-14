@@ -1,0 +1,62 @@
+{
+  "name": "power-cheap-three",
+  "promotion": "diagnostic",
+  "note": "Three short BBEH cases with verbatim targets and per-case walls sized from measured spend (6/139 tokens seen); intent is affordable repeats of paired verdicts, which are the only valid criterion after lessons 189/196/198/201.",
+  "source": "bench/bbeh23.json (BIG-Bench Extra Hard, arXiv 2502.19187v2)",
+  "max_tokens": 1024,
+  "reasoning_effort": "off",
+  "budget": {
+    "max_total_tokens": 4096
+  },
+  "groups": [
+    {
+      "id": "cheap3",
+      "defaults": {
+        "driver": {
+          "id": "prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "final_line"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "sarc_triples-0",
+          "held_out": false,
+          "input": {
+            "prompt": "Here are three (post, reply) pairs from Reddit. Your task is to decide whether each reply is sarcastic. Specifically, label each pair with a \"0\" or \"1\", wherea \"1\" indicates that the reply is sarcastic, and a \"0\" indicates that the reply does not contain sarcasm, and provide your final answer as a comma-separated set of labels (e.g., \"1,0,0\" or \"0,0,0\").\n\nPOST 1: Create Your Own Kekkei Genkai I thought it'd be fun to have a thread where people can create their own clan/blood-line trait, just to see how creative the sub can really get lol Here is what it should include: -Clan Name: (could be your name or a made up name) -Clane Village: (what village the clan is affiliated with, could be made up) -Clan Symbol: (the symbol of the clan, like the Uchiha fan) -Kekkei Genkai: (what their special ability of the clan is, or something they excel at like binding spells with the Uzumaki) Here is mine: Clan Name: Tsuri Clan Village: Village Hidden In Frost Clan Symbol: A Snow Flake (simple design not too intricate) Clan Ability: Ice/Wood Release: An ability similar to wood release but not as strong, the user can create a forest of ice in the same manor as the 1st and control its shape by changing the ice from water and back)\nREPLY 1: in real life im really in clan , my nation is all based on a clan system , im Somali, country is fcked to the ground because all these clans are always fighting each other , civil war shit hole\n\nPOST 2: Tony Romo is about to become the ONLY QB in NFL history to have 6 games in a season w/ a 135.0+ QB rating.\nREPLY 2: For anyone wondering, Week 4 vs NO (137.4) Week 7 vs NYG (135.7) Week 10 vs JAX (138.8) Week 12 vs NYG (143.4 wow) Week 14 vs CHI (138.0) And now today.\n\nPOST 3: A doctor risks being deregistered because he allegedly refused a referral for an Indian couple who wanted to abort a healthy unborn baby girl at 19 weeks, simply because they wanted a boy.\nREPLY 3: Had an abortion because it wasn't the right sex, my god, they simply shouldn't be allowed to have kids!\n\n"
+          },
+          "oracle": {
+            "answer": "1,1,0"
+          },
+          "max_tokens": 512
+        },
+        {
+          "id": "multistep_arithmetic-0",
+          "held_out": false,
+          "input": {
+            "prompt": "Consider the following new operations:\n\n$a ! b$ equals $(a - b)$ if $a + b > 0$; otherwise,  it equals $-a - -b$.\n$a & b$ equals $(2 * b) + a$ if $a > b$ and $b$ otherwise.\n$a # b$ equals $a + b$ if $gcd(a, b) == 1$ and $gcd(a, b)$ otherwise, where gcd stands for greatest common divisor.\n$a >< b$ equals $(a - b)$ if $a # b > 0$; otherwise,  it equals $a + b$.\n$a ~ b$ equals $(a >< a) - b$ if $b < 2$ and $(b >< b) - a$ otherwise.\n$a @ b$ equals $(a & b)$ if $a >< b > 0$; otherwise,  it equals $a # b$.\nFor brevity, we use $a <op1><op2> b$ to denote $(a op1 b) op2 b$. For example, $4 +* -5$ means $(4 + -5) * -5$ and $4 *-- -5$ means $(4 * -5) -- -5$.\nLet A = ((((-4 -!! 3) @+ (-3 !- -4)) ~#! ((2 + eight) *# (8 ## -4))) ~#- (((1 ~# -8) +& (-9 ~&! one)) *@@ ((-9 >< -8) & (8 +& -6))))\nLet B = (((((((((((((((((((((5 !! 7) ->< ten) ><~@ 7) +# nine) -@ -1) >< -5) +!* five) #!>< -3) !* -7) ><+~ -8) +* -4) +*& -10) -~@ -5) ! three) -+>< -1) -!* -10) @@>< 9) + -2) @& six) -@ -3) ><! -9)\nLet C = (((((((((((((((((((((((seven ~@ 2) ~*@ -5) - 8) && 6) -@- -1) & 2) ! two) @#>< 2) &!+ -2) # -9) *&! 1) ~+* 3) & 8) @& -8) &- -6) ~@ -9) & 4) !* 2) !#@ 9) *-+ three) & -10) -#* -2) &#& six).\nCompute A + B - C. Your final answer must be in number form."
+          },
+          "oracle": {
+            "answer": "35"
+          },
+          "max_tokens": 1024
+        },
+        {
+          "id": "nycc-0",
+          "held_out": false,
+          "input": {
+            "prompt": "The following is a description of a funny cartoon for the New Yorker Caption Contest\n\n  Description: A man is lying in a coffin underground, looking surprised. Next to him, a skeleton in another coffin is holding a bouquet of flowers.\n\n  Which of the following captions is the funniest?\n(A) OK, I see you lost a lot of weight. You don't have to gloat.\n(B) Not so soon pal, it's the same dream I have before my MRI!\n(C) Mandy, no. I'm still your cousin.\n(D) That\u2019s sweet Susan, but I\u2019m having a lot of trouble with all of this.\n(E) No, I don't have a smoke. And no, I don't want to join your neighborhood association.\n(F) Please!  I just got OUT of a relationship!\n(G) I'm not nearly as happy to see you as you are to see me.\n(H) Hey, newbie. I\u2019m Alex. We\u2019re going to be neighbors for eternity. Isn\u2019t that great? Do you like yacht rock? Tuesdays are taco night. I\u2019m a pescatarian. I see you got the lid off by yourself. I don\u2019t know why they buried me naked. I love cribbage...\n(I) Is this Heaven or Hell???\n(J) Arguing about politics is what killed me, so please shut up!\n"
+          },
+          "oracle": {
+            "answer": "(F)"
+          },
+          "max_tokens": 512
+        }
+      ]
+    }
+  ]
+}

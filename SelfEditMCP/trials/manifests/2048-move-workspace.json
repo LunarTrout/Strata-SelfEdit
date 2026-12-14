@@ -1,0 +1,48 @@
+{
+    "name":  "2048-move-workspace",
+    "promotion":  "diagnostic",
+    "note":  "Agentic pi_workspace episode, re-submitted after the environment trap was fixed. The first run (3a1a1dec9dc2b953fa1061bb) spent 8 of its 10 steps looking for python.exe because \u0027python\u0027 was not on PATH; C:\\Users\\epicc\\bin\\python.cmd now resolves the HyperContext venv interpreter at run time, the same pattern as node.cmd and git.cmd. step_tokens 6000 because the default 320 exhausts before a Max Thinking model can emit an action. CAP FIX (11.12, second pass): with the python shim in place the episode no longer hunts for the interpreter - steps 1-2 go straight to write_file (move.py 2112 chars, check.py 1366 chars) - but it then hits the output limit at step 3 with finish=length, truncated=True, budget_wall=True, contract_budget_exhausted=True, completion_tokens 8192 == the case max_tokens. run_workspace takes budget_tokens from the CASE\u0027s max_tokens (trials_runner.py L286), so that value is the episode budget. Raised 8192 -\u003e 24000 (ceiling MAX_TEST_OUTPUT_TOKENS = 60000) so the model can finish the episode and its true token cost becomes measurable. step_tokens stays 6000, reasoning_budget_tokens stays 4000. STEP FIX (11.12, third pass): at max_tokens 24000 the episode no longer truncates (finish empty, truncated=False, budget_wall=False, contract_budget_exhausted=False) but ends \u0027stopped after 10 steps without a final answer\u0027 with completion_tokens 14038 (reasoning 11573) over 10 events. The binding constraint moved from tokens to STEPS. workspace_driver.py L163 reads max_steps from the case payload (payload.get(\u0027max_steps\u0027) or 10), so the case can override it. Raised input.max_steps 10 -\u003e 20 to separate a step limit from a capability limit. Transcript shape: step 1 write move.py, step 2 write check_move.py, step 3 write check_move.py again, step 4 run_shell exit 1 AssertionError on move(board,\u0027down\u0027), steps 5-10 six run_shell calls printing boards and inspecting the function - debugging without converging. STEP FIX (11.12, third pass): at max_tokens 24000 the episode no longer truncates (finish empty, truncated=False, budget_wall=False, contract_budget_exhausted=False) but ends \u0027stopped after 10 steps without a final answer\u0027 with completion_tokens 14038 (reasoning 11573) over 10 events. The binding constraint moved from tokens to STEPS. workspace_driver.py L163 reads max_steps from the case payload (payload.get(\u0027max_steps\u0027) or 10), so the case can override it. Raised input.max_steps 10 -\u003e 20 to separate a step limit from a capability limit. Transcript shape: step 1 write move.py, step 2 write check_move.py, step 3 write check_move.py again, step 4 run_shell exit 1 AssertionError on move(board,\u0027down\u0027), steps 5-10 six run_shell calls printing boards and inspecting the function - debugging without converging. GRADER + BUDGET FIX (11.12, fourth pass): at max_steps 20 the episode COMPLETES - step 12 emits a final answer after step 11 prints \u0027all checks passed\u0027 for all four directions. So the step limit was binding. But the verdict was still fail because the grader was workspace_action with no step/expected, and action_matches(None, actual) is False. Switched to workspace_tests, which writes the agent\u0027s final workspace plus hidden fixture files and runs oracle.tests_code (adapted from trials/regressions/core.json to import move instead of answer). Also raised budget.max_total_tokens 60000 -\u003e 100000 because the episode spent 65456 total tokens and the runner marked the trial partial with stop_reason \u0027token budget exhausted: 65456/60000\u0027. Transcript waste worth keeping: steps 1-5 were ALL \u0027write_file needs args.content as a string\u0027 - five consecutive malformed tool calls before the first successful write; and step 9 was a SyntaxError from a backslash-n inside a cmd.exe -c one-liner.",
+    "source":  "trials/3a1a1dec9dc2b953fa1061bb.json (inline bundle)",
+    "max_tokens":  24000,
+    "reasoning_effort":  "max",
+    "reasoning_budget_tokens":  4000,
+    "budget":  {
+                   "max_total_tokens":  100000
+               },
+    "groups":  [
+                   {
+                       "id":  "ws",
+                       "defaults":  {
+                                        "driver":  {
+                                                       "id":  "workspace",
+                                                       "version":  "1"
+                                                   }
+                                    },
+                       "cases":  [
+                                     {
+                                         "id":  "regression-2048-move-ws",
+                                         "regression":  true,
+                                         "held_out":  false,
+                                         "graders":  [
+                                                         {
+                                                             "id":  "workspace_tests"
+                                                         }
+                                                     ],
+                                         "input":  {
+                                                       "task":  "Write Python code that defines exactly one function `move(board, direction)`. board is a 4x4 list of lists of ints (0 = empty), direction is \u0027left\u0027, \u0027right\u0027, \u0027up\u0027 or \u0027down\u0027. Apply one 2048 move: all tiles slide as far as possible, equal adjacent tiles merge into their sum, a tile created by a merge cannot merge again in the same move, and no chained merges happen. Return a tuple `(new_board, score)` where new_board is a new 4x4 list of lists and score is the sum of all merged tile values. Do not mutate the input. Write it to move.py, then run a shell check that imports it and asserts the four directions on a sample board, and finish with {\"final\": ...} once the check passes.",
+                                                       "files":  {
+
+                                                                 },
+                                                       "capture_checkpoints":  true,
+                                                       "step_tokens":  6000,
+                                                       "max_steps":  20
+                                                   },
+                                         "max_tokens":  24000,
+                                         "oracle":  {
+                                                        "tests_code":  "from move import move\n\ndef check(board, direction, want, score):\n    got, sc = move([row[:] for row in board], direction)\n    assert got == want, f\"{direction} {board}: got {got}, want {want}\"\n    assert sc == score, f\"{direction} {board}: score {sc}, want {score}\"\n\ncheck([[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 8)\ncheck([[2,2,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[4,4,8,8],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[8,16,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 24)\ncheck([[2,0,0,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,0,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,2,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,0,0,0],[2,0,0,0],[4,0,0,0],[4,0,0,0]], \"up\", [[4,0,0,0],[8,0,0,0],[0,0,0,0],[0,0,0,0]], 12)\ncheck([[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 0)\ncheck([[2,0,0,0],[0,0,0,0],[0,0,0,0],[2,0,0,0]], \"down\", [[0,0,0,0],[0,0,0,0],[0,0,0,0],[4,0,0,0]], 4)\nb = [[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]]\nsnap = [row[:] for row in b]\nnb, sc = move(b, \"left\")\nassert nb[0] == [4,4,0,0], nb\nassert b == snap, b\nassert nb is not b\nprint(\"OK\")"
+                                                    }
+                                     }
+                                 ]
+                   }
+               ]
+}

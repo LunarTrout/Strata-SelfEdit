@@ -1,0 +1,64 @@
+{
+  "name": "state59-prefix-localization",
+  "promotion": "diagnostic",
+  "max_tokens": 1600,
+  "reasoning_effort": "max",
+  "reasoning_budget_tokens": 1300,
+  "budget": {
+    "max_total_tokens": 14000
+  },
+  "groups": [
+    {
+      "id": "prefixes",
+      "defaults": {
+        "driver": {
+          "id": "pi_prompt",
+          "version": "1"
+        },
+        "graders": [
+          {
+            "id": "regex"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "state59-prefix-8",
+          "input": {
+            "prompt": "Initially Pi owns Oi for i=0..7. The following swaps exchange the objects of the named owners in order.\n1. P3<->P0\n2. P7<->P0\n3. P2<->P6\n4. P4<->P5\n5. P0<->P5\n6. P0<->P6\n7. P7<->P3\n8. P7<->P6\nGive the final eight object codes in P0 to P7 order. Answer with a single comma-separated line, no explanation."
+          },
+          "oracle": {
+            "pattern": "(?i)^\\s*O2\\s*[,;]\\s*O1\\s*[,;]\\s*O6\\s*[,;]\\s*O3\\s*[,;]\\s*O5\\s*[,;]\\s*O7\\s*[,;]\\s*O0\\s*[,;]\\s*O4\\s*[.!]?\\s*$"
+          }
+        },
+        {
+          "id": "state59-prefix-16",
+          "input": {
+            "prompt": "Initially Pi owns Oi for i=0..7. The following swaps exchange the objects of the named owners in order.\n1. P3<->P0\n2. P7<->P0\n3. P2<->P6\n4. P4<->P5\n5. P0<->P5\n6. P0<->P6\n7. P7<->P3\n8. P7<->P6\n9. P4<->P6\n10. P2<->P5\n11. P5<->P7\n12. P2<->P4\n13. P1<->P0\n14. P5<->P7\n15. P0<->P6\n16. P5<->P2\nGive the final eight object codes in P0 to P7 order. Answer with a single comma-separated line, no explanation."
+          },
+          "oracle": {
+            "pattern": "(?i)^\\s*O5\\s*[,;]\\s*O2\\s*[,;]\\s*O6\\s*[,;]\\s*O3\\s*[,;]\\s*O7\\s*[,;]\\s*O0\\s*[,;]\\s*O1\\s*[,;]\\s*O4\\s*[.!]?\\s*$"
+          }
+        },
+        {
+          "id": "state59-prefix-24",
+          "input": {
+            "prompt": "Initially Pi owns Oi for i=0..7. The following swaps exchange the objects of the named owners in order.\n1. P3<->P0\n2. P7<->P0\n3. P2<->P6\n4. P4<->P5\n5. P0<->P5\n6. P0<->P6\n7. P7<->P3\n8. P7<->P6\n9. P4<->P6\n10. P2<->P5\n11. P5<->P7\n12. P2<->P4\n13. P1<->P0\n14. P5<->P7\n15. P0<->P6\n16. P5<->P2\n17. P1<->P0\n18. P3<->P5\n19. P1<->P4\n20. P1<->P2\n21. P4<->P0\n22. P1<->P6\n23. P5<->P4\n24. P2<->P5\nGive the final eight object codes in P0 to P7 order. Answer with a single comma-separated line, no explanation."
+          },
+          "oracle": {
+            "pattern": "(?i)^\\s*O5\\s*[,;]\\s*O1\\s*[,;]\\s*O2\\s*[,;]\\s*O0\\s*[,;]\\s*O3\\s*[,;]\\s*O7\\s*[,;]\\s*O6\\s*[,;]\\s*O4\\s*[.!]?\\s*$"
+          }
+        },
+        {
+          "id": "state59-prefix-30",
+          "input": {
+            "prompt": "Initially Pi owns Oi for i=0..7. The following swaps exchange the objects of the named owners in order.\n1. P3<->P0\n2. P7<->P0\n3. P2<->P6\n4. P4<->P5\n5. P0<->P5\n6. P0<->P6\n7. P7<->P3\n8. P7<->P6\n9. P4<->P6\n10. P2<->P5\n11. P5<->P7\n12. P2<->P4\n13. P1<->P0\n14. P5<->P7\n15. P0<->P6\n16. P5<->P2\n17. P1<->P0\n18. P3<->P5\n19. P1<->P4\n20. P1<->P2\n21. P4<->P0\n22. P1<->P6\n23. P5<->P4\n24. P2<->P5\n25. P6<->P0\n26. P1<->P3\n27. P4<->P7\n28. P3<->P2\n29. P6<->P5\n30. P4<->P7\nGive the final eight object codes in P0 to P7 order. Answer with a single comma-separated line, no explanation."
+          },
+          "oracle": {
+            "pattern": "(?i)^\\s*O6\\s*[,;]\\s*O0\\s*[,;]\\s*O1\\s*[,;]\\s*O2\\s*[,;]\\s*O3\\s*[,;]\\s*O5\\s*[,;]\\s*O7\\s*[,;]\\s*O4\\s*[.!]?\\s*$"
+          }
+        }
+      ]
+    }
+  ]
+}

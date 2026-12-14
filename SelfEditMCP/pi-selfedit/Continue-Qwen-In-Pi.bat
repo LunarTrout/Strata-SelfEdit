@@ -1,0 +1,6 @@
+@echo off
+setlocal
+cd /d "%~dp0.."
+set "STRATA_TRIAL_SERVER=http://127.0.0.1:8083"
+set "STRATA_TRIAL_MODEL=qwen4-35b-a3b-q4km"
+"%USERPROFILE%\Desktop\pi-windows-x64 (1)\pi.exe" --offline --model selfedit/qwen4-35b-a3b-q4km --session-id 7e5451ef-bf82-4081-a4c1-3838e78fb932 --name "Qwen 4 SelfEdit" --thinking max --no-context-files --no-builtin-tools --tools mcp__strata_selfedit__write_adapter,mcp__strata_selfedit__submit_trial,mcp__strata_selfedit__trial_result "Continue the same SelfEdit session. I checked the actual paired result: both base proofs were off, and both candidate proofs were your exact 9020c9889da446971f358833 adapter ID. The first summary only showed base proofs; the hook did apply. I fixed the runner so trial_result includes both proofs and a diagnostic bundle is not stopped by promotion criteria. Revise your diagnosis. Think of one precise low-cost hypothesis, write a candidate yourself via write_adapter on layer 23, submit a small diagnostic trial with wait_seconds 0 and a new run_id, and report the two IDs. Use the existing pipe-check manifest for transport verification; state explicitly what a stronger follow-up would measure. Do not promote or pin any candidate. End this turn after submission."

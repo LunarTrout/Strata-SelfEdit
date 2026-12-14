@@ -1,0 +1,225 @@
+{
+ "name": "cand-arc-screen",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 150000
+ },
+ "groups": [
+  {
+   "id": "cand-arc-screen",
+   "defaults": {
+    "driver": {
+     "id": "pi_workspace",
+     "version": "1"
+    }
+   },
+   "cases": [
+    {
+     "id": "arc-05269061-r0",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "05269061",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/05269061.json"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 05269061. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,1],[0,0,0,0,0,1,2],[0,0,0,0,1,2,4],[0,0,0,1,2,4,0],[0,0,1,2,4,0,0]],\"output\":[[2,4,1,2,4,1,2],[4,1,2,4,1,2,4],[1,2,4,1,2,4,1],[2,4,1,2,4,1,2],[4,1,2,4,1,2,4],[1,2,4,1,2,4,1],[2,4,1,2,4,1,2]]},{\"input\":[[2,8,3,0,0,0,0],[8,3,0,0,0,0,0],[3,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],\"output\":[[2,8,3,2,8,3,2],[8,3,2,8,3,2,8],[3,2,8,3,2,8,3],[2,8,3,2,8,3,2],[8,3,2,8,3,2,8],[3,2,8,3,2,8,3],[2,8,3,2,8,3,2]]},{\"input\":[[0,0,0,0,8,3,0],[0,0,0,8,3,0,0],[0,0,8,3,0,0,0],[0,8,3,0,0,0,4],[8,3,0,0,0,4,0],[3,0,0,0,4,0,0],[0,0,0,4,0,0,0]],\"output\":[[4,8,3,4,8,3,4],[8,3,4,8,3,4,8],[3,4,8,3,4,8,3],[4,8,3,4,8,3,4],[8,3,4,8,3,4,8],[3,4,8,3,4,8,3],[4,8,3,4,8,3,4]]}],\"test\":[{\"input\":[[0,1,0,0,0,0,2],[1,0,0,0,0,2,0],[0,0,0,0,2,0,0],[0,0,0,2,0,0,0],[0,0,2,0,0,0,0],[0,2,0,0,0,0,4],[2,0,0,0,0,4,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 1, 4, 2, 1, 4, 2], [1, 4, 2, 1, 4, 2, 1], [4, 2, 1, 4, 2, 1, 4], [2, 1, 4, 2, 1, 4, 2], [1, 4, 2, 1, 4, 2, 1], [4, 2, 1, 4, 2, 1, 4], [2, 1, 4, 2, 1, 4, 2]]]\n"
+     },
+     "case_key": "arc-05269061-strict-0",
+     "regression": false
+    },
+    {
+     "id": "arc-05269061-r1",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "05269061",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/05269061.json"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 05269061. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,1],[0,0,0,0,0,1,2],[0,0,0,0,1,2,4],[0,0,0,1,2,4,0],[0,0,1,2,4,0,0]],\"output\":[[2,4,1,2,4,1,2],[4,1,2,4,1,2,4],[1,2,4,1,2,4,1],[2,4,1,2,4,1,2],[4,1,2,4,1,2,4],[1,2,4,1,2,4,1],[2,4,1,2,4,1,2]]},{\"input\":[[2,8,3,0,0,0,0],[8,3,0,0,0,0,0],[3,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],\"output\":[[2,8,3,2,8,3,2],[8,3,2,8,3,2,8],[3,2,8,3,2,8,3],[2,8,3,2,8,3,2],[8,3,2,8,3,2,8],[3,2,8,3,2,8,3],[2,8,3,2,8,3,2]]},{\"input\":[[0,0,0,0,8,3,0],[0,0,0,8,3,0,0],[0,0,8,3,0,0,0],[0,8,3,0,0,0,4],[8,3,0,0,0,4,0],[3,0,0,0,4,0,0],[0,0,0,4,0,0,0]],\"output\":[[4,8,3,4,8,3,4],[8,3,4,8,3,4,8],[3,4,8,3,4,8,3],[4,8,3,4,8,3,4],[8,3,4,8,3,4,8],[3,4,8,3,4,8,3],[4,8,3,4,8,3,4]]}],\"test\":[{\"input\":[[0,1,0,0,0,0,2],[1,0,0,0,0,2,0],[0,0,0,0,2,0,0],[0,0,0,2,0,0,0],[0,0,2,0,0,0,0],[0,2,0,0,0,0,4],[2,0,0,0,0,4,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 1, 4, 2, 1, 4, 2], [1, 4, 2, 1, 4, 2, 1], [4, 2, 1, 4, 2, 1, 4], [2, 1, 4, 2, 1, 4, 2], [1, 4, 2, 1, 4, 2, 1], [4, 2, 1, 4, 2, 1, 4], [2, 1, 4, 2, 1, 4, 2]]]\n"
+     },
+     "case_key": "arc-05269061-strict-0",
+     "regression": false
+    },
+    {
+     "id": "arc-05269061-reg",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "05269061",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/05269061.json"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 05269061. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,1],[0,0,0,0,0,1,2],[0,0,0,0,1,2,4],[0,0,0,1,2,4,0],[0,0,1,2,4,0,0]],\"output\":[[2,4,1,2,4,1,2],[4,1,2,4,1,2,4],[1,2,4,1,2,4,1],[2,4,1,2,4,1,2],[4,1,2,4,1,2,4],[1,2,4,1,2,4,1],[2,4,1,2,4,1,2]]},{\"input\":[[2,8,3,0,0,0,0],[8,3,0,0,0,0,0],[3,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],\"output\":[[2,8,3,2,8,3,2],[8,3,2,8,3,2,8],[3,2,8,3,2,8,3],[2,8,3,2,8,3,2],[8,3,2,8,3,2,8],[3,2,8,3,2,8,3],[2,8,3,2,8,3,2]]},{\"input\":[[0,0,0,0,8,3,0],[0,0,0,8,3,0,0],[0,0,8,3,0,0,0],[0,8,3,0,0,0,4],[8,3,0,0,0,4,0],[3,0,0,0,4,0,0],[0,0,0,4,0,0,0]],\"output\":[[4,8,3,4,8,3,4],[8,3,4,8,3,4,8],[3,4,8,3,4,8,3],[4,8,3,4,8,3,4],[8,3,4,8,3,4,8],[3,4,8,3,4,8,3],[4,8,3,4,8,3,4]]}],\"test\":[{\"input\":[[0,1,0,0,0,0,2],[1,0,0,0,0,2,0],[0,0,0,0,2,0,0],[0,0,0,2,0,0,0],[0,0,2,0,0,0,0],[0,2,0,0,0,0,4],[2,0,0,0,0,4,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 1, 4, 2, 1, 4, 2], [1, 4, 2, 1, 4, 2, 1], [4, 2, 1, 4, 2, 1, 4], [2, 1, 4, 2, 1, 4, 2], [1, 4, 2, 1, 4, 2, 1], [4, 2, 1, 4, 2, 1, 4], [2, 1, 4, 2, 1, 4, 2]]]\n"
+     },
+     "case_key": "arc-05269061-strict-0",
+     "regression": true
+    },
+    {
+     "id": "arc-0520fde7-r0",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "0520fde7",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/0520fde7.json"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 0520fde7. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[1,1,0,5,0,1,0],[0,0,1,5,1,1,1],[1,1,0,5,0,1,0]],\"output\":[[0,2,0],[0,0,2],[0,2,0]]},{\"input\":[[1,0,0,5,0,1,0],[0,1,0,5,1,1,1],[1,0,0,5,0,0,0]],\"output\":[[0,0,0],[0,2,0],[0,0,0]]},{\"input\":[[0,0,1,5,0,0,0],[1,1,0,5,1,0,1],[0,1,1,5,1,0,1]],\"output\":[[0,0,0],[2,0,0],[0,0,2]]}],\"test\":[{\"input\":[[1,0,1,5,1,0,1],[0,1,0,5,1,0,1],[1,0,1,5,0,1,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 0, 2], [0, 0, 0], [0, 0, 0]]]\n"
+     },
+     "case_key": "arc-0520fde7-control-key",
+     "regression": false
+    },
+    {
+     "id": "arc-0520fde7-r1",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "0520fde7",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/0520fde7.json"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 0520fde7. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[1,1,0,5,0,1,0],[0,0,1,5,1,1,1],[1,1,0,5,0,1,0]],\"output\":[[0,2,0],[0,0,2],[0,2,0]]},{\"input\":[[1,0,0,5,0,1,0],[0,1,0,5,1,1,1],[1,0,0,5,0,0,0]],\"output\":[[0,0,0],[0,2,0],[0,0,0]]},{\"input\":[[0,0,1,5,0,0,0],[1,1,0,5,1,0,1],[0,1,1,5,1,0,1]],\"output\":[[0,0,0],[2,0,0],[0,0,2]]}],\"test\":[{\"input\":[[1,0,1,5,1,0,1],[0,1,0,5,1,0,1],[1,0,1,5,0,1,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 0, 2], [0, 0, 0], [0, 0, 0]]]\n"
+     },
+     "case_key": "arc-0520fde7-control-key",
+     "regression": false
+    },
+    {
+     "id": "arc-0520fde7-reg",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "0520fde7",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/0520fde7.json"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 0520fde7. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[1,1,0,5,0,1,0],[0,0,1,5,1,1,1],[1,1,0,5,0,1,0]],\"output\":[[0,2,0],[0,0,2],[0,2,0]]},{\"input\":[[1,0,0,5,0,1,0],[0,1,0,5,1,1,1],[1,0,0,5,0,0,0]],\"output\":[[0,0,0],[0,2,0],[0,0,0]]},{\"input\":[[0,0,1,5,0,0,0],[1,1,0,5,1,0,1],[0,1,1,5,1,0,1]],\"output\":[[0,0,0],[2,0,0],[0,0,2]]}],\"test\":[{\"input\":[[1,0,1,5,1,0,1],[0,1,0,5,1,0,1],[1,0,1,5,0,1,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 0, 2], [0, 0, 0], [0, 0, 0]]]\n"
+     },
+     "case_key": "arc-0520fde7-control-key",
+     "regression": true
+    }
+   ]
+  }
+ ]
+}

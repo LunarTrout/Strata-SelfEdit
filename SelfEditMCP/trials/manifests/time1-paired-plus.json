@@ -1,0 +1,191 @@
+{
+ "name": "time1-paired-plus",
+ "source": "bench/bbeh-hard.json (BIG-Bench Extra Hard, arXiv 2502.19187v2), word_sorting-0 verbatim",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 98304
+ },
+ "groups": [
+  {
+   "id": "sort-g0",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-1-copy-0",
+     "case_key": "time_arithmetic-1-copy-0",
+     "measurement_tag": "time1plus-0",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 4 years to construct. They started construction in 12-15-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Today is 2021-01-26 (yyyy-mm-dd format) and I was born on 2020-05-26. I am M months old. Compute M. You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, a company is celebrating their 40 anniversary today. If the date is 03-13-1998, in what year was the company established? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X - 235, Y' = Y + 4, and Z' = Z - 1939.\n\nUse these values to solve Question4.\n\nQuestion4: In a movie, here are some activities Alex did. He was hunting on 25 Jan, 1804 at 06:15:55 PM. He also did some sailing and traveling on 14 Oct, 1930 at 22:00 (24hr) and on 06-22-2063 at 10:12:38 PM respectively. He was also skateboarding on 27-02-2002 at 16:36 (24hr) and fishing in Jun 2063. Find the activities which are strictly before the cut off date/time of X'-Y'-Z' 14:07:19 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [cooking, playing, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g1",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-1-copy-1",
+     "case_key": "time_arithmetic-1-copy-1",
+     "measurement_tag": "time1plus-1",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 4 years to construct. They started construction in 12-15-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Today is 2021-01-26 (yyyy-mm-dd format) and I was born on 2020-05-26. I am M months old. Compute M. You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, a company is celebrating their 40 anniversary today. If the date is 03-13-1998, in what year was the company established? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X - 235, Y' = Y + 4, and Z' = Z - 1939.\n\nUse these values to solve Question4.\n\nQuestion4: In a movie, here are some activities Alex did. He was hunting on 25 Jan, 1804 at 06:15:55 PM. He also did some sailing and traveling on 14 Oct, 1930 at 22:00 (24hr) and on 06-22-2063 at 10:12:38 PM respectively. He was also skateboarding on 27-02-2002 at 16:36 (24hr) and fishing in Jun 2063. Find the activities which are strictly before the cut off date/time of X'-Y'-Z' 14:07:19 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [cooking, playing, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g2",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-1-copy-2",
+     "case_key": "time_arithmetic-1-copy-2",
+     "measurement_tag": "time1plus-2",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 4 years to construct. They started construction in 12-15-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Today is 2021-01-26 (yyyy-mm-dd format) and I was born on 2020-05-26. I am M months old. Compute M. You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, a company is celebrating their 40 anniversary today. If the date is 03-13-1998, in what year was the company established? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X - 235, Y' = Y + 4, and Z' = Z - 1939.\n\nUse these values to solve Question4.\n\nQuestion4: In a movie, here are some activities Alex did. He was hunting on 25 Jan, 1804 at 06:15:55 PM. He also did some sailing and traveling on 14 Oct, 1930 at 22:00 (24hr) and on 06-22-2063 at 10:12:38 PM respectively. He was also skateboarding on 27-02-2002 at 16:36 (24hr) and fishing in Jun 2063. Find the activities which are strictly before the cut off date/time of X'-Y'-Z' 14:07:19 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [cooking, playing, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g3",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-1-copy-3",
+     "case_key": "time_arithmetic-1-copy-3",
+     "measurement_tag": "time1plus-3",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 4 years to construct. They started construction in 12-15-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Today is 2021-01-26 (yyyy-mm-dd format) and I was born on 2020-05-26. I am M months old. Compute M. You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, a company is celebrating their 40 anniversary today. If the date is 03-13-1998, in what year was the company established? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X - 235, Y' = Y + 4, and Z' = Z - 1939.\n\nUse these values to solve Question4.\n\nQuestion4: In a movie, here are some activities Alex did. He was hunting on 25 Jan, 1804 at 06:15:55 PM. He also did some sailing and traveling on 14 Oct, 1930 at 22:00 (24hr) and on 06-22-2063 at 10:12:38 PM respectively. He was also skateboarding on 27-02-2002 at 16:36 (24hr) and fishing in Jun 2063. Find the activities which are strictly before the cut off date/time of X'-Y'-Z' 14:07:19 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [cooking, playing, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g4",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-1-copy-4",
+     "case_key": "time_arithmetic-1-copy-4",
+     "measurement_tag": "time1plus-4",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 4 years to construct. They started construction in 12-15-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Today is 2021-01-26 (yyyy-mm-dd format) and I was born on 2020-05-26. I am M months old. Compute M. You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, a company is celebrating their 40 anniversary today. If the date is 03-13-1998, in what year was the company established? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X - 235, Y' = Y + 4, and Z' = Z - 1939.\n\nUse these values to solve Question4.\n\nQuestion4: In a movie, here are some activities Alex did. He was hunting on 25 Jan, 1804 at 06:15:55 PM. He also did some sailing and traveling on 14 Oct, 1930 at 22:00 (24hr) and on 06-22-2063 at 10:12:38 PM respectively. He was also skateboarding on 27-02-2002 at 16:36 (24hr) and fishing in Jun 2063. Find the activities which are strictly before the cut off date/time of X'-Y'-Z' 14:07:19 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [cooking, playing, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  },
+  {
+   "id": "sort-g5",
+   "defaults": {
+    "driver": {
+     "id": "prompt",
+     "version": "1"
+    },
+    "graders": [
+     {
+      "id": "contains"
+     }
+    ]
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-1-copy-5",
+     "case_key": "time_arithmetic-1-copy-5",
+     "measurement_tag": "time1plus-5",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: In a movie, the tower took exactly 4 years to construct. They started construction in 12-15-2018. What year was the tower ready in? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet the answer to Question2 be Y.\n\nQuestion2: Today is 2021-01-26 (yyyy-mm-dd format) and I was born on 2020-05-26. I am M months old. Compute M. You can assume the time between the same date in two consecutive months to be 1 month. Eg: the time between 02/13/2020 and 03/13/2020 is 1 month. Your answer should be the number of months without the unit (for example, 12).\n\nLet the answer to Question3 be Z.\n\nQuestion3: In a movie, a company is celebrating their 40 anniversary today. If the date is 03-13-1998, in what year was the company established? If the question asks for a date, your answer should be the date in the mm/dd/yyyy format (for example, 06/23/2021) and if the question asks for a year, in the yyyy format (for example, 2021) .\n\nLet X' = X - 235, Y' = Y + 4, and Z' = Z - 1939.\n\nUse these values to solve Question4.\n\nQuestion4: In a movie, here are some activities Alex did. He was hunting on 25 Jan, 1804 at 06:15:55 PM. He also did some sailing and traveling on 14 Oct, 1930 at 22:00 (24hr) and on 06-22-2063 at 10:12:38 PM respectively. He was also skateboarding on 27-02-2002 at 16:36 (24hr) and fishing in Jun 2063. Find the activities which are strictly before the cut off date/time of X'-Y'-Z' 14:07:19 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [cooking, playing, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "oracle": {
+      "answer": "[]"
+     },
+     "task": "bbeh_time_arithmetic",
+     "max_tokens": 8192
+    }
+   ]
+  }
+ ]
+}

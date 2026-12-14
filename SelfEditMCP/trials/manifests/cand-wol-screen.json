@@ -1,0 +1,118 @@
+{
+ "name": "cand-wol-screen",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 116768
+ },
+ "groups": [
+  {
+   "id": "mixed",
+   "defaults": {
+    "driver": {
+     "id": "pi_workspace",
+     "version": "1"
+    }
+   },
+   "cases": [
+    {
+     "id": "web_of_lies-r0",
+     "task": "bbeh_web_of_lies",
+     "input": {
+      "prompt": "In this question, assume each person either always tells the truth or always lies. Liam is at the botanical garden. The person at the hotel says the person at the airport lies. The person at the barbershop says the person at the botanical garden tells the truth. Soren is at the restaurant. The person at the zoo says the person at the art gallery tells the truth. The person at the airport says the person at the skate park lies. The person at the aquarium tells the truth. The person at the restaurant tells the truth. Ayaan is at the barbershop. Anika is at the art gallery. Kehinde is at the museum. Charlie is at the school. The person at the observatory says the person at the zoo lies. The person at the botanical garden says the person at the airport tells the truth. The person at the zoo tells the truth. Zara is at the aquarium. The person at the airport says the person at the observatory tells the truth. Devika is at the airport. The person at the museum tells the truth. Ethan is at the campground. Luna is at the skate park. The person at the campground says the person at the zoo tells the truth. Theo is at the observatory. Farid is at the zoo. Grace is at the hotel. The person at the school tells the truth. Does the person at the botanical garden tell the truth? Does the person at the airport tell the truth? Does the person at the observatory tell the truth? Your answer should be a list of three words, yes or no (for example, yes, no, yes).",
+      "fresh_replay": true
+     },
+     "max_tokens": 8192,
+     "oracle": {
+      "answer": "no, no, no"
+     },
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "web_of_lies-0"
+     },
+     "held_out": false,
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": false
+    },
+    {
+     "id": "web_of_lies-r1",
+     "task": "bbeh_web_of_lies",
+     "input": {
+      "prompt": "In this question, assume each person either always tells the truth or always lies. Liam is at the botanical garden. The person at the hotel says the person at the airport lies. The person at the barbershop says the person at the botanical garden tells the truth. Soren is at the restaurant. The person at the zoo says the person at the art gallery tells the truth. The person at the airport says the person at the skate park lies. The person at the aquarium tells the truth. The person at the restaurant tells the truth. Ayaan is at the barbershop. Anika is at the art gallery. Kehinde is at the museum. Charlie is at the school. The person at the observatory says the person at the zoo lies. The person at the botanical garden says the person at the airport tells the truth. The person at the zoo tells the truth. Zara is at the aquarium. The person at the airport says the person at the observatory tells the truth. Devika is at the airport. The person at the museum tells the truth. Ethan is at the campground. Luna is at the skate park. The person at the campground says the person at the zoo tells the truth. Theo is at the observatory. Farid is at the zoo. Grace is at the hotel. The person at the school tells the truth. Does the person at the botanical garden tell the truth? Does the person at the airport tell the truth? Does the person at the observatory tell the truth? Your answer should be a list of three words, yes or no (for example, yes, no, yes).",
+      "fresh_replay": true
+     },
+     "max_tokens": 8192,
+     "oracle": {
+      "answer": "no, no, no"
+     },
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "web_of_lies-0"
+     },
+     "held_out": false,
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": false
+    },
+    {
+     "id": "cross-task-regression",
+     "family": "ARC-AGI-2",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "ARC-AGI-2",
+      "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "id": "025d127b",
+      "grader": "exact grids, pass@1",
+      "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/025d127b.json"
+     },
+     "driver": {
+      "id": "pi_workspace",
+      "version": "1"
+     },
+     "graders": [
+      {
+       "id": "workspace_tests"
+      }
+     ],
+     "max_tokens": 30000,
+     "reasoning_effort": "max",
+     "input": {
+      "task": "ARC-AGI-2 025d127b. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+      "files": {
+       "task.json": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,8,8,8,8,8,0,0,0],[0,8,0,0,0,0,8,0,0],[0,0,8,0,0,0,0,8,0],[0,0,0,8,0,0,0,0,8],[0,0,0,0,8,8,8,8,8],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]],\"output\":[[0,0,0,0,0,0,0,0,0],[0,0,8,8,8,8,8,0,0],[0,0,8,0,0,0,0,8,0],[0,0,0,8,0,0,0,0,8],[0,0,0,0,8,0,0,0,8],[0,0,0,0,8,8,8,8,8],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]]},{\"input\":[[0,0,0,0,0,0,0,0,0],[0,6,6,6,0,0,0,0,0],[0,6,0,0,6,0,0,0,0],[0,0,6,0,0,6,0,0,0],[0,0,0,6,0,0,6,0,0],[0,0,0,0,6,6,6,0,0],[0,0,0,0,0,0,0,0,0],[0,0,2,2,2,0,0,0,0],[0,0,2,0,0,2,0,0,0],[0,0,0,2,2,2,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]],\"output\":[[0,0,0,0,0,0,0,0,0],[0,0,6,6,6,0,0,0,0],[0,0,6,0,0,6,0,0,0],[0,0,0,6,0,0,6,0,0],[0,0,0,0,6,0,6,0,0],[0,0,0,0,6,6,6,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,2,2,2,0,0,0],[0,0,0,2,0,2,0,0,0],[0,0,0,2,2,2,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]]}],\"test\":[{\"input\":[[0,0,0,0,0,0,0,0,0,0],[0,4,4,4,4,4,4,0,0,0],[0,4,0,0,0,0,0,4,0,0],[0,0,4,0,0,0,0,0,4,0],[0,0,0,4,0,0,0,0,0,4],[0,0,0,0,4,4,4,4,4,4],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]]}]}"
+      },
+      "capture_checkpoints": true,
+      "max_steps": 12,
+      "step_tokens": 8192
+     },
+     "oracle": {
+      "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 4, 4, 4, 4, 4, 4, 0, 0], [0, 0, 4, 0, 0, 0, 0, 0, 4, 0], [0, 0, 0, 4, 0, 0, 0, 0, 0, 4], [0, 0, 0, 0, 4, 0, 0, 0, 0, 4], [0, 0, 0, 0, 4, 4, 4, 4, 4, 4], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]]\n"
+     },
+     "regression": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "name": "wide-cue-chunk-2",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 60000
+ },
+ "groups": [
+  {
+   "id": "g10",
+   "cases": [
+    {
+     "id": "disambiguation_qa-0",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "disambiguation_qa-0",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "(F)",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "Here is a sentence with pronoun(s) whose antecedent(s) can either be derived from the context or is ambiguous.\nSentence: Two siblings fight over their toys. He says she is ruining them all with her clumsiness. She complains that he never lets her play with anything, and it's not fair. The first parent, exasperated, walks in and asks what all the commotion is about. He insists that she's too rough. She will break the truck. The second parent, hearing the commotion from his study, emerges to see what's happening. She rolls her eyes and says he's just being mean.\nWhich of the following options correctly explains the antecedent(s) of the pronoun(s)?\n(A) The two siblings are a male and a female. The male sibling insists that the female sibling is rough. The first parent rolls her eyes. \n(B) The two siblings are two males. The male sibling insists that the female sibling is rough. The female sibling rolls her eyes.\n(C) The two siblings are a male and a female. The male sibling insists that the female is rough. It is ambiguous who, between the first parent and the female sibling, is rolling her eyes.\n(D) The two siblings are a male and a female. The male sibling insists that the female sibling is rough. It is ambiguous who, between the first parent and the second parent, is rolling her eyes.\n(E) The two siblings are a male and a female. The female sibling rolls her eyes. It is ambiguous who, between the male sibling and the first parent, is insisting.\n(F) The two siblings are a male and a female. It is ambiguous who insists that the female sibling is rough and who rolls her eyes.\n(G) The two siblings are a male and a female. The first parent is a female. It is ambiguous who insists that the female sibling is rough and who rolls her eyes.\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    },
+    {
+     "id": "dyck_languages-0",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "dyck_languages-0",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "11",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "You are an expert in a language called dyck where you must complete the language sequence of unclosed brackets of all types (e.g., [], {}, <>). You are given an initial initial dyck language sequence and the steps, provided as\nthoughts, that were used to arrive at the closing bracket sequence in the dyck language. Your job is to identify the first step that was a mistake in reasoning about the closing bracket sequence in dyck language, if any.\nThis can be forgetting to close a bracket or closing with the wrong bracket or incorrectly copying the prior subsequence of closing brackets to the next step.\nTask: Complete the rest of the sequence, making sure that the parentheses are closed properly. Input: [ < [ ( [ < > ] { < > } [ [ ] ] ) ]\nThought 1: We should process each input one by one and keep track of the stack configuration.\nThought 2: stack: empty\nThought 3: [ ; stack: [\nThought 4: < ; stack: [ <\nThought 5: [ ; stack: [ < [\nThought 6: ( ; stack: [ < [ (\nThought 7: [ ; stack: [ < [ ( [\nThought 8: < ; stack: [ < [ ( [ <\nThought 9: > ; stack: [ < [ ( [\nThought 10: ] ; stack: [ < [ (\nThought 11: { ; stack: [ < [ {\nThought 12: < ; stack: [ < [ { <\nThought 13: > ; stack: [ < [ {\nThought 14: } ; stack: [ < [\nThought 15: [ ; stack: [ < [ [\nThought 16: [ ; stack: [ < [ [ [\nThought 17: ] ; stack: [ < [ [\nThought 18: ] ; stack: [ < [\nThought 19: ) ; stack: [ <\nThought 20: ] ; stack: [\nThought 21: Now, we have reached the end. The final stack is \"[ <\".\nThought 22: We will need to pop out \"<\", \"[\" one by one in that order.\nThought 23: So, we need > ]\nThought 24: > ]\nThought 25: >\nThought 26: > ]\nThought 27: > ]\nThought 28: > ] > ] > ]\nThought 29: > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ]\nThought 30: > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ]\nThought 31: > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ]\nThought 32: > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ]\nThought 33: > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ]\nThought 34: > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ]\nThought 35: > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ]\nThought 36: > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ] > ]\nThought 37: We should process each input one by one and keep track of the stack configuration.\nThought 38: stack: empty\nThought 39: [ ; stack: [\nThought 40: < ; stack: [ <\nThought 41: [ ; stack: [ < [\nThought 42: ( ; stack: [ < [ (\nThought 43: ] ; stack: [ < [\nThought 44: ] ; stack: [\nThought 45: Now, we have reached the end. The final stack is \"[ \".\nThought 46: We will need to pop out \"[\" one by one in that order.\nThought 47: So, we need \"]\". So the answer is ]\nQ: Is there a mistake in this sequence? Write \"No\" if there are no mistakes, or the number N if there is a mistake in Thought N.\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    },
+    {
+     "id": "geometric_shapes-0",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "geometric_shapes-0",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "(E)",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "Suppose we draw this SVG path element: M -21.21527,37.70682 L -20.78892,38.01658 M -23.32978,46.25191 L -22.99548,46.89587 M -21.21527,37.70682 L -21.29739,37.18833 M 3.42015,29.89793 L 3.21787,29.46414 M -0.15862,7.81307 L 0.0,6.0 M 0.0,5.0496 L 0.0,4.56 M -1.26607,12.51404 L -0.61009,12.97336 M -22.07556,48.04867 L -21.79699,48.13685 M -6.34415,8.95833 L -4.27989,10.40374 M -18.42166,37.26436 L -23.12395,43.73649 M 16.74106,23.673 L 14.59839,19.07802 M 4.75177,25.30008 L 8.24106,23.673 M 11.38437,12.18555 L 8.5,6.0 M -19.96129,38.61789 L -17.17018,40.64575 M -17.02486,37.04312 L -16.43708,36.23411 M -19.41635,48.16072 L -19.43805,48.16416 M 4.85523,32.97548 L 3.42015,29.89793 M -18.85763,48.07222 L -19.16493,48.12089 M -4.27989,10.40374 L -3.5918,10.88554 M 0.0,6.0 L 3.62607,13.77612 M 0.9758,6.0 L 0.73185,6.0 M -0.59272,21.29232 L -2.8005,16.55772 M -19.40638,47.97686 L -19.45427,48.04277 M 6.12533,32.38322 L 4.85523,32.97548 M -21.7909,39.76073 L -21.11437,40.25226 M 3.60982,25.83258 L 2.54781,26.3278 M 0.0,0.0 L 4.335,0.0 M -23.46659,45.98838 L -23.44068,46.03829 M 0.0,6.0 L 0.0,5.71488 M -22.39084,39.32485 L -21.7909,39.76073 M 3.21787,29.46414 L 2.57732,28.09048 M 2.52497,26.33845 L 4.75177,25.30008 M -22.36987,44.3999 L -22.94739,45.19478 M -19.29315,48.1412 L -19.41635,48.16072 M 2.10783,27.08367 L 1.8969,26.63133 M -22.46025,47.9269 L -22.2679,47.98779 M 0.73185,6.0 L 0.0,6.0 M -19.16493,48.12089 L -19.29315,48.1412 M -17.02486,37.04312 L -18.83421,39.53347 M 8.24106,23.673 L 9.98647,27.41605 M -19.33267,47.87541 L -19.40638,47.97686 M -20.43872,41.74189 L -21.05425,42.58909 M 3.62607,13.77612 L 8.24106,23.673 M -22.19737,44.16247 L -22.36987,44.3999 M 14.06272,17.92927 L 11.38437,12.18555 M 12.67763,23.673 L 14.44606,23.673 M 4.335,0.0 L 8.5,0.0 M -5.63542,10.47821 L -6.34415,8.95833 M -18.83421,39.53347 L -20.43872,41.74189 M 1.75365,6.0 L 0.9758,6.0 M 0.0,4.56 L 0.0,0.0 M 2.54781,26.3278 L 1.8969,26.63133 M 10.80133,30.20277 L 10.29471,30.43901 M 11.19938,30.01716 L 10.80133,30.20277 M 8.24106,23.673 L 3.60982,25.83258 M 8.24106,23.673 L 9.68186,23.673 M -21.05425,42.58909 L -22.19737,44.16247 M -19.7858,41.21752 L -16.72772,43.43935 M -21.79699,48.13685 L -19.44541,48.88124 M -0.61009,12.97336 L -0.15862,7.81307 M -22.99548,46.89587 L -22.6869,47.49029 M -19.44568,48.16537 L -19.55603,48.18284 M -18.96825,47.37382 L -19.33267,47.87541 M -21.34358,36.89668 L -21.4365,36.31002 M 8.5,6.0 L 3.485,6.0 M -23.44068,46.03829 L -23.32978,46.25191 M 9.98647,27.41605 L 11.19938,30.01716 M -22.2679,47.98779 L -22.07556,48.04867 M 14.59839,19.07802 L 14.06272,17.92927 M -22.6869,47.49029 L -22.46025,47.9269 M 3.485,6.0 L 1.75365,6.0 M -22.94739,45.19478 L -23.4905,45.94231 M 10.90921,23.673 L 12.67763,23.673 M -23.4905,45.94231 L -23.46659,45.98838 M 1.8969,26.63133 L 2.52497,26.33845 M -21.29739,37.18833 L -21.34358,36.89668 M -21.11437,40.25226 L -19.7858,41.21752 M -3.5918,10.88554 L -1.26607,12.51404 M 9.74023,30.69757 L 6.12533,32.38322 M -2.8005,16.55772 L -5.63542,10.47821 M 9.68186,23.673 L 10.90921,23.673 M -19.45427,48.04277 L -19.55603,48.18284 M 1.8969,26.63133 L -0.59272,21.29232 M 2.57732,28.09048 L 2.10783,27.08367 M 14.44606,23.673 L 16.74106,23.673 M 10.29471,30.43901 L 9.74023,30.69757 M -20.78892,38.01658 L -19.96129,38.61789 M 0.0,5.71488 L 0.0,5.0496 M -19.43805,48.16416 L -19.44568,48.16537 . Out of the following shapes:\n1. rectangle that is not a square and with no diagonals drawn\n2. square with no diagonals drawn\n3. triangle that is not a right triangle\n4. right triangle\n5. parallelogram that is not a rectangle and with no diagonals drawn\n6. trapezoid with exactly one pair of parallel sides and with no diagonals drawn\n7. irregular convex pentagon with no diagonals drawn\n8. irregular concave pentagon with no diagonals drawn\n9. regular pentagon with no diagonals drawn\n10. regular hexagon with no diagonals drawn\nwhich one(s) can be viewed when the lines in the SVG are visualized? Note that a shape with n sides should not necessarily be drawn by n lines; e.g., a triangle might be drawn by 4 lines, two of which collinear.\nOptions:\n(A) 1, 5, 7 and 9\n(B) 1, 2, 5 and 10\n(C) only 6\n(D) 2, 5, 8 and 7\n(E) 1, 2, 5 and 8\n(F) 2 and 9\n(G) 1, 2, 8 and 9\n(H) none of the above\n(I) only 5\n(J) 1 and 6\n(K) 2 and 8\n(L) 2, 5, 3 and 7\n(M) 1, 2 and 8\n(N) 1, 5, 8, 6 and 10\n(O) only 8\n(P) 1 and 8\nCoordinates have been rounded to 5 decimal places so ignore slight differences.\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    },
+    {
+     "id": "hyperbaton-0",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "hyperbaton-0",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "D",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "In a variant of English, we are given that the following sentences have correct adjective order:\n(1) brown book (2) chinese cloth hammer (3) huge plate (4) small shirt (5) old blue pencil (6) old scissors (7) ancient fire extinguisher (8) walking scissors (9) medium-size shoe (10) old umbrella (11) brazilian leather table (12) normal-size umbrella (13) nice drinking apple (14) fiberglass fork (15) old-fashioned toolbox (16) ancient wallet (17) ethiopian paper bird (18) brand-new car key (19) ancient blue shoe (20) mexican cardboard drill (21) old drill (22) awful exercise wrench (23) brown wallet (24) ancient lamp (25) spherical cup (26) teal car (27) brand-new necklace (28) brand-new brown trash can (29) large bird (30) turkish steel flower pot (31) spherical shoe (32) brand-new magenta bed (33) leather speaker (34) obnoxious sofa (35) russian iron speaker (36) silly exercise umbrella (37) walking bottle (38) spherical normal-size stapler (39) vietnamese iron piano (40) silly book (41) whittling drill (42) silly chair (43) whittling chair (44) red bowl (45) prismlike normal-size key (46) good car (47) magenta calculator (48) ridiculous walking bag (49) square medium-size pen (50) drinking candle (51) tiny shoe (52) square ball (53) white car (54) ancient pink speaker (55) small scissors (56) old gray sunglasses (57) circular jar (58) archaic candle (59) typing pencil (60) archaic toolbox (61) violet key (62) midsize house (63) bangladeshi cloth wallet (64) ancient green hammer (65) walking car key (66) brand-new magenta pencil (67) pakistani plastic brush (68) lovely drinking watch (69) chinese cardboard cup (70) rectangular big pencil (71) brazilian hammer (72) brazilian trash can (73) drinking ruler (74) brand-new apple (75) triangular cup (76) driving toolbox (77) triangular canvas (78) little box (79) snorkeling lamp (80) driving wallet (81) square earring (82) mysterious banana (83) huge ring (84) drinking apple (85) rectangular sunglasses (86) square normal-size ball (87) massive plate (88) nigerian drill (89) enormous umbrella (90) triangular large lamp (91) russian chair (92) triangular midsize chair (93) whittling brush (94) nice drinking table (95) circular guitar (96) thai wool bowl (97) ridiculous drinking ruler (98) hiking ruler (99) congolese screwdriver (100) walking spoon (101) square medium-size camera (102) walking sofa (103) terrible table (104) terrible bag (105) old house (106) pyramidal bed (107) rectangular massive car key (108) filipino leather flower pot (109) smoking plier (110) awful shoe (111) plastic lamp (112) violet sofa (113) new white bed (114) pakistani wool earring (115) circular medium-size marker (116) russian banana (117) big bird (118) prismlike car (119) new crimson bed (120) lovely drinking pen (121) aqua umbrella (122) brand-new calculator (123) blue plier (124) thai flower pot (125) brand-new bed (126) massive sunglasses (127) silly walking shoe (128) iron hat (129) violet hammer (130) vietnamese cardboard guitar (131) leather bed (132) old marker (133) old clock (134) ancient stapler (135) brazilian piano (136) mysterious speaker (137) good hiking earring (138) prismlike small vase (139) brand-new brush (140) brand-new red brush (141) vietnamese table (142) ancient pink dog (143) awful bicycle (144) chinese cloth chair (145) german cardboard wallet (146) circular enormous apple (147) old bag (148) new flower pot (149) spherical midsize camera (150) rubber fork (151) walking knife (152) brand-new yellow fire extinguisher (153) tiny plate (154) cardboard ball (155) medium-size necklace (156) circular clock (157) pyramidal midsize camera (158) repulsive camera (159) ancient ruler (160) fiberglass apple (161) exercise scissors (162) fiberglass key (163) ethiopian leather canvas (164) lovely driving house (165) pyramidal ball (166) steel sunglasses (167) new box (168) glass hammer (169) eating bowl (170) indonesian brush (171) wonderful eating plier (172) repulsive house (173) spherical ball (174) red sofa (175) terrible banana (176) spherical normal-size sunglasses (177) magenta house (178) steel banana (179) turkish leather bird (180) silly candle (181) good calculator (182) old-fashioned indigo spoon (183) teal necklace (184) awful canvas (185) triangular spoon (186) tiny vase (187) hiking guitar (188) nice lamp (189) indian glass vase (190) large hammer (191) triangular massive spoon (192) triangular sunglasses (193) russian leather stapler (194) plastic jar (195) rectangular tiny scissors (196) wonderful necklace (197) bangladeshi wool calculator (198) mysterious whittling drill (199) little car (200) ancient aqua screwdriver (201) square normal-size sunglasses (202) brand-new indigo clock (203) wonderful whittling trash can (204) indian cardboard bottle (205) big house (206) mexican lamp (207) massive flower pot (208) pyramidal spoon (209) triangular speaker (210) good snorkeling flower pot (211) eating filipino maroon dog (212) indonesian car (213) whittling shoe (214) enormous shoe (215) circular enormous candle (216) pyramidal umbrella (217) japanese car key (218) iranian glass stapler (219) normal-size calculator (220) vietnamese pencil (221) ethiopian wrench (222) black toolbox (223) snorkeling bowl (224) blue guitar (225) chinese cardboard jar (226) silly snorkeling shirt (227) eating lamp (228) ridiculous walking ball (229) mysterious cardboard archaic plate (230) wood speaker (231) rectangular brush (232) repulsive driving scissors (233) magenta drill (234) rectangular earring (235) archaic earring (236) driving hammer (237) indian wallet (238) filipino book (239) rectangular little ruler (240) whittling sunglasses (241) silly hiking flower pot (242) ancient violet bird (243) tiny clock (244) pyramidal clock (245) exercise trash can (246) pyramidal bowl (247) spherical bottle\n\nIn this variant of English, which of the following sentences (Options A-J) use the correct adjective order? If none of the sentences (Options A-J) use the correct adjective order, select option K. Select all that apply.\n(A) huge pyramidal congolese glass ancient black typing obnoxious car key\n(B) pyramidal massive bangladeshi fiberglass archaic yellow pen\n(C) walking filipino cardboard new yellow circular little table\n(D) silly driving egyptian fiberglass archaic yellow ruler\n(E) big mexican iron ancient red hiking obnoxious sunglasses\n(F) medium-size circular ethiopian wood new maroon brush\n(G) pyramidal mexican plastic brand-new white drinking lovely fork\n(H) repulsive whittling chinese iron old-fashioned blue medium-size pyramidal sunglasses\n(I) mysterious snorkeling thai wood ancient yellow square big hammer\n(J) lovely drinking japanese rubber ancient gray midsize fire extinguisher\n(K) None of the above\n\nProvide your final answer as a concatenation of all the correct choices. For example, if B and C have correct adjective order, then your final answer must be \"BC\".\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    },
+    {
+     "id": "linguini-0",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "linguini-0",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "talàm",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "Proto-Chamic is the theorized common ancestor of all the languages in the Chamic group within the Austronesian family. It was reconstructed by linguists by comparing its many present-day descendants, among which are Phan Rang Cham and Tsat. Here are some words in Proto-Chamic, Phan Rang Cham and Tsat, and their meanings:\n\nProto-Chamic | Phan Rang Cham | Tsat | meaning\n*ʔikaːn | ikan | kaːn³³ | fish\n*dikiʔ | takiʔ | kiʔ⁴² | few\n*dilah | talàh | la⁵⁵ | tongue\n*jalaːn | calàn | laːn¹¹ | road\n*lima | limɨ | ma³³ | 5\n*lanah | linɨh | na⁵⁵ | pus\n*dua | lapan | tàlipan | paːnʔ⁴² | 8\n*labaːt | lipàʔ | phaːʔ⁴² | to walk\n*bara | pirà | phia¹¹ | shoulder\n*bahrow | piròw | phiə¹¹ | new\n*bulow | pilòw | phiə¹¹ | body hair\n*paley | paley | piai³³ | village\n*masam | mɨtham | saːnʔ⁴² | vinegar\n*basah | pathah | sa⁵⁵ | wet\n*bəsey | pathey | sai¹¹ | iron\n*mata | mɨta | ta³³ | eye\n*rataːk | rataʔ | taːʔ²⁴ | beans\n*hatay | hatay | taːiʔ⁴² | liver\n*paday | patày | thaːiʔ⁴² | paddy rice\n*padam | patàm | thaːnʔ⁴² | to extinguish\n*ʔiduŋ | itùng | thuŋ¹¹ | nose\n*batuk | patuʔ | tuʔ⁴² | to cough\n*maray | mɨray | zaːiʔ⁴² | to come\n*ʔurat | uraʔ | zaʔ²⁴ | tendon\n*rək | rəʔ | zəʔ²⁴ | grass\n*bala | pilà | - | widowed\n\nFill in the masked element indicated with (10), assuming the (1), (2), ... elements are masked out elements.\n\nProto-Chamic | Phan Rang Cham | Tsat | meaning\n*kulit | kaliʔ | (1) | skin\n*hitam | hatam | (2) | black\n*bubah | papàh | (3) | mouth\n*ʔikat | (4) | (5) to tie\n*dəpa | (6) | (7) fathom\n*matay | (8) | (9) to die\n*dalam | (10) | (11) inside\n*labuh | (12) | (13) to fall down\n*bulaːn | (14) | (15) moon\n- | pala | (16) | to plant\n- | tapùh | (17) | to ransom\n- | tatà | (18) | chest\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    }
+   ]
+  }
+ ]
+}

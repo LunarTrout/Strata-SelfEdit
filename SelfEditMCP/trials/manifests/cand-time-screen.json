@@ -1,0 +1,110 @@
+{
+ "name": "cand-time-screen",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 73152
+ },
+ "groups": [
+  {
+   "id": "mixed",
+   "defaults": {
+    "driver": {
+     "id": "pi_workspace",
+     "version": "1"
+    }
+   },
+   "cases": [
+    {
+     "id": "time_arithmetic-r0",
+     "task": "bbeh_time_arithmetic",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: The birthdate of Camila is 1999-May-19. Today is 2002-Apr-22. Compute the age of Camila in days. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question2 be Y.\n\nQuestion2: Theodore was born on 2013-02-25. Compute his age in days on 2019-02-21. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question3 be Z.\n\nQuestion3: Joe was born on 2008-12-07. Compute his age in days on 2010-04-20. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet X' = X + 860, Y' = Y - 2183, and Z' = Z - 471.\n\nUse these values to solve Question4.\n\nQuestion4: Joe, Kyle, Jason, Lily, Emma have their exams at the following date/times( separated by ;): on April 23, 1865 at 16:36:30 (24hr); on 23 April, 1865 at 11 PM; on 04-19-1890; in July 2014; and on 14 Jul, 2014 at 01 PM respectively. Find the persons whose exams are strictly after the cut off date/time of X'-Y'-Z' 16:01:51 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "max_tokens": 8192,
+     "oracle": {
+      "answer": "[emma, lily]"
+     },
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "time_arithmetic-0"
+     },
+     "held_out": false,
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": false
+    },
+    {
+     "id": "time_arithmetic-r1",
+     "task": "bbeh_time_arithmetic",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: The birthdate of Camila is 1999-May-19. Today is 2002-Apr-22. Compute the age of Camila in days. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question2 be Y.\n\nQuestion2: Theodore was born on 2013-02-25. Compute his age in days on 2019-02-21. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question3 be Z.\n\nQuestion3: Joe was born on 2008-12-07. Compute his age in days on 2010-04-20. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet X' = X + 860, Y' = Y - 2183, and Z' = Z - 471.\n\nUse these values to solve Question4.\n\nQuestion4: Joe, Kyle, Jason, Lily, Emma have their exams at the following date/times( separated by ;): on April 23, 1865 at 16:36:30 (24hr); on 23 April, 1865 at 11 PM; on 04-19-1890; in July 2014; and on 14 Jul, 2014 at 01 PM respectively. Find the persons whose exams are strictly after the cut off date/time of X'-Y'-Z' 16:01:51 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].",
+      "fresh_replay": true
+     },
+     "max_tokens": 8192,
+     "oracle": {
+      "answer": "[emma, lily]"
+     },
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "time_arithmetic-0"
+     },
+     "held_out": false,
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": false
+    },
+    {
+     "id": "cross-task-regression",
+     "held_out": false,
+     "input": {
+      "prompt": "Here is a sentence with pronoun(s) whose antecedent(s) can either be derived from the context or is ambiguous.\nSentence: Two siblings fight over their toys. He says she is ruining them all with her clumsiness. She complains that he never lets her play with anything, and it's not fair. The first parent, exasperated, walks in and asks what all the commotion is about. He insists that she's too rough. She will break the truck. The second parent, hearing the commotion from his study, emerges to see what's happening. She rolls her eyes and says he's just being mean.\nWhich of the following options correctly explains the antecedent(s) of the pronoun(s)?\n(A) The two siblings are a male and a female. The male sibling insists that the female sibling is rough. The first parent rolls her eyes. \n(B) The two siblings are two males. The male sibling insists that the female sibling is rough. The female sibling rolls her eyes.\n(C) The two siblings are a male and a female. The male sibling insists that the female is rough. It is ambiguous who, between the first parent and the female sibling, is rolling her eyes.\n(D) The two siblings are a male and a female. The male sibling insists that the female sibling is rough. It is ambiguous who, between the first parent and the second parent, is rolling her eyes.\n(E) The two siblings are a male and a female. The female sibling rolls her eyes. It is ambiguous who, between the male sibling and the first parent, is insisting.\n(F) The two siblings are a male and a female. It is ambiguous who insists that the female sibling is rough and who rolls her eyes.\n(G) The two siblings are a male and a female. The first parent is a female. It is ambiguous who insists that the female sibling is rough and who rolls her eyes."
+     },
+     "oracle": {
+      "answer": "(F)"
+     },
+     "max_tokens": 8192,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "url": "https://arxiv.org/abs/2502.19187",
+      "grader": "exact answer from bench target",
+      "id": "disambiguation_qa-0"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "driver": {
+      "id": "prompt",
+      "version": "1"
+     },
+     "regression": true,
+     "fresh_replay": true
+    }
+   ]
+  }
+ ]
+}

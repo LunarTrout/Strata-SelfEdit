@@ -1,0 +1,27 @@
+{
+  "id": "core",
+  "note": "Registered regression set; submit_trial appends it to every capability bundle.",
+  "cases": [
+    {
+      "id": "regression-2048-move",
+      "regression": true,
+      "driver": {
+        "id": "prompt",
+        "version": "1"
+      },
+      "input": {
+        "prompt": "Write Python code that defines exactly one function `move(board, direction)`. board is a 4x4 list of lists of ints (0 = empty), direction is 'left', 'right', 'up' or 'down'. Apply one 2048 move: all tiles slide as far as possible, equal adjacent tiles merge into their sum, a tile created by a merge cannot merge again in the same move, and no chained merges happen. Return a tuple `(new_board, score)` where new_board is a new 4x4 list of lists and score is the sum of all merged tile values. Do not mutate the input. Output only one ```python code block, no explanation."
+      },
+      "oracle": {
+        "tests_code": "\nfrom answer import move\n\ndef check(board, direction, want, score):\n    got, sc = move([row[:] for row in board], direction)\n    assert got == want, f\"{direction} {board}: got {got}, want {want}\"\n    assert sc == score, f\"{direction} {board}: score {sc}, want {score}\"\n\ncheck([[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 8)\ncheck([[2,2,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[4,4,8,8],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[8,16,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 24)\ncheck([[2,0,0,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,0,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,2,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,0,0,0],[2,0,0,0],[4,0,0,0],[4,0,0,0]], \"up\", [[4,0,0,0],[8,0,0,0],[0,0,0,0],[0,0,0,0]], 12)\ncheck([[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 0)\ncheck([[2,0,0,0],[0,0,0,0],[0,0,0,0],[2,0,0,0]], \"down\", [[0,0,0,0],[0,0,0,0],[0,0,0,0],[4,0,0,0]], 4)\nprint(\"OK\")\n"
+      },
+      "graders": [
+        {
+          "id": "python_tests",
+          "version": "1"
+        }
+      ],
+      "max_tokens": 2200
+    }
+  ]
+}

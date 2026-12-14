@@ -1,0 +1,24 @@
+{
+  "name": "pipe-check",
+  "promotion": "diagnostic",
+  "max_tokens": 256,
+  "budget": {"max_total_tokens": 20000},
+  "cost_gain_tokens": 0,
+  "groups": [
+    {
+      "id": "prompt_exact",
+      "defaults": {"driver": {"id": "prompt", "version": "1"}, "graders": [{"id": "exact_answer"}]},
+      "cases": [
+        {"id": "pipe-mul", "input": {"prompt": "What is 37 * 43? Reply with the number only."}, "oracle": {"answer": "1591"}},
+        {"id": "pipe-rev", "input": {"prompt": "Reverse the string strata. Reply with the reversed string only."}, "oracle": {"answer": "atarts"}}
+      ]
+    },
+    {
+      "id": "chat_contains",
+      "defaults": {"driver": {"id": "chat", "version": "1"}, "graders": [{"id": "contains"}]},
+      "cases": [
+        {"id": "pipe-cap", "input": {"messages": [{"role": "user", "content": "Name the capital of Portugal in one word."}]}, "oracle": {"answer": "Lisbon"}}
+      ]
+    }
+  ]
+}

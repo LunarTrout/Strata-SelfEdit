@@ -1,0 +1,166 @@
+{
+  "budget": {
+    "max_total_tokens": 560000
+  },
+  "experiment": {
+    "contrast_replay": true,
+    "control": [
+      "221b1d93e918d264458c5ff7",
+      "cross-task-regression"
+    ],
+    "origin": [
+      "221b1d93e918d264458c5ff7",
+      "arc-r0"
+    ]
+  },
+  "groups": [
+    {
+      "cases": [
+        {
+          "driver": {
+            "id": "pi_workspace",
+            "version": "1"
+          },
+          "family": "ARC-AGI-2",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "workspace_tests"
+            }
+          ],
+          "held_out": false,
+          "id": "probe-0",
+          "input": {
+            "capture_checkpoints": true,
+            "files": {
+              "task.json": "{\"train\":[{\"input\":[[1,1,0,5,0,1,0],[0,0,1,5,1,1,1],[1,1,0,5,0,1,0]],\"output\":[[0,2,0],[0,0,2],[0,2,0]]},{\"input\":[[1,0,0,5,0,1,0],[0,1,0,5,1,1,1],[1,0,0,5,0,0,0]],\"output\":[[0,0,0],[0,2,0],[0,0,0]]},{\"input\":[[0,0,1,5,0,0,0],[1,1,0,5,1,0,1],[0,1,1,5,1,0,1]],\"output\":[[0,0,0],[2,0,0],[0,0,2]]}],\"test\":[{\"input\":[[1,0,1,5,1,0,1],[0,1,0,5,1,0,1],[1,0,1,5,0,1,0]]}]}"
+            },
+            "max_steps": 12,
+            "step_tokens": 8192,
+            "task": "ARC-AGI-2 0520fde7. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys."
+          },
+          "max_tokens": 30000,
+          "oracle": {
+            "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 0, 2], [0, 0, 0], [0, 0, 0]]]\n"
+          },
+          "reasoning_budget_tokens": 30000,
+          "reasoning_effort": "max",
+          "regression": false,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "ARC-AGI-2",
+            "grader": "exact grids, pass@1",
+            "id": "0520fde7",
+            "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+            "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/0520fde7.json"
+          }
+        },
+        {
+          "driver": {
+            "id": "pi_workspace",
+            "version": "1"
+          },
+          "family": "ARC-AGI-2",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "workspace_tests"
+            }
+          ],
+          "held_out": false,
+          "id": "probe-1",
+          "input": {
+            "capture_checkpoints": true,
+            "files": {
+              "task.json": "{\"train\":[{\"input\":[[1,1,0,5,0,1,0],[0,0,1,5,1,1,1],[1,1,0,5,0,1,0]],\"output\":[[0,2,0],[0,0,2],[0,2,0]]},{\"input\":[[1,0,0,5,0,1,0],[0,1,0,5,1,1,1],[1,0,0,5,0,0,0]],\"output\":[[0,0,0],[0,2,0],[0,0,0]]},{\"input\":[[0,0,1,5,0,0,0],[1,1,0,5,1,0,1],[0,1,1,5,1,0,1]],\"output\":[[0,0,0],[2,0,0],[0,0,2]]}],\"test\":[{\"input\":[[1,0,1,5,1,0,1],[0,1,0,5,1,0,1],[1,0,1,5,0,1,0]]}]}"
+            },
+            "max_steps": 12,
+            "step_tokens": 8192,
+            "task": "ARC-AGI-2 0520fde7. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys."
+          },
+          "max_tokens": 30000,
+          "oracle": {
+            "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[2, 0, 2], [0, 0, 0], [0, 0, 0]]]\n"
+          },
+          "reasoning_budget_tokens": 30000,
+          "reasoning_effort": "max",
+          "regression": false,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "ARC-AGI-2",
+            "grader": "exact grids, pass@1",
+            "id": "0520fde7",
+            "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+            "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/0520fde7.json"
+          }
+        },
+        {
+          "driver": {
+            "id": "pi_workspace",
+            "version": "1"
+          },
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "workspace_tests"
+            }
+          ],
+          "held_out": false,
+          "id": "protected",
+          "input": {
+            "capture_checkpoints": true,
+            "files": {},
+            "max_steps": 20,
+            "replica": 3,
+            "step_tokens": 6000,
+            "task": "Write Python code that defines exactly one function `move(board, direction)`. board is a 4x4 list of lists of ints (0 = empty), direction is 'left', 'right', 'up' or 'down'. Apply one 2048 move: all tiles slide as far as possible, equal adjacent tiles merge into their sum, a tile created by a merge cannot merge again in the same move, and no chained merges happen. Return a tuple `(new_board, score)` where new_board is a new 4x4 list of lists and score is the sum of all merged tile values. Do not mutate the input. Write it to move.py, then run a shell check that imports it and asserts the four directions on a sample board, and finish with {\"final\": ...} once the check passes."
+          },
+          "max_tokens": 40000,
+          "oracle": {
+            "tests_code": "from move import move\n\ndef check(board, direction, want, score):\n    got, sc = move([row[:] for row in board], direction)\n    assert got == want, f\"{direction} {board}: got {got}, want {want}\"\n    assert sc == score, f\"{direction} {board}: score {sc}, want {score}\"\n\ncheck([[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 8)\ncheck([[2,2,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[4,4,8,8],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[8,16,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 24)\ncheck([[2,0,0,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,0,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,2,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,0,0,0],[2,0,0,0],[4,0,0,0],[4,0,0,0]], \"up\", [[4,0,0,0],[8,0,0,0],[0,0,0,0],[0,0,0,0]], 12)\ncheck([[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 0)\ncheck([[2,0,0,0],[0,0,0,0],[0,0,0,0],[2,0,0,0]], \"down\", [[0,0,0,0],[0,0,0,0],[0,0,0,0],[4,0,0,0]], 4)\nb = [[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]]\nsnap = [row[:] for row in b]\nnb, sc = move(b, \"left\")\nassert nb[0] == [4,4,0,0], nb\nassert b == snap, b\nassert nb is not b\nprint(\"OK\")"
+          },
+          "reasoning_budget_tokens": 40000,
+          "reasoning_effort": "max",
+          "regression": true,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "BIG-Bench Extra Hard",
+            "grader": "exact answer from bench target",
+            "id": "regression-2048-move-ws",
+            "revision": "arXiv 2502.19187v2",
+            "url": "https://arxiv.org/abs/2502.19187"
+          }
+        }
+      ],
+      "id": "matched"
+    }
+  ],
+  "promotion": "diagnostic"
+}

@@ -1,0 +1,49 @@
+{
+    "name":  "2048-move-workspace-replica",
+    "promotion":  "diagnostic",
+    "note":  "REPLICA of 2048-move-workspace.json with one extra field in the case input (replica: 2). case_key hashes driver, input, max_tokens, effort, budget, model, server, sampling, identity and adapter - so adding a field forces a FRESH base generation instead of reusing the cached 643a15c0 leg. Purpose: the two candidate runs of the leader -8 gave 8 and 5 steps against the base\u0027s 12, all on engine_started 1796937255, and the candidates differ from each other by 3 steps, so run-to-run variation exists even inside one engine session. EVALUATION.md: \u0027При нестабильном результате повтори контроль родителя и сравни на сопоставимых seed.\u0027 This measures whether the base\u0027s 12 steps is stable or itself varies.",
+    "source":  "trials/3a1a1dec9dc2b953fa1061bb.json (inline bundle)",
+    "max_tokens":  24000,
+    "reasoning_effort":  "max",
+    "reasoning_budget_tokens":  4000,
+    "budget":  {
+                   "max_total_tokens":  100000
+               },
+    "groups":  [
+                   {
+                       "id":  "ws",
+                       "defaults":  {
+                                        "driver":  {
+                                                       "id":  "workspace",
+                                                       "version":  "1"
+                                                   }
+                                    },
+                       "cases":  [
+                                     {
+                                         "id":  "regression-2048-move-ws",
+                                         "regression":  true,
+                                         "held_out":  false,
+                                         "graders":  [
+                                                         {
+                                                             "id":  "workspace_tests"
+                                                         }
+                                                     ],
+                                         "input":  {
+                                                       "task":  "Write Python code that defines exactly one function `move(board, direction)`. board is a 4x4 list of lists of ints (0 = empty), direction is \u0027left\u0027, \u0027right\u0027, \u0027up\u0027 or \u0027down\u0027. Apply one 2048 move: all tiles slide as far as possible, equal adjacent tiles merge into their sum, a tile created by a merge cannot merge again in the same move, and no chained merges happen. Return a tuple `(new_board, score)` where new_board is a new 4x4 list of lists and score is the sum of all merged tile values. Do not mutate the input. Write it to move.py, then run a shell check that imports it and asserts the four directions on a sample board, and finish with {\"final\": ...} once the check passes.",
+                                                       "files":  {
+
+                                                                 },
+                                                       "capture_checkpoints":  true,
+                                                       "step_tokens":  6000,
+                                                       "max_steps":  20,
+                                                       "replica":  2
+                                                   },
+                                         "max_tokens":  24000,
+                                         "oracle":  {
+                                                        "tests_code":  "from move import move\n\ndef check(board, direction, want, score):\n    got, sc = move([row[:] for row in board], direction)\n    assert got == want, f\"{direction} {board}: got {got}, want {want}\"\n    assert sc == score, f\"{direction} {board}: score {sc}, want {score}\"\n\ncheck([[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 8)\ncheck([[2,2,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[4,4,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[4,4,8,8],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[8,16,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 24)\ncheck([[2,0,0,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,0,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,2,2,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"right\", [[0,0,2,4],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 4)\ncheck([[2,0,0,0],[2,0,0,0],[4,0,0,0],[4,0,0,0]], \"up\", [[4,0,0,0],[8,0,0,0],[0,0,0,0],[0,0,0,0]], 12)\ncheck([[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], \"left\", [[2,4,8,16],[0,0,0,0],[0,0,0,0],[0,0,0,0]], 0)\ncheck([[2,0,0,0],[0,0,0,0],[0,0,0,0],[2,0,0,0]], \"down\", [[0,0,0,0],[0,0,0,0],[0,0,0,0],[4,0,0,0]], 4)\nb = [[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]]\nsnap = [row[:] for row in b]\nnb, sc = move(b, \"left\")\nassert nb[0] == [4,4,0,0], nb\nassert b == snap, b\nassert nb is not b\nprint(\"OK\")"
+                                                    }
+                                     }
+                                 ]
+                   }
+               ]
+}

@@ -1,0 +1,25 @@
+{
+ "hypothesis": "Output projection change fitted from matched failure and success states of two independent examples.",
+ "sites": [
+  {
+   "layer": 35,
+   "input_format": "u16",
+   "rank": 1,
+   "pairs": [
+    {
+     "trial_id": "bc21df655b32de2e4d3714fd",
+     "source": "trials/projection/c95554c9070b41ea82ef5d1400634faf/output/base.L35.before.f32",
+     "donor": "trials/projection/275841d8d679420f8792a15b4d85e5cb/output/base.L35.before.f32"
+    },
+    {
+     "trial_id": "4f774826c90ce8c05ac017c1",
+     "source": "trials/projection/dd434f6fbda440b088371c84d4d8f95f/output/base.L35.before.f32",
+     "donor": "trials/projection/6f9874b0fcea4b789710914d95f7ba34/output/base.L35.before.f32"
+    }
+   ],
+   "protected": [
+    "trials/projection/275841d8d679420f8792a15b4d85e5cb/output/base.L35.before.f32"
+   ]
+  }
+ ]
+}

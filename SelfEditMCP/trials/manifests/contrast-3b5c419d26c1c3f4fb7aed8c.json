@@ -1,0 +1,656 @@
+{
+  "budget": {
+    "max_total_tokens": 512768
+  },
+  "experiment": {
+    "contrast_replay": true,
+    "control": [
+      "08997c2165fc8e82b0feb6f3",
+      "retained"
+    ],
+    "origin": [
+      "08997c2165fc8e82b0feb6f3",
+      "transition-a"
+    ]
+  },
+  "groups": [
+    {
+      "cases": [
+        {
+          "diagnostic_role": "observed",
+          "driver": {
+            "id": "pi_workspace"
+          },
+          "family": "ARC-AGI-2",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "workspace_tests"
+            }
+          ],
+          "held_out": false,
+          "id": "probe-0",
+          "input": {
+            "capture_checkpoints": true,
+            "files": {
+              "task.json": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,5,0,0,0,5,0],[0,0,0,5,0,5,0,5,0],[0,0,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,2,0,0,0,1,0],[0,0,0,2,0,3,0,1,0],[0,0,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0]]},{\"input\":[[0,0,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0]]}],\"test\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,5,0,0,0,0,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,5,0],[0,5,0,0,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]]}]}"
+            },
+            "max_steps": 3,
+            "resume_messages": [
+              {
+                "content": "",
+                "role": "system",
+                "sections": {
+                  "cwd": "<cwd>\nC:/Users/epicc/Desktop/StrataPortable/SelfEditMCP/pi-trials/runs/4df4f670-1acb-4f6b-b275-4c3a80732d8e\n</cwd>",
+                  "preamble": "Use trial_workspace to complete the task in its private workspace. Report completion when done."
+                },
+                "timestamp": 1797085900620,
+                "toolsAdded": [
+                  {
+                    "description": "List, read, or write a text file in the task's private workspace. Write replaces the whole file.",
+                    "name": "trial_workspace",
+                    "parameters": {
+                      "properties": {
+                        "content": {
+                          "type": "string"
+                        },
+                        "op": {
+                          "anyOf": [
+                            {
+                              "const": "list",
+                              "type": "string"
+                            },
+                            {
+                              "const": "read",
+                              "type": "string"
+                            },
+                            {
+                              "const": "write",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "path": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "op"
+                      ],
+                      "type": "object"
+                    }
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "ARC-AGI-2 08ed6ac7. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+                    "type": "text"
+                  }
+                ],
+                "role": "user",
+                "timestamp": 1797085900619
+              },
+              {
+                "api": "openai-completions",
+                "content": [
+                  {
+                    "arguments": {
+                      "op": "read",
+                      "path": "task.json"
+                    },
+                    "id": "call_b302a3dd757046608e324d30",
+                    "name": "trial_workspace",
+                    "type": "toolCall"
+                  }
+                ],
+                "durationMs": 2675,
+                "model": "qwen4-35b-a3b-q4km",
+                "provider": "selfedit",
+                "rawStopReason": "tool_calls",
+                "responseId": "chatcmpl-36bf8e5df2af4b0c9acf108e",
+                "role": "assistant",
+                "stopReason": "toolUse",
+                "thinkingLevel": "medium",
+                "timestamp": 1797085900636,
+                "usage": {
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "cost": {
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "input": 0,
+                    "output": 0,
+                    "total": 0,
+                    "totalFromProvider": false
+                  },
+                  "input": 380,
+                  "output": 40,
+                  "reasoning": 1,
+                  "totalTokens": 420
+                }
+              },
+              {
+                "content": [
+                  {
+                    "text": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,5,0,0,0,5,0],[0,0,0,5,0,5,0,5,0],[0,0,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,2,0,0,0,1,0],[0,0,0,2,0,3,0,1,0],[0,0,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0]]},{\"input\":[[0,0,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0]]}],\"test\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,5,0,0,0,0,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,5,0],[0,5,0,0,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]]}]}",
+                    "type": "text"
+                  }
+                ],
+                "durationMs": 1,
+                "isError": false,
+                "role": "toolResult",
+                "timestamp": 1797085903316,
+                "toolCallId": "call_b302a3dd757046608e324d30",
+                "toolName": "trial_workspace"
+              }
+            ],
+            "step_tokens": 4096,
+            "task": "Continue from the archived checkpoint."
+          },
+          "max_tokens": 4096,
+          "oracle": {
+            "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 2, 0, 0, 0], [0, 1, 0, 0, 0, 2, 0, 0, 0], [0, 1, 0, 0, 0, 2, 0, 3, 0], [0, 1, 0, 0, 0, 2, 0, 3, 0], [0, 1, 0, 4, 0, 2, 0, 3, 0], [0, 1, 0, 4, 0, 2, 0, 3, 0], [0, 1, 0, 4, 0, 2, 0, 3, 0]]]\n"
+          },
+          "reasoning_budget_tokens": 4096,
+          "reasoning_effort": "max",
+          "regression": false,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "ARC-AGI-2",
+            "grader": "exact grids, pass@1",
+            "id": "08ed6ac7",
+            "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+            "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/08ed6ac7.json"
+          }
+        },
+        {
+          "diagnostic_role": "observed",
+          "driver": {
+            "id": "pi_workspace"
+          },
+          "family": "ARC-AGI-2",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "workspace_tests"
+            }
+          ],
+          "held_out": false,
+          "id": "probe-1",
+          "input": {
+            "capture_checkpoints": true,
+            "files": {
+              "task.json": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,5,0,0,0,5,0],[0,0,0,5,0,5,0,5,0],[0,0,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,2,0,0,0,1,0],[0,0,0,2,0,3,0,1,0],[0,0,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0]]},{\"input\":[[0,0,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0]]}],\"test\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,5,0,0,0,0,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,5,0],[0,5,0,0,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]]}]}"
+            },
+            "max_steps": 3,
+            "resume_messages": [
+              {
+                "content": "",
+                "role": "system",
+                "sections": {
+                  "cwd": "<cwd>\nC:/Users/epicc/Desktop/StrataPortable/SelfEditMCP/pi-trials/runs/4df4f670-1acb-4f6b-b275-4c3a80732d8e\n</cwd>",
+                  "preamble": "Use trial_workspace to complete the task in its private workspace. Report completion when done."
+                },
+                "timestamp": 1797085900620,
+                "toolsAdded": [
+                  {
+                    "description": "List, read, or write a text file in the task's private workspace. Write replaces the whole file.",
+                    "name": "trial_workspace",
+                    "parameters": {
+                      "properties": {
+                        "content": {
+                          "type": "string"
+                        },
+                        "op": {
+                          "anyOf": [
+                            {
+                              "const": "list",
+                              "type": "string"
+                            },
+                            {
+                              "const": "read",
+                              "type": "string"
+                            },
+                            {
+                              "const": "write",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "path": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "op"
+                      ],
+                      "type": "object"
+                    }
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "ARC-AGI-2 08ed6ac7. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+                    "type": "text"
+                  }
+                ],
+                "role": "user",
+                "timestamp": 1797085900619
+              },
+              {
+                "api": "openai-completions",
+                "content": [
+                  {
+                    "arguments": {
+                      "op": "read",
+                      "path": "task.json"
+                    },
+                    "id": "call_b302a3dd757046608e324d30",
+                    "name": "trial_workspace",
+                    "type": "toolCall"
+                  }
+                ],
+                "durationMs": 2675,
+                "model": "qwen4-35b-a3b-q4km",
+                "provider": "selfedit",
+                "rawStopReason": "tool_calls",
+                "responseId": "chatcmpl-36bf8e5df2af4b0c9acf108e",
+                "role": "assistant",
+                "stopReason": "toolUse",
+                "thinkingLevel": "medium",
+                "timestamp": 1797085900636,
+                "usage": {
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "cost": {
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "input": 0,
+                    "output": 0,
+                    "total": 0,
+                    "totalFromProvider": false
+                  },
+                  "input": 380,
+                  "output": 40,
+                  "reasoning": 1,
+                  "totalTokens": 420
+                }
+              },
+              {
+                "content": [
+                  {
+                    "text": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,5,0,0,0,5,0],[0,0,0,5,0,5,0,5,0],[0,0,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,2,0,0,0,1,0],[0,0,0,2,0,3,0,1,0],[0,0,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0]]},{\"input\":[[0,0,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0]]}],\"test\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,5,0,0,0,0,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,5,0],[0,5,0,0,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]]}]}",
+                    "type": "text"
+                  }
+                ],
+                "durationMs": 1,
+                "isError": false,
+                "role": "toolResult",
+                "timestamp": 1797085903316,
+                "toolCallId": "call_b302a3dd757046608e324d30",
+                "toolName": "trial_workspace"
+              }
+            ],
+            "step_tokens": 4096,
+            "task": "Continue from the archived checkpoint."
+          },
+          "max_tokens": 4096,
+          "oracle": {
+            "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 2, 0, 0, 0], [0, 1, 0, 0, 0, 2, 0, 0, 0], [0, 1, 0, 0, 0, 2, 0, 3, 0], [0, 1, 0, 0, 0, 2, 0, 3, 0], [0, 1, 0, 4, 0, 2, 0, 3, 0], [0, 1, 0, 4, 0, 2, 0, 3, 0], [0, 1, 0, 4, 0, 2, 0, 3, 0]]]\n"
+          },
+          "reasoning_budget_tokens": 4096,
+          "reasoning_effort": "max",
+          "regression": false,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "ARC-AGI-2",
+            "grader": "exact grids, pass@1",
+            "id": "08ed6ac7",
+            "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+            "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/08ed6ac7.json"
+          }
+        },
+        {
+          "diagnostic_role": "observed",
+          "driver": {
+            "id": "pi_workspace"
+          },
+          "family": "ARC-AGI-2",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "workspace_tests"
+            }
+          ],
+          "held_out": false,
+          "id": "probe-2",
+          "input": {
+            "capture_checkpoints": true,
+            "files": {
+              "task.json": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,5,0,0,0,5,0],[0,0,0,5,0,5,0,5,0],[0,0,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,2,0,0,0,1,0],[0,0,0,2,0,3,0,1,0],[0,0,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0]]},{\"input\":[[0,0,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0]]}],\"test\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,5,0,0,0,0,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,5,0],[0,5,0,0,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]]}]}"
+            },
+            "max_steps": 3,
+            "resume_messages": [
+              {
+                "content": "",
+                "role": "system",
+                "sections": {
+                  "cwd": "<cwd>\nC:/Users/epicc/Desktop/StrataPortable/SelfEditMCP/pi-trials/runs/4df4f670-1acb-4f6b-b275-4c3a80732d8e\n</cwd>",
+                  "preamble": "Use trial_workspace to complete the task in its private workspace. Report completion when done."
+                },
+                "timestamp": 1797085900620,
+                "toolsAdded": [
+                  {
+                    "description": "List, read, or write a text file in the task's private workspace. Write replaces the whole file.",
+                    "name": "trial_workspace",
+                    "parameters": {
+                      "properties": {
+                        "content": {
+                          "type": "string"
+                        },
+                        "op": {
+                          "anyOf": [
+                            {
+                              "const": "list",
+                              "type": "string"
+                            },
+                            {
+                              "const": "read",
+                              "type": "string"
+                            },
+                            {
+                              "const": "write",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "path": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "op"
+                      ],
+                      "type": "object"
+                    }
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "ARC-AGI-2 08ed6ac7. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+                    "type": "text"
+                  }
+                ],
+                "role": "user",
+                "timestamp": 1797085900619
+              },
+              {
+                "api": "openai-completions",
+                "content": [
+                  {
+                    "arguments": {
+                      "op": "read",
+                      "path": "task.json"
+                    },
+                    "id": "call_b302a3dd757046608e324d30",
+                    "name": "trial_workspace",
+                    "type": "toolCall"
+                  }
+                ],
+                "durationMs": 2675,
+                "model": "qwen4-35b-a3b-q4km",
+                "provider": "selfedit",
+                "rawStopReason": "tool_calls",
+                "responseId": "chatcmpl-36bf8e5df2af4b0c9acf108e",
+                "role": "assistant",
+                "stopReason": "toolUse",
+                "thinkingLevel": "medium",
+                "timestamp": 1797085900636,
+                "usage": {
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "cost": {
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "input": 0,
+                    "output": 0,
+                    "total": 0,
+                    "totalFromProvider": false
+                  },
+                  "input": 380,
+                  "output": 40,
+                  "reasoning": 1,
+                  "totalTokens": 420
+                }
+              },
+              {
+                "content": [
+                  {
+                    "text": "{\"train\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,0,0,0,0,5,0],[0,0,0,5,0,0,0,5,0],[0,0,0,5,0,5,0,5,0],[0,0,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1,0],[0,0,0,2,0,0,0,1,0],[0,0,0,2,0,3,0,1,0],[0,0,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0],[0,4,0,2,0,3,0,1,0]]},{\"input\":[[0,0,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,0,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]],\"output\":[[0,0,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,0,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,0,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0],[0,2,0,3,0,1,0,4,0]]}],\"test\":[{\"input\":[[0,0,0,0,0,0,0,0,0],[0,5,0,0,0,0,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,0,0],[0,5,0,0,0,5,0,5,0],[0,5,0,0,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0],[0,5,0,5,0,5,0,5,0]]}]}",
+                    "type": "text"
+                  }
+                ],
+                "durationMs": 1,
+                "isError": false,
+                "role": "toolResult",
+                "timestamp": 1797085903316,
+                "toolCallId": "call_b302a3dd757046608e324d30",
+                "toolName": "trial_workspace"
+              }
+            ],
+            "step_tokens": 4096,
+            "task": "Continue from the archived checkpoint."
+          },
+          "max_tokens": 4096,
+          "oracle": {
+            "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 2, 0, 0, 0], [0, 1, 0, 0, 0, 2, 0, 0, 0], [0, 1, 0, 0, 0, 2, 0, 3, 0], [0, 1, 0, 0, 0, 2, 0, 3, 0], [0, 1, 0, 4, 0, 2, 0, 3, 0], [0, 1, 0, 4, 0, 2, 0, 3, 0], [0, 1, 0, 4, 0, 2, 0, 3, 0]]]\n"
+          },
+          "reasoning_budget_tokens": 4096,
+          "reasoning_effort": "max",
+          "regression": false,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "ARC-AGI-2",
+            "grader": "exact grids, pass@1",
+            "id": "08ed6ac7",
+            "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+            "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/08ed6ac7.json"
+          }
+        },
+        {
+          "diagnostic_role": "observed",
+          "driver": {
+            "id": "pi_workspace"
+          },
+          "family": "ARC-AGI-2",
+          "fresh_replay": true,
+          "graders": [
+            {
+              "id": "workspace_tests"
+            }
+          ],
+          "held_out": false,
+          "id": "protected",
+          "input": {
+            "capture_checkpoints": true,
+            "files": {
+              "task.json": "{\"train\":[{\"input\":[[7,9],[4,3]],\"output\":[[7,9,7,9,7,9],[4,3,4,3,4,3],[9,7,9,7,9,7],[3,4,3,4,3,4],[7,9,7,9,7,9],[4,3,4,3,4,3]]},{\"input\":[[8,6],[6,4]],\"output\":[[8,6,8,6,8,6],[6,4,6,4,6,4],[6,8,6,8,6,8],[4,6,4,6,4,6],[8,6,8,6,8,6],[6,4,6,4,6,4]]}],\"test\":[{\"input\":[[3,2],[7,8]]}]}"
+            },
+            "max_steps": 3,
+            "resume_messages": [
+              {
+                "content": "",
+                "role": "system",
+                "sections": {
+                  "cwd": "<cwd>\nC:/Users/epicc/Desktop/StrataPortable/SelfEditMCP/pi-trials/runs/6f7efb16-7127-436f-b4d9-034f4d68773c\n</cwd>",
+                  "preamble": "Use trial_workspace to complete the task in its private workspace. Report completion when done."
+                },
+                "timestamp": 1797109095560,
+                "toolsAdded": [
+                  {
+                    "description": "List, read, or write a text file in the task's private workspace. Write replaces the whole file.",
+                    "name": "trial_workspace",
+                    "parameters": {
+                      "properties": {
+                        "content": {
+                          "type": "string"
+                        },
+                        "op": {
+                          "anyOf": [
+                            {
+                              "const": "list",
+                              "type": "string"
+                            },
+                            {
+                              "const": "read",
+                              "type": "string"
+                            },
+                            {
+                              "const": "write",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "path": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "op"
+                      ],
+                      "type": "object"
+                    }
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "ARC-AGI-2 00576224. Read task.json. Infer the common transformation from the training pairs. Write answer.json as a JSON list of predicted output grids in test order, even for one test. Each grid is a list of rows of integers. No other keys.",
+                    "type": "text"
+                  }
+                ],
+                "role": "user",
+                "timestamp": 1797109095559
+              },
+              {
+                "api": "openai-completions",
+                "content": [
+                  {
+                    "arguments": {
+                      "op": "read",
+                      "path": "task.json"
+                    },
+                    "id": "call_7f2d90b4a8f047118f82d45e",
+                    "name": "trial_workspace",
+                    "type": "toolCall"
+                  }
+                ],
+                "durationMs": 2846,
+                "model": "qwen4-35b-a3b-q4km",
+                "provider": "selfedit",
+                "rawStopReason": "tool_calls",
+                "responseId": "chatcmpl-1ece1c8350c54e1b8852deb7",
+                "role": "assistant",
+                "stopReason": "toolUse",
+                "thinkingLevel": "medium",
+                "timestamp": 1797109095573,
+                "usage": {
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "cost": {
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "input": 0,
+                    "output": 0,
+                    "total": 0,
+                    "totalFromProvider": false
+                  },
+                  "input": 384,
+                  "output": 40,
+                  "reasoning": 1,
+                  "totalTokens": 424
+                }
+              },
+              {
+                "content": [
+                  {
+                    "text": "{\"train\":[{\"input\":[[7,9],[4,3]],\"output\":[[7,9,7,9,7,9],[4,3,4,3,4,3],[9,7,9,7,9,7],[3,4,3,4,3,4],[7,9,7,9,7,9],[4,3,4,3,4,3]]},{\"input\":[[8,6],[6,4]],\"output\":[[8,6,8,6,8,6],[6,4,6,4,6,4],[6,8,6,8,6,8],[4,6,4,6,4,6],[8,6,8,6,8,6],[6,4,6,4,6,4]]}],\"test\":[{\"input\":[[3,2],[7,8]]}]}",
+                    "type": "text"
+                  }
+                ],
+                "durationMs": 1,
+                "isError": false,
+                "role": "toolResult",
+                "timestamp": 1797109098425,
+                "toolCallId": "call_7f2d90b4a8f047118f82d45e",
+                "toolName": "trial_workspace"
+              }
+            ],
+            "step_tokens": 4096,
+            "task": "Continue from the archived checkpoint."
+          },
+          "max_tokens": 4096,
+          "oracle": {
+            "tests_code": "import json, pathlib\nx=json.loads(pathlib.Path('answer.json').read_text(encoding='utf8'))\nassert isinstance(x,list) and all(type(n) is int for grid in x for row in grid for n in row)\nassert x==[[[3, 2, 3, 2, 3, 2], [7, 8, 7, 8, 7, 8], [2, 3, 2, 3, 2, 3], [8, 7, 8, 7, 8, 7], [3, 2, 3, 2, 3, 2], [7, 8, 7, 8, 7, 8]]]\n"
+          },
+          "reasoning_budget_tokens": 4096,
+          "reasoning_effort": "max",
+          "regression": true,
+          "sampling": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "penalty_last_n": 0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
+            "temperature": 0,
+            "top_k": 20,
+            "top_p": 1.0
+          },
+          "source": {
+            "dataset": "ARC-AGI-2",
+            "grader": "exact grids, pass@1",
+            "id": "00576224",
+            "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+            "url": "https://github.com/arcprize/ARC-AGI-2/blob/f3283f727488ad98fe575ea6a5ac981e4a188e49/data/training/00576224.json"
+          }
+        }
+      ],
+      "id": "matched"
+    }
+  ],
+  "promotion": "diagnostic"
+}

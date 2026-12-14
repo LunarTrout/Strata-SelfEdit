@@ -1,0 +1,75 @@
+{
+ "name": "cue-variant-linguini",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 120000
+ },
+ "groups": [
+  {
+   "id": "plain",
+   "cases": [
+    {
+     "id": "linguini-0-cue",
+     "family": "cue-transfer",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "linguini-0",
+      "grader": "exact_answer unchanged; prompt carries declared answer cue",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "talàm"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "Proto-Chamic is the theorized common ancestor of all the languages in the Chamic group within the Austronesian family. It was reconstructed by linguists by comparing its many present-day descendants, among which are Phan Rang Cham and Tsat. Here are some words in Proto-Chamic, Phan Rang Cham and Tsat, and their meanings:\n\nProto-Chamic | Phan Rang Cham | Tsat | meaning\n*ʔikaːn | ikan | kaːn³³ | fish\n*dikiʔ | takiʔ | kiʔ⁴² | few\n*dilah | talàh | la⁵⁵ | tongue\n*jalaːn | calàn | laːn¹¹ | road\n*lima | limɨ | ma³³ | 5\n*lanah | linɨh | na⁵⁵ | pus\n*dua | lapan | tàlipan | paːnʔ⁴² | 8\n*labaːt | lipàʔ | phaːʔ⁴² | to walk\n*bara | pirà | phia¹¹ | shoulder\n*bahrow | piròw | phiə¹¹ | new\n*bulow | pilòw | phiə¹¹ | body hair\n*paley | paley | piai³³ | village\n*masam | mɨtham | saːnʔ⁴² | vinegar\n*basah | pathah | sa⁵⁵ | wet\n*bəsey | pathey | sai¹¹ | iron\n*mata | mɨta | ta³³ | eye\n*rataːk | rataʔ | taːʔ²⁴ | beans\n*hatay | hatay | taːiʔ⁴² | liver\n*paday | patày | thaːiʔ⁴² | paddy rice\n*padam | patàm | thaːnʔ⁴² | to extinguish\n*ʔiduŋ | itùng | thuŋ¹¹ | nose\n*batuk | patuʔ | tuʔ⁴² | to cough\n*maray | mɨray | zaːiʔ⁴² | to come\n*ʔurat | uraʔ | zaʔ²⁴ | tendon\n*rək | rəʔ | zəʔ²⁴ | grass\n*bala | pilà | - | widowed\n\nFill in the masked element indicated with (10), assuming the (1), (2), ... elements are masked out elements.\n\nProto-Chamic | Phan Rang Cham | Tsat | meaning\n*kulit | kaliʔ | (1) | skin\n*hitam | hatam | (2) | black\n*bubah | papàh | (3) | mouth\n*ʔikat | (4) | (5) to tie\n*dəpa | (6) | (7) fathom\n*matay | (8) | (9) to die\n*dalam | (10) | (11) inside\n*labuh | (12) | (13) to fall down\n*bulaːn | (14) | (15) moon\n- | pala | (16) | to plant\n- | tapùh | (17) | to ransom\n- | tatà | (18) | chest\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    },
+    {
+     "id": "linguini-1-cue",
+     "family": "cue-transfer",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "linguini-1",
+      "grader": "exact_answer unchanged; prompt carries declared answer cue",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "laːnʔ⁴²"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "Proto-Chamic is the theorized common ancestor of all the languages in the Chamic group within the Austronesian family. It was reconstructed by linguists by comparing its many present-day descendants, among which are Phan Rang Cham and Tsat. Here are some words in Proto-Chamic, Phan Rang Cham and Tsat, and their meanings:\n\nProto-Chamic | Phan Rang Cham | Tsat | meaning\n*ʔikaːn | ikan | kaːn³³ | fish\n*dikiʔ | takiʔ | kiʔ⁴² | few\n*dilah | talàh | la⁵⁵ | tongue\n*jalaːn | calàn | laːn¹¹ | road\n*lima | limɨ | ma³³ | 5\n*lanah | linɨh | na⁵⁵ | pus\n*dua | lapan | tàlipan | paːnʔ⁴² | 8\n*labaːt | lipàʔ | phaːʔ⁴² | to walk\n*bara | pirà | phia¹¹ | shoulder\n*bahrow | piròw | phiə¹¹ | new\n*bulow | pilòw | phiə¹¹ | body hair\n*paley | paley | piai³³ | village\n*masam | mɨtham | saːnʔ⁴² | vinegar\n*basah | pathah | sa⁵⁵ | wet\n*bəsey | pathey | sai¹¹ | iron\n*mata | mɨta | ta³³ | eye\n*rataːk | rataʔ | taːʔ²⁴ | beans\n*hatay | hatay | taːiʔ⁴² | liver\n*paday | patày | thaːiʔ⁴² | paddy rice\n*padam | patàm | thaːnʔ⁴² | to extinguish\n*ʔiduŋ | itùng | thuŋ¹¹ | nose\n*batuk | patuʔ | tuʔ⁴² | to cough\n*maray | mɨray | zaːiʔ⁴² | to come\n*ʔurat | uraʔ | zaʔ²⁴ | tendon\n*rək | rəʔ | zəʔ²⁴ | grass\n*bala | pilà | - | widowed\n\nFill in the masked element indicated with (11), assuming the (1), (2), ... elements are masked out elements.\n\nProto-Chamic | Phan Rang Cham | Tsat | meaning\n*kulit | kaliʔ | (1) | skin\n*hitam | hatam | (2) | black\n*bubah | papàh | (3) | mouth\n*ʔikat | (4) | (5) to tie\n*dəpa | (6) | (7) fathom\n*matay | (8) | (9) to die\n*dalam | (10) | (11) inside\n*labuh | (12) | (13) to fall down\n*bulaːn | (14) | (15) moon\n- | pala | (16) | to plant\n- | tapùh | (17) | to ransom\n- | tatà | (18) | chest\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    }
+   ]
+  }
+ ]
+}

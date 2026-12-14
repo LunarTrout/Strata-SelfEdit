@@ -1,0 +1,170 @@
+{
+ "name": "wide-cue-chunk-0",
+ "promotion": "diagnostic",
+ "reasoning_effort": "max",
+ "budget": {
+  "max_total_tokens": 60000
+ },
+ "groups": [
+  {
+   "id": "g0",
+   "cases": [
+    {
+     "id": "word_sorting-0",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "word_sorting-0",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "2",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "\nYou are an expert in word sorting. You will be provided with a list of words and the steps taken, in the form of thoughts, to arrange them in alphabetical order.\nYour job is to identify the first step that was a mistake in reasoning about the order of the words. This can be misunderstanding the order of\nthe alphabet or getting the word or letter wrong or missing a word entirely.\nQ: Sort the following words alphabetically: List: bragging stimuli tinny acton dome bolivia gardner posit thinnish polymerase markovian trachea easy liquidate bag perjure beard aborigine\nThought 1: I should start by looking at the first letter of the words in the list. The first letter: \"bragging\": \"b\" (2). \"stimuli\": \"s\" (19). \"tinny\": \"t\" (20). \"acton\": \"a\" (1). \"dome\": \"d\" (4). \"bolivia\": \"b\" (2). \"gardner\": \"g\" (7). \"posit\": \"p\" (16). \"thinnish\": \"t\" (20). \"polymerase\": \"p\" (16). \"markovian\": \"m\" (13). \"trachea\": \"t\" (20). \"easy\": \"e\" (5). \"liquidate\": \"l\" (12). \"bag\": \"b\" (2). \"perjure\": \"p\" (16). \"beard\": \"b\" (2). \"aborigine\": \"a\" (1).\nThought 2: We now have: (1) [\"aborigine\" ? \"acton\" ? \"easy\"] < (2) [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < (4) \"dome\" < (5) \"easy\" < (7) \"gardner\" < (12) \"liquidate\" < (13) \"markovian\" < (16) [\"posit\" ? \"polymerase\" ? \"perjure\"] < (19) \"stimuli\" < (20) [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 3: Now let's sort this subpart [\"aborigine\" ? \"acton\" ? \"easy\"] by looking at their second letters. The second letter: \"aborigine\": \"b\" (2). \"acton\": \"c\" (3). \"easy\": \"a\" (1).\nThought 4: We now have: (1) \"easy\" < (2) \"aborigine\" < (3) \"acton\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 5: Now let's sort this subpart [\"bag\" ? \"bolivia\" ? \"beard\" ? \"bragging\"] by looking at their second letters. The second letter: \"bag\": \"a\" (1). \"bolivia\": \"o\" (15). \"beard\": \"e\" (5). \"bragging\": \"r\" (18).\nThought 6: We now have: (1) \"bag\" < (5) \"beard\" < (15) \"bolivia\" < (18) \"bragging\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < [\"posit\" ? \"polymerase\" ? \"perjure\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 7: Now let's sort this subpart [\"posit\" ? \"polymerase\" ? \"perjure\"] by looking at their second letters. The second letter: \"posit\": \"o\" (15). \"polymerase\": \"o\" (15). \"perjure\": \"e\" (5).\nThought 8: We now have: (5) \"perjure\" < (15) [\"posit\" ? \"polymerase\"] for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < [\"posit\" ? \"polymerase\"] < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 9: Now let's sort this subpart [\"posit\" ? \"polymerase\"] by looking at their third letters. The third letter: \"posit\": \"s\" (19). \"polymerase\": \"y\" (25).\nThought 10: We now have: (19) \"posit\" < (25) \"polymerase\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < [\"tinny\" ? \"thinnish\" ? \"trachea\"].\nThought 11: Now let's sort this subpart [\"tinny\" ? \"thinnish\" ? \"trachea\"] by looking at their second letters. The second letter: \"tinny\": \"i\" (9). \"thinnish\": \"i\" (9). \"trachea\": \"r\" (18).\nThought 12: We now have: (9) [\"tinny\" ? \"thinnish\"] < (18) \"trachea\" for the subpart. Hence, we have \"easy\" < \"aborigine\" < \"acton\" < \"bag\" < \"beard\" < \"bolivia\" < \"bragging\" < \"dome\" < \"easy\" < \"gardner\" < \"liquidate\" < \"markovian\" < \"perjure\" < \"posit\" < \"polymerase\" < \"stimuli\" < \"tinny\" < \"thinnish\" < \"trachea\".\nThought 13: I have now sorted all the words. The answer is aborigine acton bag beard bolivia bragging dome easy gardner liquidate markovian perjure posit polymerase stimuli tinny thinnish trachea\nQ: Is there a mistake in this sequence? Write \"No\" if there are no mistakes, or the number N if there is a mistake in Thought N.\n\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    },
+    {
+     "id": "word_sorting-1",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "word_sorting-1",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "justifications, pristine, pvc, allot, chauncey, clergymen, coachmen, coddington, companion, demonstrations, disenfranchisement, embark, fatten, gazpacho, granular, hobble, manipulations, manipulations, murk, muslim, niggle, singlet, threefold, too, yeats",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "Consider a new alphabet whose letters have the same order as the English alphabet, except that j and p are the first two letters. Sort the following words with the new alphabet and separate them with comma: clergymen, niggle, threefold, coddington, murk, coachmen, justifications, embark, manipulations, manipulations, chauncey, allot, hobble, gazpacho, companion, disenfranchisement, pvc, granular, demonstrations, muslim, fatten, yeats, too, pristine, singlet\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    },
+    {
+     "id": "time_arithmetic-0",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "time_arithmetic-0",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "[emma, lily]",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "Let the answer to Question1 be X.\n\nQuestion1: The birthdate of Camila is 1999-May-19. Today is 2002-Apr-22. Compute the age of Camila in days. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question2 be Y.\n\nQuestion2: Theodore was born on 2013-02-25. Compute his age in days on 2019-02-21. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet the answer to Question3 be Z.\n\nQuestion3: Joe was born on 2008-12-07. Compute his age in days on 2010-04-20. Both dates are in yyyy-mm-dd format. Your answer should be the number of days without the unit (for example, 233).\n\nLet X' = X + 860, Y' = Y - 2183, and Z' = Z - 471.\n\nUse these values to solve Question4.\n\nQuestion4: Joe, Kyle, Jason, Lily, Emma have their exams at the following date/times( separated by ;): on April 23, 1865 at 16:36:30 (24hr); on 23 April, 1865 at 11 PM; on 04-19-1890; in July 2014; and on 14 Jul, 2014 at 01 PM respectively. Find the persons whose exams are strictly after the cut off date/time of X'-Y'-Z' 16:01:51 (24hr). If a date/time is at a lower granularity, assume the earliest value for the missing information. Eg: if the date is Feb, 2020, assume the complete date/time to be 1 Feb 2020 00:00:00. Your answer should be an ordered list with alphabetically ordered items (for example, [answer1, answer2, ...]). If there are no valid answers, return an empty list [].\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    },
+    {
+     "id": "time_arithmetic-1",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "time_arithmetic-1",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "unanswerable",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "Let the answer to Question1 be X, Y, Z.\n\nQuestion1: The average time taken to clean a car is 57 minutes and 34 seconds. Calculate the time taken to clean 18 cars at the same rate. Your answer should be the value of X, Y, and Z, respectively (for example, 2, 5, 10).\n\nLet X' = X - 15, Y' = Y - 16, and Z' = Z - 2.\n\nLet the answer to Question2 be P, R, Q.\n\nQuestion2: It took runner1 X':Y':Z', runner2 2:10:40, and runner3 0:50:10 hours:minutes:seconds to finish the race. If on average, it took the three runners H:M:S to finish the rance, report the values of H, M and S. Your answer should be the hours, minutes, and seconds, respectively, without the units (for example, 1, 58, 10).\n\nLet P' = P + 1990, R' = R - 38, and Q' = Q + 16.\n\nUse these values to answer Question3.\n\nQuestion3: If the date for today in yyyy-mm-dd format is P'-R'-Q', what was the date 6 days ago in the same format? If the question cannot be answered, reply \"unanswerable\". Use the date format in the question to answer the question.\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    },
+    {
+     "id": "web_of_lies-0",
+     "family": "wide-cue-chunk",
+     "held_out": false,
+     "fresh_replay": true,
+     "source": {
+      "dataset": "BIG-Bench Extra Hard",
+      "revision": "arXiv 2502.19187v2",
+      "id": "web_of_lies-0",
+      "grader": "exact_answer unchanged; cue prompt declared, boxed regrade offline",
+      "url": "https://arxiv.org/abs/2502.19187"
+     },
+     "driver": {
+      "id": "pi_prompt",
+      "version": "1"
+     },
+     "oracle": {
+      "answer": "no, no, no",
+      "pattern": "\\\\boxed\\{([^}]*)\\}"
+     },
+     "graders": [
+      {
+       "id": "exact_answer"
+      }
+     ],
+     "max_tokens": 8192,
+     "reasoning_effort": "max",
+     "input": {
+      "prompt": "In this question, assume each person either always tells the truth or always lies. Liam is at the botanical garden. The person at the hotel says the person at the airport lies. The person at the barbershop says the person at the botanical garden tells the truth. Soren is at the restaurant. The person at the zoo says the person at the art gallery tells the truth. The person at the airport says the person at the skate park lies. The person at the aquarium tells the truth. The person at the restaurant tells the truth. Ayaan is at the barbershop. Anika is at the art gallery. Kehinde is at the museum. Charlie is at the school. The person at the observatory says the person at the zoo lies. The person at the botanical garden says the person at the airport tells the truth. The person at the zoo tells the truth. Zara is at the aquarium. The person at the airport says the person at the observatory tells the truth. Devika is at the airport. The person at the museum tells the truth. Ethan is at the campground. Luna is at the skate park. The person at the campground says the person at the zoo tells the truth. Theo is at the observatory. Farid is at the zoo. Grace is at the hotel. The person at the school tells the truth. Does the person at the botanical garden tell the truth? Does the person at the airport tell the truth? Does the person at the observatory tell the truth? Your answer should be a list of three words, yes or no (for example, yes, no, yes).\nAfter the reasoning, write the final answer inside \\boxed{} on its own line."
+     }
+    }
+   ]
+  }
+ ]
+}

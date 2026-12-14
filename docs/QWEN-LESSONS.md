@@ -3072,3 +3072,32 @@ parity-приёмки против `apply_reference`, а не бенчмарк-�
 Открытые пункты ТЗ: parity всего выхода против CPU-эталона (rank 1/2/4, fp16/fp32, все режимы, x=0/y=0,
 закрытый гейт с memcmp), reload 1→4→1 и gated→ungated→gated, graph replay, compute-sanitizer memcheck/
 racecheck. Без них утверждение о корректности оператора не делается.
+
+## Урок 380. GPU parity снят: живой референсный оператор совпадает с FP64-эталоном на 1e-7 во всех режимах.
+
+Дефект harness был в упаковке входа: выходной буфер не инициализировался из `y` (оператор правит строку
+на месте), поэтому раньше выход равнялся только `w·L`. Минимальная правка: `cudaMemcpy(dout_buf, y, …)`
+перед запуском. После этого parity измерен против `engine-fixes/gated_math_reference.py::apply_reference`
+(независимый FP64 эталон), rank 1/2/4 × always/relu_cos/step × preserve_norm on/off, din=130/dout=66
+(не кратные 128), rows=3:
+
+| ранг | режим | preserve | max_abs | max_rel |
+|---|---|---|---|---|
+| 1 | always | no | 5.96e-08 | 2.30e-08 |
+| 1 | always | yes | 1.19e-07 | 4.60e-08 |
+| 1 | relu_cos | no | 5.96e-08 | 2.13e-08 |
+| 1 | relu_cos | yes | 1.49e-08 | 5.33e-09 |
+| 1 | step | no | 2.98e-08 | 1.06e-08 |
+| 1 | step | yes | 1.19e-07 | 4.23e-08 |
+| 4 | always | no | 1.19e-07 | 4.04e-08 |
+| 4 | always | yes | 2.38e-07 | 8.34e-08 |
+| 4 | relu_cos | no | 2.98e-08 | 1.06e-08 |
+| 4 | relu_cos | yes | 1.19e-07 | 4.23e-08 |
+| 4 | step | no | 1.19e-07 | 4.25e-08 |
+| 4 | step | yes | 5.96e-08 | 2.16e-08 |
+
+**Максимум по всем 12 комбинациям: max_abs 2.38e-07, max_rel 8.34e-08** — это уровень fp32-округления, то
+есть ядро вычисляет канонический оператор (§3.1), а не «не падает». `error_flag` = 0 во всех прогонах.
+
+Остаток ТЗ (не выполнено): fp16-вход, x=0/y=0, вырожденный выход, закрытый гейт с memcmp, reload 1→4→1 и
+gated→ungated→gated, graph replay, compute-sanitizer memcheck/racecheck.

@@ -1,4 +1,4 @@
-"""MCP tools for opt-in direct projection experiments and CPU proposals."""
+﻿"""MCP tools for opt-in direct projection experiments and CPU proposals."""
 import json
 import hashlib
 import math
@@ -104,7 +104,7 @@ def launch_projection_run(adapter_id, tokens, options, margin_tokens, plan=None,
     if not isinstance(tokens, list) or not 2 <= len(tokens) <= 8192 or any(
         type(value) is not int or value < 0 for value in tokens
     ):
-        raise ValueError("Pass 2–8192 nonnegative token IDs, including the final input token.")
+        raise ValueError("Pass 2вЂ“8192 nonnegative token IDs, including the final input token.")
     if type(max_new) is not int or not 1 <= max_new <= 8192:
         raise ValueError("max_new must be in [1, 8192].")
     if margin_tokens is not None:
@@ -180,7 +180,7 @@ def snapshot(reference, input_format):
 
 def analyze_projection_weights(tensor, snapshots, input_format):
     if not isinstance(snapshots, list) or not 1 <= len(snapshots) <= 64:
-        raise ValueError("Pass 1–64 projection snapshots.")
+        raise ValueError("Pass 1вЂ“64 projection snapshots.")
     if not re.fullmatch(r"blk\.\d+\.(attn_output|ssm_out)\.weight", tensor):
         raise ValueError("Select an attention or GDN output projection.")
     import numpy as np
@@ -321,7 +321,7 @@ def apply_factored_live(proposal, layer, enable=True, server=HOT_SERVER):
 def apply_factored_multi(entries, enable=True, server=HOT_SERVER):
     """Apply several per-layer factors at once (one descriptor line per layer)."""
     if not isinstance(entries, list) or not 2 <= len(entries) <= 8:
-        raise ValueError("Pass 2–8 {layer, proposal} entries.")
+        raise ValueError("Pass 2вЂ“8 {layer, proposal} entries.")
     if type(enable) is not bool:
         raise ValueError("enable must be a boolean.")
     from circuit_trials import stage_factors
@@ -368,7 +368,7 @@ def capture_decode(adapter_id, tokens, layer, position, max_new=8):
         raise ValueError("Expected a SelfEdit setup adapter ID.")
     if not isinstance(tokens, list) or not 2 <= len(tokens) <= 8192 or any(
             type(value) is not int or value < 0 for value in tokens):
-        raise ValueError("Pass 2–8192 nonnegative prompt token IDs.")
+        raise ValueError("Pass 2вЂ“8192 nonnegative prompt token IDs.")
     if type(layer) is not int or layer < 0 or type(position) is not int or position < 0:
         raise ValueError("Choose a nonnegative layer and absolute position.")
     if type(max_new) is not int or not 1 <= max_new <= 8192:
@@ -543,7 +543,7 @@ def causal_site_scan(tokens, candidates, margin_tokens=None, adapter_id=None, ma
 
     Each candidate is run through probe-paired on the resident engine; a site only counts when its
     rollback leg reproduces the baseline bitwise, so drift is reported instead of mistaken for an effect.
-    The scan is expensive by construction — keep `candidates` short and tokens modest.
+    The scan is expensive by construction вЂ” keep `candidates` short and tokens modest.
     """
     import subprocess
     if not isinstance(candidates, list) or not candidates:
@@ -622,6 +622,58 @@ def paired_contrast_stats(pairs, input_format="fp16", half=2):
     return {"pairs": n, "width": d, "rho": round(rho, 4), "kappa": round(floor, 4),
             "split_half_cosine": round(split, 4) if split is not None else None,
             "verdict": "supportable" if floor >= 1.0 else "underpowered"}
+
+
+def subspace_preflight(pairs, protected, input_format="fp16", components=8, trials=6):
+    """Fit inside the protected principal subspace and falsify it against equal-effort nulls.
+
+    kappa = n*rho^2/d says a rank-one fit over d=2048 cannot carry a direction from tens of pairs, so the
+    effective dimension must come down: keep the top `components` directions of the protected states, fit
+    there, and compare the held-out residual with a random direction and shuffled targets in that same
+    subspace. Returns the numbers and a verdict; nothing is written to the engine.
+    """
+    import numpy as np
+    if not isinstance(pairs, list) or len(pairs) < 3:
+        raise ValueError("At least three pairs are needed for a subspace leave-one-out.")
+    rows = []
+    for pair in pairs:
+        x, y = snapshot(pair["source"], input_format)
+        _, donor = snapshot(pair["donor"], input_format)
+        rows.append((np.asarray(x, dtype=np.float64), np.asarray(donor, dtype=np.float64) - np.asarray(y, dtype=np.float64)))
+    guards = np.vstack([np.asarray(snapshot(ref, input_format)[0], dtype=np.float64) for ref in protected]) \
+        if protected else np.empty((0, rows[0][0].size))
+    # The subspace lives in input space, so the right singular vectors are the basis, not the left ones.
+    basis = (np.linalg.svd(guards, full_matrices=False)[2][:components].T
+             if len(guards) >= components else None)
+    if basis is None:
+        return {"verdict": "no_subspace", "reason": "protected rows do not span the requested components"}
+    # Coordinates in the subspace: each row dotted with the basis directions.
+    X = np.vstack([row[0] for row in rows]) @ basis
+    D = np.vstack([row[1] for row in rows])
+    rng = np.random.default_rng(17)
+
+    def loo(order=None):
+        residual, scale = 0.0, 0.0
+        for index in range(len(rows)):
+            train = [i for i in range(len(rows)) if i != index]
+            coefficients = np.linalg.lstsq(X[train], D[train], rcond=None)[0]
+            prediction = X[index] @ coefficients
+            wanted = order[index] if order is not None else rows[index][1]
+            residual += float(np.sum((prediction - wanted) ** 2))
+            scale += float(np.sum(wanted ** 2))
+        return residual / max(scale, 1e-9)
+
+    base = loo()
+    randoms = []
+    for _ in range(trials):
+        shuffled = [rng.standard_normal(row[1].size) for row in rows]
+        randoms.append(loo(shuffled))
+    permuted = [rows[(i + 1) % len(rows)][1] for i in range(len(rows))]
+    shuffled_null = loo(permuted)
+    random_mean = float(np.mean(randoms))
+    return {"components": int(basis.shape[1]), "pairs": len(rows), "loo_relative": round(base, 6),
+            "random_null_mean": round(random_mean, 6), "shuffled_null": round(shuffled_null, 6),
+            "verdict": "useful" if base < min(random_mean, shuffled_null) else "noise"}
 
 
 def preflight_falsify(pairs, protected, input_format="fp16", ridge=0.1, protection=10.0, rank=1, trials=8):
@@ -755,7 +807,7 @@ def answer_margin(tokens=None, letters=("A", "B", "C", "D", "E"), tokens_file=No
                   Path(tokens_file).read_text(encoding="utf-8").replace("\n", "").split(",") if value.strip()]
     if not isinstance(tokens, list) or not 2 <= len(tokens) <= 8192 or any(
             type(value) is not int or value < 0 for value in tokens):
-        raise ValueError("Pass 2–8192 nonnegative token IDs of the reasoning prefix.")
+        raise ValueError("Pass 2вЂ“8192 nonnegative token IDs of the reasoning prefix.")
     if not isinstance(letters, (list, tuple)) or not letters or any(
             not isinstance(letter, str) or len(letter) != 1 or letter not in "ABCDEFGH" for letter in letters):
         raise ValueError("letters must be single A-H letters.")
@@ -899,7 +951,7 @@ def fit_projection_adapter(pairs, protected, input_format, ridge=0.1, protection
     rank 1 reproduces the older rank_one_cpu_proposal; higher ranks keep the same descriptor
     family but store lefts/rights (one row per direction)."""
     if not isinstance(pairs, list) or not 1 <= len(pairs) <= 64 or not isinstance(protected, list) or len(protected) > 64:
-        raise ValueError("Pass 1–64 pairs and at most 64 protected rows.")
+        raise ValueError("Pass 1вЂ“64 pairs and at most 64 protected rows.")
     if type(rank) is not int or not 1 <= rank <= 64:
         raise ValueError("rank must be an integer in [1, 64].")
 
@@ -959,13 +1011,13 @@ def build_projection_program(tensor, program, input_format):
     if program["op"] == "fit":
         rows, protected = program.get("rows"), program.get("protected", [])
         if not isinstance(rows, list) or not 1 <= len(rows) <= 64 or not isinstance(protected, list) or len(protected) > 64:
-            raise ValueError("Fit requires 1–64 source rows and at most 64 protected rows.")
+            raise ValueError("Fit requires 1вЂ“64 source rows and at most 64 protected rows.")
         inputs, deltas = [], []
         for item in rows:
             x, y = row(item["input"])
             terms = item.get("terms")
             if not isinstance(terms, list) or not 1 <= len(terms) <= 16:
-                raise ValueError("Each row requires a weighted target shift from 1–16 contrast terms.")
+                raise ValueError("Each row requires a weighted target shift from 1вЂ“16 contrast terms.")
             shift = np.zeros_like(y)
             for term in terms:
                 _, donor = row(term["snapshot"])

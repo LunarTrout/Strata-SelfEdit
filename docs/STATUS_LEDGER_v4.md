@@ -32,6 +32,7 @@
 |---|---|---|
 | P0 identity | partial | outer HEAD efd781c (=patch base); server.py blob 60866085 (pinned match); trials_runner b713048 (030 base match); nested gitlink 45aefd4 vs actual HEAD bbc84a0 (lifecycle fix) — exe E1635766 built from bbc84a0, НЕ смешивать с outer gitlink; resident pid 60636 port 8083; trunk GGUF SHA256 8443EBA8…B7 записан в docs/GGUF_BASELINE_SHA.txt. Осталось: runtime_manifest.json |
 | Patches | pass (isolated) | RSI_v6_iso = clone efd781c; все 4 патча --check exit 0, apply exit 0; rsi.test_bridge+test_pack_guard 5 OK; test_rsi_pack+test_astra_reach 12 OK. Боевое дерево НЕ тронуто |
+| P1 измерения | partial (trial queued) | Runtime migration via official tools/sync-leader-runtime.py --apply: leader trial_runtime f5c3b438→80807457 (backup leader.json.bak), commit 8867e20 pushed. Diagnostic trial bdb6f639a7d783aff41aad77 queued (2 cases, adapter aded0327, promotion=diagnostic). Previous attempt 4e853ee4 invalid on runtime mismatch (pre-migration). |
 | P1 измерения | partial | off-детерминизм побитово (scan 072a328a); self-donor no-op (aaaa…); adapter apply через lease (on≠off). Не доказано: exact request/lease/prefix provenance + fail-closed native error + ON receipt с epoch |
 | P2–P5 | unverified | — |
 

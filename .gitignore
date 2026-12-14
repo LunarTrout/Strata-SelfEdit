@@ -5,7 +5,12 @@ adapters/
 archive/
 runs/
 strata-test-build/
-strata-test-src/
+# Engine sources must be versioned (TZ P0.0): only heavy vendor/media/build output stays out.
+strata-test-src/docs/media/
+strata-test-src/engine/third_party/
+strata-test-src/**/build/
+strata-test-src/**/*.obj
+strata-test-src/**/*.pdb
 pi-trials/runs/
 pi-selfedit/sessions/
 logs/

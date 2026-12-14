@@ -419,17 +419,21 @@ __global__ void factored_kernel(const Input* input, const float* left, const flo
         }
         // A gated factor contributes nothing outside its trigger region, so normal tokens keep the
         // original activation by construction instead of paying regressions everywhere.
-        float multiplier = partial[0];
+        const float dot = partial[0];
+        float multiplier = dot;
         if (gate != nullptr && gate_mode != 0) {
+            // The norm needs its own accumulator: partial[0] already holds the reduced dot product and the
+            // other lanes hold stale partial sums, so reusing them made the cosine (and therefore tau) wrong.
             double norm = 0;
             for (int i = threadIdx.x; i < input_width; i += threads) norm += double(as_float(x[i])) * as_float(x[i]);
-            partial[threads - 1] = static_cast<float>(norm);
+            __syncthreads();
+            partial[threadIdx.x] = static_cast<float>(norm);
             __syncthreads();
             for (int step = threads / 2; step; step /= 2) {
-                if (threadIdx.x < step) partial[threads - 1] += partial[threads - 1 + step];
+                if (threadIdx.x < step) partial[threadIdx.x] += partial[threadIdx.x + step];
                 __syncthreads();
             }
-            const float cosine = partial[0] / (partial[threads - 1] + 1e-8f);
+            const float cosine = dot / (partial[0] + 1e-8f);
             const float limit = threshold[static_cast<size_t>(r)];
             multiplier = gate_mode == 2 ? (cosine > limit ? 1.0f : 0.0f)
                                         : fmaxf(0.0f, cosine - limit);
@@ -536,7 +540,8 @@ bool configure_rank_one(const char* path, std::string& error) {
             adapter.layer = layer;
             adapter.rank = rank;
             adapter.active_rank = 1;
-            if (slot == 0) factored_current = static_cast<int>(layer);
+            // factored_current indexes the per-site array, so it must hold the entry index, not the layer.
+            if (slot == 0) factored_current = entry;
             ++slot;
         }
         if (slot == 0) throw std::runtime_error("Empty factored adapter file.");
@@ -699,24 +704,34 @@ bool reload_factored_multi(const char* path, std::string& error) {
             int gate_mode = 0;
             int preserve_flag = 0;
             std::string gate_path, threshold_path, mode_token, norm_token;
-            const bool gated = static_cast<bool>(row >> gate_path);
+            // Read the tail first and interpret it: peeking one token to detect a bare site column consumed
+            // the gate mode of a gated row and produced "A gated factor needs a threshold path and a gate mode".
+            std::vector<std::string> tail;
+            while (row >> trailing) tail.push_back(trailing);
+            std::string site;
+            size_t index = 0;
+            if (!tail.empty() && tail.front().rfind("site=", 0) == 0) { site = tail.front().substr(5); ++index; }
+            const bool gated = index < tail.size();
             if (gated) {
-                if (!(row >> threshold_path >> mode_token))
+                gate_path = tail[index++];
+                if (index + 1 >= tail.size())
                     throw std::runtime_error("A gated factor needs a threshold path and a gate mode.");
+                threshold_path = tail[index++];
+                mode_token = tail[index++];
                 gate_mode = std::atoi(mode_token.c_str());
                 if (gate_mode < 0 || gate_mode > 2)
                     throw std::runtime_error("Gate mode must be 0, 1 or 2.");
-                if (row >> norm_token) preserve_flag = std::atoi(norm_token.c_str());
+                if (index < tail.size()) preserve_flag = std::atoi(tail[index++].c_str());
             }
-            // Optional site column: attn_output (default), ssm_out, ffn_down_shexp or qsa_value.
-            std::string site;
-            if (row >> trailing) {
-                if (trailing.rfind("site=", 0) != 0)
+            while (index < tail.size()) {
+                if (tail[index].rfind("site=", 0) != 0)
                     throw std::runtime_error("Unexpected field in the factored adapter descriptor.");
-                site = trailing.substr(5);
-                if (site != "attn_output" && site != "ssm_out" && site != "ffn_down_shexp" && site != "qsa_value")
-                    throw std::runtime_error("Unknown factored adapter site.");
+                site = tail[index].substr(5);
+                ++index;
             }
+            if (!site.empty() && site != "attn_output" && site != "ssm_out" &&
+                site != "ffn_down_shexp" && site != "qsa_value")
+                throw std::runtime_error("Unknown factored adapter site.");
             if (rank < 1)
                 throw std::runtime_error("Factored adapter reload rank must be positive.");
             const Site target = site.empty() ? kAttnOutput

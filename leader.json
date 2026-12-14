@@ -1,0 +1,5 @@
+{
+ "adapter_id": null,
+ "trial_runtime": "f16467805ae501227e9e33b313e3a1f2b73a201e95785f96df2a2d0cf2687ffb",
+ "trunk": "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-strata-trunk.gguf"
+}

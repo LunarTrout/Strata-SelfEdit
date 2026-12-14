@@ -2055,3 +2055,24 @@ causal_understanding, disambiguation_qa, dyck_languages, hyperbaton, linguini).
 1024) и снять дрейф заново; только после этого контраст gold−wrong можно проверять причинно.
 
 Артефакт: `trials/logic-fork/gold-vs-wrong.json`.
+
+## Урок 329. Win горячего скрининга не подтвердился при полном бюджете: эффект зависит от бюджета.
+
+Адаптер `0bf9ce7e3d5d09e35bc04218` (thought_patch на идентичных префиксах, L23 QSA output):
+
+| замер | бюджет | результат |
+|---|---|---|
+| `quick_eval` (скрининг) | 700–1600 токенов | **2 win / 0 losses** (`word_sorting-0`, `boolean_expressions-0`) |
+| триал `32df6473b9f07953041af83e` | 8192 max_tokens, effort max | **0 wins**, 3 both_failed, 1 invalid |
+
+Invalid — это `time_arithmetic-0`: initial win «candidate passed, base failed», reverse-нога дала **tie**
+(`grades ['fail','pass','pass','pass']`) ⇒ unconfirmed. Остальные два кейса-скрининг-вина в триале стали
+both_failed.
+
+Вывод: скрининг на малом бюджете измеряет другое поведение (короткий ответ против длинного рассуждения), и
+переносится на полный бюджет только частично. Значит (1) win надо подтверждать при том же бюджете, что и
+финальный триал; (2) `quick_eval` годится как дешёвый фильтр «есть ли вообще движение», но не как evidence.
+
+Побочный факт: пересборка движка меняет `trial_runtime`, из-за чего гейт отклоняет старые submission'ы
+(`Runtime/trunk mismatch`). Правка — обновить только `trial_runtime` в `leader.json` (бэкап
+`leader.pre-rebuild.json.bak`), родитель остаётся bare.

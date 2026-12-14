@@ -1,0 +1,44 @@
+# STATUS_LEDGER (единый, ведёт новый агент; supersedes Recovery_v4 STATUS_LEDGER.tsv as working copy)
+
+Формат: пункт | статус | доказательство / следующий конкретный шаг
+Статусы: unverified / partial / pass / fail / blocked / not_applicable
+
+## Фактическое состояние (проверено 14.12.2026晚, новым агентом)
+
+- Рабочая папка: `C:\Users\epicc\Desktop\StrataPortable`; repo `SelfEditMCP` HEAD `efd781c` (= GitHub master ревью); nested `strata-test-src` HEAD `45aefd4`, **uncommitted**: selfedit.hpp (+layer/width/reload), projection_diagnostic.cu (+factored_v2 lifecycle), cmake.
+- Резидентный движок (батник пользователя, окно открыто): pid 69576 `strata-test-build\diagnostics-hot\strata.exe` SHA256 `340D9B7E…C2545`, config-swift-l23-p8083.json, порт 8083, lease server pid 108392. **Не трогать.** MCP server.py pid 93664.
+- Fixed build (прошлый агент): `strata-test-build-fixed\diagnostics-hot-fixed\strata.exe` SHA `26D065C7…E051` = заявленный staged exe урока 379. Bat-твин на 8093 требует остановки 8083 (одна модель на GPU).
+- Архив Recovery_v4: распакован в `Recovery_v4_extract`, verify_bundle PASS (24 files, exit 0).
+
+## Пункты
+
+| # | пункт | статус | доказательство / шаг |
+|---|-------|--------|----------------------|
+| A1 | source/identity сверка | partial | SHA exe выше зафиксированы; нужно связать running exe с исходниками и записать runtime identity |
+| B1 | device_meta vs device_rank (главный блокер §4) | **fix applied, builds PASS (compile)** | Defect подтверждён в рабочем дереве. Правка по HOST_LIFECYCLE_REFERENCE §1–2: publish_meta на всех путях, capacity alloc gate/threshold при configure, off-meta при старте/reload_rank_one, reset stale mode/norm. Бэкап: archive/projection_diagnostic.cu.pre-lifecycle-fix.bak. Опечатка (missing paren) исправлена; build-fixed2.log: `Built: ...diagnostics-hot-fixed\strata.exe`. Новый fixed exe SHA256 `E1635766A62ED619893549F53C8553210EDA00A75900B8C958C7FE068CC6F302` (заменяет дефектный 26D065C7…). Коммит nested repo strata-test-src `bbc84a0` (detached HEAD поверх 45aefd4; user-work сохранён, не push) |
+| B2 | off→on→off proof (graph replay + native receipts) | **partial PASS (live engine)** | Fixed exe E1635766 resident (pid 60636, port 8083). scan_layers run 072a328a: base/sham/rollback bitwise equal (max|d|=0.0, changed=0, controlled=true). projection_diagnostic manual run aaaaaaaa: patch(self-donor)/base/base all one logits SHA 37365909…, inputs_equal/rollback_equal/self_donor_equal=true. Adapter apply via lease works: score_sequence_logprobs on(-31.82)≠off(-32.54) adjacent. Full causal donor contrast (cross-state donor) = research step, not infra |
+| B2b | MCP-launched probes die silently (0-byte log) | unverified | scan pair 875231/3731ca + d3d5970e died with empty logs; manual probe-paired.py with same workspace layout works. Quirk recorded; use manual runs for proofs until root-caused |
+| B3 | error_flag check на safe request boundary | partial | Kernel пишет flag; host-чтения нет (grep подтвердил). Следующий шаг: reset/check в request owner |
+| B4 | descriptor grammar (strict parser, mode/norm, duplicates) | partial | В рабочем дереве site-map уже расширен; atoi/ternary fallback ещё живы в reload paths |
+| C | sites/capture exactness | unverified | после B |
+| D | Pi + exact replay/NLL | unverified | D4 defect (кандидат игнорируется) проверить на локальном server.py |
+| E | данные/конструктор | unverified | CPU-референсы import PASS: test_gated_math_reference 7 OK, test_evaluation_contract_reference 5 OK |
+| F | evaluation/publication | unverified | - |
+| G | research pilot | blocked by A–F | - |
+
+## v6 RSI-пакет (22:3x)
+
+| Фаза | статус | доказательство |
+|---|---|---|
+| P0 identity | partial | outer HEAD efd781c (=patch base); server.py blob 60866085 (pinned match); trials_runner b713048 (030 base match); nested gitlink 45aefd4 vs actual HEAD bbc84a0 (lifecycle fix) — exe E1635766 built from bbc84a0, НЕ смешивать с outer gitlink; resident pid 60636 port 8083; trunk GGUF SHA256 8443EBA8…B7 записан в docs/GGUF_BASELINE_SHA.txt. Осталось: runtime_manifest.json |
+| Patches | pass (isolated) | RSI_v6_iso = clone efd781c; все 4 патча --check exit 0, apply exit 0; rsi.test_bridge+test_pack_guard 5 OK; test_rsi_pack+test_astra_reach 12 OK. Боевое дерево НЕ тронуто |
+| P1 измерения | partial | off-детерминизм побитово (scan 072a328a); self-donor no-op (aaaa…); adapter apply через lease (on≠off). Не доказано: exact request/lease/prefix provenance + fail-closed native error + ON receipt с epoch |
+| P2–P5 | unverified | — |
+
+Первое незакрытое доказательство: P1 native OFF→ON→OFF с точной привязкой request/lease/adapter/prefix и fail-closed ошибкой (маршрут 005 в боевой server.py не интегрирован).
+Следующий наблюдаемый шаг: runtime_manifest.json (P0 artifact) → P1 proof через ручные probe-прогоны с receipts, без остановки резидентного процесса.
+
+## Правила честности
+- Improvements не заявляются; kernel parity ≠ capability win.
+- Окно батника пользователя и резидентный движок не трогать без явной команды пользователя.
+- score_sequence_logprobs имеет межзапросный дрейф (off-ноги -32.5/-34.9/-38.0 монотонно) из-накопления состояния движка (expert-cache auto / conversation cache); для lifecycle-proof использовать paired-ноги внутри одного прогона (scan_layers / projection_diagnostic), не межзапросные сравнения.

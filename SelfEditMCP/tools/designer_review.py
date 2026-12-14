@@ -17,6 +17,26 @@ def verdict(report,stage):
     repairs=[p for p in pairs if p.get('verdict')=='win' and p.get('reason')=='candidate passed, base failed' and not p.get('regression')]
     if stage=='transfer':repairs=[p for p in repairs if p.get('held_out')]
     return 'repair' if repairs else 'no_quality_gain'
+def ancestry(adapter,examples):
+    """Negative evidence only. A newer timestamp never proves derivation."""
+    info=g.load(ROOT/'adapters'/(adapter+'.json'))
+    files=[ROOT/'trials'/x/'result.json' for x in examples if isinstance(x,str) and re.fullmatch('[a-f0-9]{24}',x)]
+    if not files or len(files)!=len(examples) or not all(p.is_file() for p in files):
+        return {'status':'no_verified_examples'}
+    latest=max(p.stat().st_mtime_ns for p in files)
+    from hashlib import sha256
+    result={}
+    for i,c in enumerate(info.get('components',[])):
+        f=(ROOT/c['proposal_ref']).resolve()
+        name=str(i)+' '+c['tensor']
+        if ROOT not in f.parents or not f.is_file() or sha256(f.read_bytes()).hexdigest()!=c['proposal_sha256']:
+            result[name]='missing_or_changed'
+        elif f.stat().st_mtime_ns < latest:
+            result[name]='predates_evidence'
+        else:
+            result[name]='chronology_only'
+    return result or {'status':'no_factor_metadata'}
+
 def scan():
     leader=g.load(ROOT/'leader.json')
     rows=[]
@@ -56,6 +76,10 @@ def summarize(rows):
                         scored=len(resolved),brier=sum((x['forecast']-int(x['outcome']=='repair'))**2 for x in resolved)/len(resolved) if resolved else None))
     return out
 if __name__=='__main__':
+    if len(sys.argv)>2 and sys.argv[1]=='ancestry':
+        assert re.fullmatch('[a-f0-9]{24}',sys.argv[2])
+        print(ancestry(sys.argv[2],sys.argv[3:]))
+        sys.exit(0)
     rows=scan()
     result=dict(by_first_evaluable_packet=summarize(rows),all_trials=rows)
     (ROOT/'trials/logic-fork/designer.json').write_text(json.dumps(result,indent=2))

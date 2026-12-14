@@ -562,6 +562,26 @@ def pack_factored_adapter(entries, hypothesis, parent=None, drop_tensors=None, d
                      "output_dim": point["output_dim"], "rank": total_rank,
                      "proposal_sha256": hashlib.sha256(raw).hexdigest(),
                      "proposal_ref": proposal_path.relative_to(ROOT).as_posix(), "scale": scale}
+        # Per-generation gates: a slot carries one mode, so an inherited gate may only be extended by a
+        # child with the same mode; the detector rows and thresholds are concatenated, never replaced.
+        child_gate = proposal.get("gate_sha256")
+        if child_gate:
+            child_mode = proposal.get("gate_mode", "relu_cos")
+            child_mode = {"always": 0, "relu_cos": 1, "step": 2}.get(child_mode, child_mode)
+            child_limits = proposal.get("thresholds")
+            if type(child_mode) is not int or not 0 <= child_mode <= 2:
+                raise ValueError(f"{tensor}: gate mode must be always/relu_cos/step or 0..2.")
+            if not isinstance(child_limits, list) or len(child_limits) != rank:
+                raise ValueError(f"{tensor}: gated component needs one threshold per rank.")
+            if old and old.get("gate_sha256") and old["gate_mode"] != child_mode:
+                raise ValueError(f"{tensor}: inherited gate uses mode {old['gate_mode']}, child asks for {child_mode}.")
+            gate_data = prior_factor(old["gate_sha256"]) if old and old.get("gate_sha256") else b""
+            gate_data += prior_factor(child_gate)
+            component["gate_sha256"] = store_factor(gate_data)
+            limits = list(old.get("thresholds", [])) + [float(value) for value in child_limits]
+            component["thresholds"] = limits
+            component["gate_mode"] = child_mode
+            component["preserve_norm"] = bool(proposal.get("preserve_norm", False)) or bool(old.get("preserve_norm"))
         for side, dim, strength in (("left", point["output_dim"], scale), ("right", point["input_dim"], 1.0)):
             rows = proposal.get(side + "s")
             if rows is None and side in proposal:

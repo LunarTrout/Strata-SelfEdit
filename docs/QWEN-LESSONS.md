@@ -2424,3 +2424,19 @@ selfEditCycle (строка 357) remain как есть — они уже соо
 
 Контроль: `py_compile` rc=0, `tests/smoke_factored.py` PASS («factored composition, shape/type validation
 and native attestation on 40 model outputs»). Проверки не отключены, оракулы и гейты не тронуты.
+
+## Урок 347. Наследование гейта в `pack_factored_adapter` теряло gate/tau — исправлено конкатенацией.
+
+Спецификация P1 требует, чтобы при `parent` массивы `gate` и `tau` конкатенировались по рангу
+(`R_new = R_parent + R_child`), «гейт каждого поколения независим». В `server.py` конкатенировались только
+`left`/`right` (строки 566-574): унаследованный компонент с гейтом терял детектор, пороги, режим и
+preserve_norm — то есть второе поколение молча становилось безусловной правкой.
+
+Минимальная обратимая правка: если у child-proposal есть `gate_sha256`, режим разрешается по имени
+(always/relu_cos/step → 0/1/2), пороги валидируются по рангу, gate-факторы конкатенируются
+(`prior_factor(old) + prior_factor(child)`), `thresholds` склеиваются, `preserve_norm` объединяется по OR.
+Если у родителя и ребёнка **разные режимы** — явная ошибка (в слоте один режим), а не тихая подмена.
+Поведение адаптеров без гейта не изменилось.
+
+Контроль: `py_compile` rc=0; `tests/smoke_factored.py` PASS; `tools/test_adapter_math.py` → FAILURES: none.
+Правка в Python-сервере (вступит после перезапуска MCP); живые проверки и оракулы не тронуты.

@@ -219,7 +219,14 @@ def _prefix_test_run(case_id="shuffled_objects-0", suite="bbeh23", k=12, n=6, st
     cases = {c["id"]: c for c in json.loads(
         (server.BENCH_ROOT / f"{suite}.json").read_text(encoding="utf-8"))["cases"]}
     case = cases[case_id]
-    init, ops, _ = case_of(case["input"])
+    # The simulator only understands the shuffled-pairs family; anything else used to die with a bare
+    # IndexError deep inside, which reads like an engine fault rather than an unsupported case.
+    try:
+        init, ops, _ = case_of(case["input"])
+    except Exception as exc:
+        raise ValueError(f"prefix_test supports only shuffled-pairs cases; {case_id} is not one ({exc})")
+    if len(ops) < k + n:
+        raise ValueError(f"prefix_test needs at least k+n={k + n} operations; {case_id} has {len(ops)}")
     hist, _ = _history(case["input"], k)
     tail = ops[k: k + n]
     truth = sim(init, ops, k + n)

@@ -3117,3 +3117,23 @@ gated→ungated→gated, graph replay, compute-sanitizer memcheck/racecheck.
 любой записи** (побитовое равенство голому, включая preserve_norm), а вырожденная норма не публикует NaN/ноль.
 
 Остаток ТЗ: fp16-вход, reload 1→4→1 и gated→ungated→gated, graph replay, compute-sanitizer memcheck/racecheck.
+
+## Урок 382. FP16-вход parity снят: тот же уровень ошибки, что и у fp32 (max_abs 1.19e-07).
+
+Harness теперь запускает оператор дважды на одних буферах: fp32-вход и fp16-вход (сырые half-биты, как
+читает `read_x(uint16_t)`), выход всегда fp32 — оператор пишет `static_cast<float>`. Сравнение с эталоном
+`apply_reference`, которому даны те же квантованные входы:
+
+| режим | fp32 max_abs / max_rel | fp16 max_abs / max_rel |
+|---|---|---|
+| always | 1.19e-07 / 4.81e-08 | **1.19e-07 / 4.81e-08** |
+| relu_cos | 1.19e-07 / 4.38e-08 | **7.45e-09 / 2.74e-09** |
+
+`error_flag = 0` в обоих запусках. Вывод: квантование входа не меняет корректность оператора — расхождение
+остаётся на уровне fp32-округления, то есть FP64-редукции в ядре достаточны, чтобы поглотить fp16-шум входа.
+
+Побочная правка harness: первая версия читала выход как half и давала NaN — исправлено на fp32-буфер
+выхода (оператор всегда пишет float). Проверки не отключены; оракулы не тронуты.
+
+Остаток ТЗ: reload 1→4→1 и gated→ungated→gated на живом движке, graph replay, compute-sanitizer
+memcheck/racecheck.

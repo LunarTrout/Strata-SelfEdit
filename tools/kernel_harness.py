@@ -34,12 +34,21 @@ STUBS = r"""
 #include <cuda_runtime.h>
 #include <cuda_fp16.h>
 #include <cstdio>
+#include <cstdlib>
 #include <cmath>
 #include <cstdint>
 #include <vector>
 """
 
 RUNNER = r"""
+template <class Input>
+void launch(const Input* input, const float* left, const float* right, const float* gate,
+            const float* tau, selfedit_v2::Meta* meta, float* output, int din, int stride,
+            int dout, int* flag, unsigned rows) {
+    selfedit_v2::factored_kernel<<<rows, selfedit_v2::kThreads>>>(input, left, right, gate, tau, meta,
+                                                                 output, din, stride, dout, flag);
+}
+
 int main() {
     const int din = 130, dout = 66, rows = 3;   // deliberately not multiples of 128
     std::vector<float> x(rows * din), y(rows * dout), left(64 * dout), right(64 * din), gate(64 * din);
@@ -85,8 +94,7 @@ int main() {
     float probe[4];
     cudaMemcpy(probe, dy, 4 * sizeof(float), cudaMemcpyDeviceToHost);
     printf("dy0 %.5f %.5f\n", probe[0], probe[1]);
-    selfedit_v2::factored_kernel<<<rows, selfedit_v2::kThreads>>>(
-        dx, dl, dr, dg, dt, dmeta, dout_buf, din, din, dout, flag);
+    launch(dx, dl, dr, dg, dt, dmeta, dout_buf, din, din, dout, flag, rows);
     cudaError_t err = cudaDeviceSynchronize();
     if (err != cudaSuccess) { printf("CUDA error: %s\n", cudaGetErrorString(err)); return 3; }
     int host_flag = 0;
@@ -99,6 +107,31 @@ int main() {
     FILE* g = fopen("harness_out.bin", "wb");
     fwrite(out.data(), sizeof(float), rows * dout, g);
     fclose(g);
+    if (getenv("KH_FP16")) {
+        // Second launch on the same buffers typed as half: the operator must agree after quantisation.
+        // The reference reads half inputs through read_x(uint16_t), so feed raw half bits.
+        std::vector<uint16_t> hx(rows * din), hy(rows * dout);
+        std::vector<float> ho(rows * dout);  // the operator always writes fp32, whatever the input type
+        for (int i = 0; i < rows * din; ++i) hx[i] = __half_as_ushort(__float2half(x[i]));
+        for (int i = 0; i < rows * dout; ++i) hy[i] = __half_as_ushort(__float2half(y[i]));
+        uint16_t *dhx, *dhy;
+        float *dho;
+        cudaMalloc(&dhx, hx.size() * sizeof(uint16_t));
+        cudaMalloc(&dhy, hy.size() * sizeof(uint16_t));
+        cudaMalloc(&dho, ho.size() * sizeof(float));
+        cudaMemcpy(dhx, hx.data(), hx.size() * sizeof(uint16_t), cudaMemcpyHostToDevice);
+        cudaMemcpy(dhy, hy.data(), hy.size() * sizeof(uint16_t), cudaMemcpyHostToDevice);
+        cudaMemcpy(dho, y.data(), rows * dout * sizeof(float), cudaMemcpyHostToDevice);
+        selfedit_v2::factored_kernel<<<rows, selfedit_v2::kThreads>>>(dhx, dl, dr, dg, dt, dmeta,
+                                                                     dho, din, din, dout, flag);
+        err = cudaDeviceSynchronize();
+        if (err != cudaSuccess) { printf("CUDA error fp16: %s\n", cudaGetErrorString(err)); return 4; }
+        cudaMemcpy(ho.data(), dho, ho.size() * sizeof(float), cudaMemcpyDeviceToHost);
+        FILE* h = fopen("harness_out_fp16.bin", "wb");
+        fwrite(ho.data(), sizeof(float), ho.size(), h);
+        fclose(h);
+        printf("fp16 ok\n");
+    }
     printf("ok flag=%d\n", host_flag);
     return 0;
 }
@@ -159,6 +192,13 @@ def main():
     scale = max(float(np.abs(expected).max()), 1e-12)
     result["parity"] = {"max_abs": float(diff.max()), "max_rel": float(diff.max() / scale),
                         "closed_gate_bitwise": bool(np.array_equal(got, y)) if mode != "always" else None}
+    fp16_path = WORK / "harness_out_fp16.bin"
+    if os.environ.get("KH_FP16") and fp16_path.is_file():
+        got16 = np.fromfile(fp16_path, dtype="<f4").reshape(rows, dout)
+        # Compare against the oracle fed with the same fp16-quantised inputs, as the spec requires.
+        expected16 = ref.apply_reference(x.astype("<f2").astype(np.float32), y, proposal)
+        diff16 = np.abs(got16 - expected16)
+        result["parity_fp16"] = {"max_abs": float(diff16.max()), "max_rel": float(diff16.max() / scale)}
     print(json.dumps(result))
 
 

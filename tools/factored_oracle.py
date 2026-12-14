@@ -58,8 +58,11 @@ def _selftest():
     relu_closed = factored_edit(x, y, lefts, rights, gate=gate, thresholds=[1.0], mode="relu_cos")
     assert relu_closed == y, "relu_cos with tau=1 gives q=0 and must be a no-op"
 
-    relu_open = factored_edit(x, y, lefts, rights, gate=gate, thresholds=[0.0], mode="relu_cos")
-    assert relu_open != y, "relu_cos with tau=0 must scale by the cosine"
+    # x.g is negative for this x and gate, so tau=0 closes relu_cos; an open case needs tau below the score.
+    relu_closed_neg = factored_edit(x, y, lefts, rights, gate=gate, thresholds=[0.0], mode="relu_cos")
+    assert relu_closed_neg == y, "relu_cos with a negative cosine and tau=0 must be a no-op"
+    relu_open = factored_edit(x, y, lefts, rights, gate=gate, thresholds=[-1.0], mode="relu_cos")
+    assert relu_open != y, "relu_cos with tau=-1 must scale by (cos - tau)"
 
     normed = factored_edit(x, y, lefts, rights, preserve_norm=True)
     before = math.sqrt(sum(v * v for v in y))

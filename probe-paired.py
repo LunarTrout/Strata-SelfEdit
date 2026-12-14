@@ -398,7 +398,7 @@ def main():
             ring_path = Path(str(prefix) + ".proj.ring.json")
             ring = json.loads(ring_path.read_text()) if ring_path.is_file() else {"executions": 0, "entries": []}
             state = None
-            if args.state_hash:
+            if args.state_hash and engine_log.is_file():
                 for line in reversed(engine_log.read_text(errors="replace").splitlines()):
                     if "STATE_HASH L=" in line:
                         state = line.split("STATE_HASH ", 1)[1]

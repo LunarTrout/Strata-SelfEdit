@@ -22,7 +22,8 @@
     "STRATA_SELFEDIT_PROBE_MEAN": "1",
     "STRATA_PROJECTION_DIAGNOSTIC": "1",
     "STRATA_SELFEDIT_KEEP_BASE_KV": "1",
-    "STRATA_FACTORED_ADAPTER_FILE": "C:\\Users\\epicc\\Desktop\\StrataPortable\\SelfEditMCP\\lease-server\\factored-p8083.cfg"
+    "STRATA_FACTORED_ADAPTER_FILE": "C:\\Users\\epicc\\Desktop\\StrataPortable\\SelfEditMCP\\lease-server\\factored-p8083.cfg",
+    "STRATA_PREFILL_CPU_SHARE": "0.65"
   },
   "sampling": {
     "temperature": 0.0,

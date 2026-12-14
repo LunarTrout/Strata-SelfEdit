@@ -2112,3 +2112,22 @@ range` (job `02c3f7615fa84d17b76b09ea13bf2814`). Симлятор в `cycle_tool
 Следствие для плана: причинный тест состояний (correct/drift/none) применим только к shuffled-pairs
 кейсам из `bbeh23`; для BBEH нужен другой способ мерить состояние — например fork на workspace-чекопоинте
 или sequence-logprob на идентичном префиксе.
+
+## Урок 332. Идентичные префиксы на BBEH-харде: κ=0.0001, preflight=noise ⇒ строить адаптер нельзя.
+
+Собраны пары на идентичных префиксах для четырёх BBEH-hard кейсов (`word_sorting-0`, `time_arithmetic-0`,
+`web_of_lies-0`, `boolean_expressions-0`) тем же `tools/collect_identical_pairs.py`, что и для bbeh23.
+
+    stats:     pairs 4, width 2048, rho 0.2335, kappa 0.0001, split_half 0.2197 -> underpowered
+    preflight: loo 0.973322 | random_null 1.001044 | shuffled_null 0.946264 -> noise
+
+Совпадает с уроком 326 (8 пар bbeh23: rho 0.2114, κ 0.0002, noise) и объясняет результат урока 330:
+направление, собранное из таких пар, по κ — практически случайный вектор в 2048 измерениях, поэтому его
+«win» при малом бюджете был следствием конкретного сдвига распределения, а не переносимой правки.
+
+Правило, зафиксированное измерением: **не строить адаптер, пока `paired_contrast_stats` не даёт verdict
+отличный от underpowered и `preflight_falsify` не проходит оба нуля** (loo заметно выше shuffled_null).
+Это дешёвый офлайн-гейт перед любым триалом; он не заменяет тест, а отсекает заведомо бессмысленные
+кандидаты до траты GPU.
+
+Артефакты: `trials/logic-fork/identical-pairs.json`, `trials/logic-fork/identical-pairs-stats4.json`.

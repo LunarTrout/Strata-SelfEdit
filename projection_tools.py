@@ -15,6 +15,8 @@ from projection_analysis import analyze_weight_transfer, decode_q4_k, fit_rank_o
 
 ROOT = Path(__file__).resolve().parent
 WORK = ROOT / "trials" / "projection"
+# Names are the contract; the numbers are the engine's. Keep this table next to the kernel comment.
+GATE_MODE_CODE = {"always": 0, "relu_cos": 1, "step": 2}
 LOGS = ROOT.parent / "logs/selfedit/probe"
 ENGINE = ROOT / "strata-test-build/diagnostics/strata.exe"
 
@@ -526,7 +528,9 @@ def compile_wsp_adapter(mode="thought_patch", pairs=None, protected=None, tensor
                 "target_shift": target_shift, "notes": notes}
     if mode == "gated_neuron":
         mean_guard = float(np.linalg.norm(guards[0])) if guards else 1.0
-        proposal.update({"gate_mode": 1, "preserve_norm": True,
+        # Engine numbering (projection_diagnostic.cu:434): 0 always, 1 relu_cos max(0, cos-tau), 2 hard step.
+        # The spec text lists 1 as step and 2 as relu_cos, so names are resolved here instead of by number.
+        proposal.update({"gate_mode": GATE_MODE_CODE["relu_cos"], "preserve_norm": True,
                          "thresholds": [round(float(np.percentile(np.abs(guards), threshold_percentile)) / mean_guard, 4)]
                          if guards else [0.5]})
     if mode == "spherical_columns":

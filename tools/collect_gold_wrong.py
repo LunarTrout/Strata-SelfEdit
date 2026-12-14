@@ -3,11 +3,11 @@
 Each pair captures the L23 QSA row after (prompt + continuation prefix) so the delta isolates the state
 that accompanies a correct versus an incorrect answer, not two different prompts.
 """
-import json, pathlib, subprocess, sys, uuid
+import json, os, pathlib, subprocess, sys, uuid
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PY = sys.executable
 SERVER = "http://127.0.0.1:8083"
-LAYER = 23
+LAYER = int(__import__("os").environ.get("GW_LAYER", "23"))
 ADAPTER = "3c2937a7e9b5bf87cf950e61"  # probe-paired requires a real adapter id; the base arm is captured regardless
 
 def capture(ids, tag):
@@ -43,7 +43,7 @@ def main(triples):
         pairs.append({"case": cid, "source": src["row"], "donor": don["row"],
                       "source_input": src["input"], "donor_input": don["input"]})
         print(json.dumps({"case": cid, "ok": True}))
-    out = ROOT / "trials/logic-fork/gold-wrong-pairs.json"
+    out = ROOT / "trials/logic-fork/gold-wrong-pairs-l39.json"
     out.write_text(json.dumps({"pairs": pairs}, indent=1), encoding="utf-8")
     print(json.dumps({"pairs": len(pairs), "report": str(out)}))
 

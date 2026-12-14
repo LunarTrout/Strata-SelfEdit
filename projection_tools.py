@@ -528,6 +528,13 @@ def compile_wsp_adapter(mode="thought_patch", pairs=None, protected=None, tensor
                 "target_shift": target_shift, "notes": notes}
     if mode == "gated_neuron":
         mean_guard = float(np.linalg.norm(guards[0])) if guards else 1.0
+        # The detector must be a unit vector in the input space; without it the gate columns are empty and
+        # the packer silently downgrades the component to an unconditional edit.
+        import numpy as _np
+        gate_vec = _np.asarray(right, dtype=_np.float64)
+        gate_norm = float(_np.linalg.norm(gate_vec))
+        if gate_norm > 0:
+            proposal["gate"] = [(_np.asarray(gate_vec) / gate_norm).tolist()]
         # Engine numbering (projection_diagnostic.cu:434): 0 always, 1 relu_cos max(0, cos-tau), 2 hard step.
         # The spec text lists 1 as step and 2 as relu_cos, so names are resolved here instead of by number.
         proposal.update({"gate_mode": GATE_MODE_CODE["relu_cos"], "preserve_norm": True,

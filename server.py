@@ -565,6 +565,19 @@ def pack_factored_adapter(entries, hypothesis, parent=None, drop_tensors=None, d
         # Per-generation gates: a slot carries one mode, so an inherited gate may only be extended by a
         # child with the same mode; the detector rows and thresholds are concatenated, never replaced.
         child_gate = proposal.get("gate_sha256")
+        if not child_gate and proposal.get("gate"):
+            # A proposal may carry the detector inline; normalise it here so the kernel always sees a unit gate.
+            import math as _math
+            rows = proposal["gate"]
+            if not isinstance(rows, list) or len(rows) != rank or any(len(row) != point["input_dim"] for row in rows):
+                raise ValueError(f"{tensor}: gate factor must have one unit-length row of input_dim per rank.")
+            packed = []
+            for row in rows:
+                norm = _math.sqrt(sum(float(value) ** 2 for value in row))
+                if norm <= 0:
+                    raise ValueError(f"{tensor}: zero-norm gate detector carries no trigger.")
+                packed.extend(float(value) / norm for value in row)
+            child_gate = store_factor(struct.pack(f"<{rank * point['input_dim']}f", *packed))
         if child_gate:
             child_mode = proposal.get("gate_mode", "relu_cos")
             child_mode = {"always": 0, "relu_cos": 1, "step": 2}.get(child_mode, child_mode)

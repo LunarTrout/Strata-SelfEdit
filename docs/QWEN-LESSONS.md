@@ -2473,3 +2473,20 @@ CF5DF4DA4C2C802DD87668FD93544E105D6B5CC38F3A24BE2AE5A42C3F909F49  ..\Strata\runt
 Python/lease-слоем P0/P1, поэтому дальнейшие правки идут горячо (server.py, projection_tools.py, lease,
 расширения Pi) и не требуют ни сборки, ни перезапуска. Проверка на живом GPU: `tests/smoke_factored.py`
 PASS (20/20 smoke, урок 348).
+
+## Урок 350. Gated-кандидат не мог стать гейтированным: детектор не emit'ился, и packer молча понижал правку.
+
+Собирался `gated_neuron`-адаптер на измеренной паре L39 (proposal `e5c710cc…`): получил
+`gate_mode 1, preserve_norm True, thresholds [0.0549]`, но **`gate_sha256` отсутствовал** — детектор
+`g_r ∈ R^{d_in}` нигде не строился. Следствие: `pack_factored_adapter` видел компонент без гейта и
+тихо делал его безусловной правкой, то есть P1-механика (условный гейт) была unreachable через штатный путь.
+
+Две минимальные обратимые правки:
+1. `projection_tools.compile_wsp_adapter(mode="gated_neuron")` теперь emit'ит `gate` — нормализованный
+   входной вектор (единичная длина), как требует спецификация (`‖g_r‖=1`).
+2. `server.pack_factored_adapter` принимает inline-детектор: валидирует по рангу и `input_dim`, бросает
+   ошибку на нулевой норме («zero-norm gate detector carries no trigger»), нормализует и складывает через
+   `store_factor`. Существующие proposal с `gate_sha256` не затронуты.
+
+Контроль: `py_compile` rc=0; `tests/smoke_factored.py` PASS; `tests/smoke_gate_modes.py` PASS. Пересборка
+не нужна (урок 349: ядро уже читает гейт-колонки). Оракулы и проверки не отключены.

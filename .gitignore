@@ -1,0 +1,23 @@
+# Heavy artifacts stay out of git: the tree is ~9 GB and `git add -A` hangs for minutes.
+trials/
+activations/
+adapters/
+archive/
+runs/
+strata-test-build/
+strata-test-src/
+pi-trials/runs/
+pi-selfedit/sessions/
+logs/
+*.f32
+*.gguf
+strata-test-build-fixed/
+strata-test-build-fixed-stage/
+*.lib
+*.pdb
+
+.git/
+strata-test-build*/
+*.lib
+*.pdb
+*.exe

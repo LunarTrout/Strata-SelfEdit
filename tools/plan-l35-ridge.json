@@ -1,0 +1,18 @@
+{
+  "hypothesis": "A rank-1 correction on the QSA output projection moves the measured donor-source difference better than chance",
+  "equation": "rank-1 correction of the attention output projection: Delta = (x @ right.T) @ left applied once; target y = v - b; residual r = ||Delta - y|| / ||y||",
+  "inputs": {"width": 4096, "meaning": "measured projection input at the source state"},
+  "output": {"width": 2048, "meaning": "projection output displacement at the same layer"},
+  "baseline": "zero edit gives r = 1",
+  "sign": "sign taken from the measured difference, not chosen per case",
+  "units": "relative residual (dimensionless), Frobenius norm for scale agreement",
+  "aggregation_axes": "mean over leave-one-task-out folds, spread reported separately",
+  "expected_under_no_effect": 1.0,
+  "hand_example": "y=[3,4], Delta=[-4,3] gives sqrt(2); Delta=y gives 0; -y gives 2",
+  "independent_reference": "||(b+Delta)-v|| / ||v-b|| computed separately and compared",
+  "edge_cases": ["degenerate target reports absolute error and a counter", "shape mismatch raises instead of broadcasting"],
+  "leak_check": {"split_by": "task", "control_rebuilt_per_fold": true},
+  "negative_controls": ["random direction with matched Frobenius norm", "shuffled targets across folds"],
+  "precision": "float64 before subtraction; no mixed precision accumulation",
+  "tests_passed": true
+}

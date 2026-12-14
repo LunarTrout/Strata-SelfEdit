@@ -1,0 +1,43 @@
+{
+ "leader_adapter": null,
+ "runtime": "fd9ff14bf0d036d1ec5e40fb998f6d8ce2a3c231c68dac6e153c5f64150e3fd6",
+ "tasks": [
+  "af7abce44566b3e4d5423076",
+  "b25a78ad19dfe4624258359e",
+  "b8f61c4d1e2a3b0601cfe7c2",
+  "ba4d46180b868e4ccce81719"
+ ],
+ "candidates": [
+  {
+   "layer": 35,
+   "rank": 1,
+   "rate": 0.1,
+   "method": "ridge",
+   "frobenius": 0.458582,
+   "train_residual_first_record": 1.000393933024721,
+   "degenerate_target": false,
+   "cross_check_first_record": 1.000393933024721,
+   "protected_relative_change": 4.17968414911462e-16,
+   "loo_mean": 1.000882,
+   "loo_spread": 0.00088,
+   "zero_reference": 1.0,
+   "random_control_mean": 0.999988,
+   "shuffle_control_mean": 0.978892,
+   "folds": 4
+  }
+ ],
+ "ranking": [
+  {
+   "layer": 35,
+   "rank": 1,
+   "method": "ridge",
+   "rate": 0.1,
+   "loo_mean": 1.000882,
+   "random_control": 0.999988,
+   "shuffle_control": 0.978892,
+   "frobenius": 0.458582
+  }
+ ],
+ "selection_rule": "a candidate is only interesting if loo_mean beats BOTH controls by more than the fold spread; ranking on thousandths over few tasks is not evidence",
+ "note": "no editor mutation; packaging only through pack_factored_adapter"
+}

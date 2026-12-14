@@ -1,0 +1,1503 @@
+{
+  "band-36a": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "loss": 1
+      }
+    ]
+  ],
+  "band-36b": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "band-37a": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "win": 1
+      }
+    ]
+  ],
+  "band-37b": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "band-38a": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "loss": 1
+      }
+    ]
+  ],
+  "band-39a": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "loss": 1
+      }
+    ]
+  ],
+  "band-ho-36c": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "band-ho-38b": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "batch-parity": [
+    [
+      "bare",
+      4,
+      6,
+      {
+        "pass": 2,
+        "win": 2,
+        "error": 2
+      }
+    ]
+  ],
+  "boardgame_qa-0": [
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "boolean_expressions-0": [
+    [
+      "bare",
+      3,
+      3,
+      {
+        "tie": 1,
+        "pass": 2
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      2,
+      2,
+      {
+        "tie": 2
+      }
+    ],
+    [
+      "rank-3 L23",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "boolean_expressions-0-cap8192": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ],
+    [
+      "e63138940de2",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "cold-first": [
+    [
+      "b6860aa6bcdf",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "cold-harbor-chat": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "cold-second": [
+    [
+      "b6860aa6bcdf",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "control": [
+    [
+      "bare",
+      3,
+      3,
+      {
+        "pass": 3
+      }
+    ]
+  ],
+  "copy-file": [
+    [
+      "b6860aa6bcdf",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "csv-multiline": [
+    [
+      "bare",
+      4,
+      6,
+      {
+        "pass": 2,
+        "win": 1,
+        "tie": 1,
+        "error": 2
+      }
+    ]
+  ],
+  "disambiguation_qa-0": [
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "dyck_languages-0": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "early-contract": [
+    [
+      "bare",
+      4,
+      6,
+      {
+        "pass": 2,
+        "win": 2,
+        "error": 2
+      }
+    ]
+  ],
+  "frozen-lake": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "hard-counterfactual": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "hard-history": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "hard-long-44": [
+    [
+      "bare",
+      2,
+      4,
+      {
+        "fail": 2,
+        "pass": 2
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "hard-long-44-b2000": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "hard-readback": [
+    [
+      "bare",
+      3,
+      4,
+      {
+        "fail": 1,
+        "pass": 3
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "hard-uninvolved": [
+    [
+      "bare",
+      4,
+      4,
+      {
+        "pass": 4
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "intervention": [
+    [
+      "bare",
+      3,
+      3,
+      {
+        "pass": 3
+      }
+    ]
+  ],
+  "ladder-20": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "ladder-30": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "ladder-45": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "ladder-ho-40": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "win": 1
+      }
+    ]
+  ],
+  "linguini-0": [
+    [
+      "91a9e8577bf4",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "bare",
+      0,
+      3,
+      {
+        "both_failed": 1,
+        "fail": 2
+      }
+    ]
+  ],
+  "minutes": [
+    [
+      "bare",
+      5,
+      5,
+      {
+        "tie": 5
+      }
+    ]
+  ],
+  "morning-fog": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "win": 1
+      }
+    ]
+  ],
+  "mountain-pass": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "win": 1
+      }
+    ]
+  ],
+  "movie_recommendation-0": [
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "multiply-control": [
+    [
+      "5bc33018dfa9",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "multistep_arithmetic-0": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "northern-beach": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "win": 1
+      }
+    ]
+  ],
+  "nycc-0": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "object_counting-0": [
+    [
+      "rank-1 L23 (leader)",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "observed": [
+    [
+      "bare",
+      5,
+      5,
+      {
+        "pass": 5
+      }
+    ]
+  ],
+  "old-wall": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "win": 1
+      }
+    ]
+  ],
+  "pi-native-transport": [
+    [
+      "b6860aa6bcdf",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "pipe-cap": [
+    [
+      "8cff609676c7",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "9e5045b952dc",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "b6860aa6bcdf",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "bare",
+      4,
+      4,
+      {
+        "pass": 4
+      }
+    ],
+    [
+      "c1943272a3f1",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "pipe-mul": [
+    [
+      "8cff609676c7",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "9020c9889da4",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "9e5045b952dc",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "b6860aa6bcdf",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "bare",
+      4,
+      4,
+      {
+        "pass": 4
+      }
+    ],
+    [
+      "c1943272a3f1",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "pipe-rev": [
+    [
+      "8cff609676c7",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "9020c9889da4",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "9e5045b952dc",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "b6860aa6bcdf",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "bare",
+      4,
+      4,
+      {
+        "pass": 4
+      }
+    ],
+    [
+      "c1943272a3f1",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "product": [
+    [
+      "bare",
+      5,
+      5,
+      {
+        "tie": 5
+      }
+    ]
+  ],
+  "raven": [
+    [
+      "bare",
+      5,
+      5,
+      {
+        "win": 5
+      }
+    ]
+  ],
+  "regression-2048-move": [
+    [
+      "91a9e8577bf4",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "bare",
+      6,
+      7,
+      {
+        "both_failed": 1,
+        "tie": 6
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "regression-2048-move-ws": [
+    [
+      "CAA-L15",
+      2,
+      2,
+      {
+        "tie": 2
+      }
+    ],
+    [
+      "bare",
+      5,
+      12,
+      {
+        "pass": 5,
+        "fail": 5,
+        "invalid": 2
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      10,
+      14,
+      {
+        "tie": 10,
+        "invalid": 2,
+        "loss": 1,
+        "error": 1
+      }
+    ]
+  ],
+  "reverse": [
+    [
+      "5bc33018dfa9",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "river": [
+    [
+      "bare",
+      5,
+      5,
+      {
+        "win": 5
+      }
+    ]
+  ],
+  "settle-easy-1": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "settle-easy-2": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "settle-hard-1": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "settle-hard-2": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "settle-ho-easy": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "settle-ho-hard": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "short": [
+    [
+      "490aeb0fa4de",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "shuffled_objects-0": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "state-step-31": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ]
+  ],
+  "state-step-37": [
+    [
+      "2f1894ed3e6c",
+      2,
+      2,
+      {
+        "tie": 2
+      }
+    ],
+    [
+      "39ff4a85f395",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "775bc3cd7433",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "bare",
+      3,
+      4,
+      {
+        "pass": 3,
+        "fail": 1
+      }
+    ],
+    [
+      "c144ea7d034d",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "f2fd19b1149e",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      2,
+      2,
+      {
+        "tie": 2
+      }
+    ]
+  ],
+  "state-step-37-b4000": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "state-step-43": [
+    [
+      "2f1894ed3e6c",
+      0,
+      2,
+      {
+        "both_failed": 2
+      }
+    ],
+    [
+      "39ff4a85f395",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "775bc3cd7433",
+      1,
+      1,
+      {
+        "win": 1
+      }
+    ],
+    [
+      "91a9e8577bf4",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "bare",
+      0,
+      4,
+      {
+        "fail": 4
+      }
+    ],
+    [
+      "c144ea7d034d",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "f2fd19b1149e",
+      1,
+      1,
+      {
+        "win": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      2,
+      3,
+      {
+        "win": 2,
+        "loss": 1
+      }
+    ]
+  ],
+  "state-step-43-b4000": [
+    [
+      "91a9e8577bf4",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "state-step-43-faithful": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ]
+  ],
+  "state-step-43-wrong-state": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ]
+  ],
+  "state-step-59": [
+    [
+      "2f1894ed3e6c",
+      1,
+      2,
+      {
+        "both_failed": 1,
+        "win": 1
+      }
+    ],
+    [
+      "39ff4a85f395",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "775bc3cd7433",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "bare",
+      0,
+      4,
+      {
+        "fail": 4
+      }
+    ],
+    [
+      "c144ea7d034d",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "f2fd19b1149e",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      1,
+      3,
+      {
+        "win": 1,
+        "budget_wall": 1,
+        "both_failed": 1
+      }
+    ]
+  ],
+  "state-step-59-b4000": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "state-step-59-faithful": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ]
+  ],
+  "state-step-59-wrong-state": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ]
+  ],
+  "state59-prefix-16": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "state59-prefix-24": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ]
+  ],
+  "state59-prefix-30": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ]
+  ],
+  "state59-prefix-8": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "tb-dna-assembly": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "tb-feal-linear": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "tb-huarong-dao": [
+    [
+      "bare",
+      2,
+      2,
+      {
+        "pass": 2
+      }
+    ]
+  ],
+  "tb-ilp-solver": [
+    [
+      "bare",
+      2,
+      2,
+      {
+        "pass": 2
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "tb-lean4-proof": [
+    [
+      "bare",
+      2,
+      2,
+      {
+        "pass": 2
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "rank-3 L23",
+      0,
+      1,
+      {
+        "invalid": 1
+      }
+    ]
+  ],
+  "tb-movie-helper": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ],
+  "tb-organization-json": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "tb-regex-log": [
+    [
+      "bare",
+      1,
+      2,
+      {
+        "pass": 1,
+        "invalid": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "tb-relu-extraction": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "invalid": 1
+      }
+    ]
+  ],
+  "time_arithmetic-0": [
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "time_arithmetic-1-cap8192": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ],
+    [
+      "e63138940de2",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "web_of_lies-0": [
+    [
+      "rank-1 L23 (leader)",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "rank-3 L23",
+      1,
+      2,
+      {
+        "loss": 1,
+        "tie": 1
+      }
+    ]
+  ],
+  "web_of_lies-1": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ],
+    [
+      "rank-3 L23",
+      2,
+      3,
+      {
+        "loss": 1,
+        "tie": 1,
+        "win": 1
+      }
+    ]
+  ],
+  "web_of_lies-1-cap8192": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ],
+    [
+      "e63138940de2",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "winter-forest": [
+    [
+      "bare",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "word_sorting-0": [
+    [
+      "0db532388aa2",
+      0,
+      1,
+      {
+        "loss": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      2,
+      2,
+      {
+        "tie": 2
+      }
+    ],
+    [
+      "rank-3 L23",
+      2,
+      2,
+      {
+        "tie": 2
+      }
+    ]
+  ],
+  "word_sorting-0-cap8192": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ],
+    [
+      "e63138940de2",
+      0,
+      1,
+      {
+        "both_failed": 1
+      }
+    ]
+  ],
+  "word_sorting-1": [
+    [
+      "bare",
+      0,
+      1,
+      {
+        "fail": 1
+      }
+    ],
+    [
+      "rank-1 L23 (leader)",
+      1,
+      2,
+      {
+        "both_failed": 1,
+        "win": 1
+      }
+    ],
+    [
+      "rank-3 L23",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ]
+  ],
+  "zebra_puzzles-0": [
+    [
+      "91a9e8577bf4",
+      1,
+      1,
+      {
+        "tie": 1
+      }
+    ],
+    [
+      "bare",
+      1,
+      1,
+      {
+        "pass": 1
+      }
+    ]
+  ]
+}

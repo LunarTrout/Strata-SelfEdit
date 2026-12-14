@@ -1,0 +1,59 @@
+{
+ "leader_adapter": null,
+ "runtime": "fd9ff14bf0d036d1ec5e40fb998f6d8ce2a3c231c68dac6e153c5f64150e3fd6",
+ "sources": [
+  "af7abce44566b3e4d5423076",
+  "b25a78ad19dfe4624258359e",
+  "b8f61c4d1e2a3b0601cfe7c2",
+  "ba4d46180b868e4ccce81719"
+ ],
+ "candidates": [
+  {
+   "layer": 35,
+   "method": "ridge",
+   "rank": 1,
+   "rate": 0.1,
+   "left_norm": 0.26937,
+   "right_norm": 1.702422,
+   "loo_residual_mean": 0.99605,
+   "loo_folds": 4,
+   "protected_states_measured": 4,
+   "residual_ratio_train": 0.03566,
+   "residual_ratio_held_out": null,
+   "protected_distortion": 0.0,
+   "control_loo_residual_mean": 0.99785
+  },
+  {
+   "layer": 7,
+   "method": "ridge",
+   "rank": 1,
+   "rate": 0.1,
+   "left_norm": 0.257315,
+   "right_norm": 1.269581,
+   "loo_residual_mean": 1.001,
+   "loo_folds": 4,
+   "protected_states_measured": 4,
+   "residual_ratio_train": 0.06706,
+   "residual_ratio_held_out": null,
+   "protected_distortion": 0.0,
+   "control_loo_residual_mean": 0.99983
+  },
+  {
+   "layer": 39,
+   "method": "ridge",
+   "rank": 1,
+   "rate": 0.1,
+   "left_norm": 0.29654,
+   "right_norm": 1.311602,
+   "loo_residual_mean": 1.00244,
+   "loo_folds": 4,
+   "protected_states_measured": 4,
+   "residual_ratio_train": 0.04018,
+   "residual_ratio_held_out": null,
+   "protected_distortion": 0.0,
+   "control_loo_residual_mean": 0.99946
+  }
+ ],
+ "prediction": "lowest LOO residual is the layer most likely to transfer; ranking is not an outcome",
+ "note": "no editor mutation; packaging happens only through pack_factored_adapter"
+}

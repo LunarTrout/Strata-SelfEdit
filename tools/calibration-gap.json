@@ -1,0 +1,143 @@
+[
+ {
+  "case": "word_sorting-0",
+  "cand": "base",
+  "layer": "-",
+  "gap": 1.2371,
+  "applied": true
+ },
+ {
+  "case": "word_sorting-0",
+  "cand": "000b2bb9",
+  "layer": 23,
+  "gap": 1.5252,
+  "d_gap": 0.2881,
+  "kl_full": 0.11305,
+  "applied": true,
+  "seconds": 1.21
+ },
+ {
+  "case": "word_sorting-0",
+  "cand": "005a14e1",
+  "layer": 27,
+  "gap": 1.3409,
+  "d_gap": 0.1037,
+  "kl_full": 0.08777,
+  "applied": true,
+  "seconds": 1.15
+ },
+ {
+  "case": "word_sorting-0",
+  "cand": "0652d853",
+  "layer": 27,
+  "gap": 1.4964,
+  "d_gap": 0.2593,
+  "kl_full": 0.07335,
+  "applied": true,
+  "seconds": 1.14
+ },
+ {
+  "case": "word_sorting-0",
+  "cand": "07a616cd",
+  "layer": 31,
+  "gap": 1.6312,
+  "d_gap": 0.394,
+  "kl_full": 0.12821,
+  "applied": true,
+  "seconds": 1.14
+ },
+ {
+  "case": "dyck_languages-0",
+  "cand": "base",
+  "layer": "-",
+  "gap": 0.0,
+  "applied": true
+ },
+ {
+  "case": "dyck_languages-0",
+  "cand": "000b2bb9",
+  "layer": 23,
+  "gap": 0.0,
+  "d_gap": 0.0,
+  "kl_full": 0.18082,
+  "applied": true,
+  "seconds": 2.72
+ },
+ {
+  "case": "dyck_languages-0",
+  "cand": "005a14e1",
+  "layer": 27,
+  "gap": 0.0,
+  "d_gap": 0.0,
+  "kl_full": 0.16207,
+  "applied": true,
+  "seconds": 2.73
+ },
+ {
+  "case": "dyck_languages-0",
+  "cand": "0652d853",
+  "layer": 27,
+  "gap": 0.0,
+  "d_gap": 0.0,
+  "kl_full": 0.11578,
+  "applied": true,
+  "seconds": 2.73
+ },
+ {
+  "case": "dyck_languages-0",
+  "cand": "07a616cd",
+  "layer": 31,
+  "gap": 0.0,
+  "d_gap": 0.0,
+  "kl_full": 0.1575,
+  "applied": true,
+  "seconds": 2.73
+ },
+ {
+  "case": "boardgame_qa-0",
+  "cand": "base",
+  "layer": "-",
+  "gap": 1.9545,
+  "applied": true
+ },
+ {
+  "case": "boardgame_qa-0",
+  "cand": "000b2bb9",
+  "layer": 23,
+  "gap": 1.9545,
+  "d_gap": 0.0,
+  "kl_full": -0.0,
+  "applied": false,
+  "seconds": 1.8
+ },
+ {
+  "case": "boardgame_qa-0",
+  "cand": "005a14e1",
+  "layer": 27,
+  "gap": 1.9545,
+  "d_gap": 0.0,
+  "kl_full": -0.0,
+  "applied": false,
+  "seconds": 1.8
+ },
+ {
+  "case": "boardgame_qa-0",
+  "cand": "0652d853",
+  "layer": 27,
+  "gap": 1.9545,
+  "d_gap": 0.0,
+  "kl_full": -0.0,
+  "applied": false,
+  "seconds": 1.79
+ },
+ {
+  "case": "boardgame_qa-0",
+  "cand": "07a616cd",
+  "layer": 31,
+  "gap": 1.9545,
+  "d_gap": 0.0,
+  "kl_full": -0.0,
+  "applied": false,
+  "seconds": 1.79
+ }
+]

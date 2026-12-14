@@ -1,0 +1,23 @@
+# Launch the prepared layer-fifteen lease server on port 8085. Nothing here starts automatically; run it
+# deliberately, and stop the resident engine first because one model fits the accelerator.
+#
+# The config was patched to point --native at the current Swift IQ3_XXS trunk; the previous version named
+# Qwen4-35B-A3B-trunk40.gguf, which would have loaded a different file than the one today's adapters were
+# built against. A backup sits beside it as config-l15-p8085.json.bak.
+
+$ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $PSScriptRoot
+$config = Join-Path $PSScriptRoot "config-l15-p8085.json"
+$exe = (Get-Content $config -Raw | ConvertFrom-Json).exe
+
+if (-not (Test-Path $exe)) { throw "engine binary missing: $exe" }
+
+$resident = Get-NetTCPConnection -LocalPort 8083 -State Listen -ErrorAction SilentlyContinue
+if ($resident) {
+    Write-Warning "resident engine still listens on 8083; stop it before launching this one."
+}
+
+$listen = Get-NetTCPConnection -LocalPort 8085 -State Listen -ErrorAction SilentlyContinue
+if ($listen) { throw "port 8085 already in use" }
+
+& $exe "@$config"

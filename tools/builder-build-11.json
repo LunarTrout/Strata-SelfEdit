@@ -1,0 +1,100 @@
+{
+ "leader_adapter": null,
+ "runtime": "fd9ff14bf0d036d1ec5e40fb998f6d8ce2a3c231c68dac6e153c5f64150e3fd6",
+ "tasks": [
+  "af7abce44566b3e4d5423076",
+  "b25a78ad19dfe4624258359e",
+  "b8f61c4d1e2a3b0601cfe7c2",
+  "ba4d46180b868e4ccce81719"
+ ],
+ "candidates": [
+  {
+   "layer": 23,
+   "rank": 1,
+   "rate": 0.5,
+   "method": "ridge",
+   "frobenius": 1.794719,
+   "train_residual_first_record": 0.8714716720308623,
+   "degenerate_target": false,
+   "cross_check_first_record": 0.8714716720308623,
+   "moved_target": 0.272876,
+   "moved_protected": 0.0,
+   "preserve_ok": true,
+   "protected_relative_change": 1.4222265759123844e-14,
+   "loo_mean": 1.00085,
+   "loo_spread": 0.015123,
+   "zero_reference": 1.0,
+   "random_control_mean": 1.004287,
+   "shuffle_control_mean": 0.980625,
+   "folds": 4
+  },
+  {
+   "layer": 19,
+   "rank": 1,
+   "rate": 0.5,
+   "method": "ridge",
+   "frobenius": 1.188725,
+   "train_residual_first_record": 0.5440936976708199,
+   "degenerate_target": false,
+   "cross_check_first_record": 0.5440936976708199,
+   "moved_target": 0.370548,
+   "moved_protected": 0.0,
+   "preserve_ok": true,
+   "protected_relative_change": 1.8840400201561185e-15,
+   "loo_mean": 1.012773,
+   "loo_spread": 0.010984,
+   "zero_reference": 1.0,
+   "random_control_mean": 1.000262,
+   "shuffle_control_mean": 0.920069,
+   "folds": 4
+  }
+ ],
+ "ranking": [
+  {
+   "layer": 23,
+   "rank": 1,
+   "method": "ridge",
+   "rate": 0.5,
+   "loo_mean": 1.00085,
+   "random_control": 1.004287,
+   "shuffle_control": 0.980625,
+   "frobenius": 1.794719,
+   "moved_target": 0.272876,
+   "moved_protected": 0.0,
+   "preserve_ok": true
+  },
+  {
+   "layer": 19,
+   "rank": 1,
+   "method": "ridge",
+   "rate": 0.5,
+   "loo_mean": 1.012773,
+   "random_control": 1.000262,
+   "shuffle_control": 0.920069,
+   "frobenius": 1.188725,
+   "moved_target": 0.370548,
+   "moved_protected": 0.0,
+   "preserve_ok": true
+  }
+ ],
+ "preserved": [
+  {
+   "layer": 19,
+   "rank": 1,
+   "method": "ridge",
+   "rate": 0.5,
+   "moved_target": 0.370548,
+   "moved_protected": 0.0
+  },
+  {
+   "layer": 23,
+   "rank": 1,
+   "method": "ridge",
+   "rate": 0.5,
+   "moved_target": 0.272876,
+   "moved_protected": 0.0
+  }
+ ],
+ "selection_rule": "a candidate is only interesting if loo_mean beats BOTH controls by more than the fold spread; ranking on thousandths over few tasks is not evidence",
+ "note": "no editor mutation; packaging only through pack_factored_adapter"
+}

@@ -1,0 +1,138 @@
+{
+ "leader_adapter": null,
+ "runtime": "fd9ff14bf0d036d1ec5e40fb998f6d8ce2a3c231c68dac6e153c5f64150e3fd6",
+ "tasks": [
+  "103048574adba537c0e5afc644848e71e8fb79aa4f13392e088854bb7ef17932",
+  "127613baab609a70e67351a574ab301dea99f9104db426bd7f19f6779b45d362",
+  "4dbdd8e439528f6398b3a5209c6527fd134c2f6cc336a474b9f177333aaacb70",
+  "65dc0c59c231157e69385e400bf281b92c89bccb68d1651570d2783a6bb22f40",
+  "67b5b4f7c1d79d5bd8c22673750bf159c6b1116fbbd1a64013e6cb93c543b1fa"
+ ],
+ "trial_ids": [
+  "2f416d92647512600f5627fc",
+  "9f82bc6462b1e604278c1570",
+  "b25a78ad19dfe4624258359e",
+  "b8f61c4d1e2a3b0601cfe7c2",
+  "ba4d46180b868e4ccce81719"
+ ],
+ "candidates": [
+  {
+   "layer": 23,
+   "rank": 1,
+   "rate": 0.5,
+   "method": "ridge",
+   "frobenius": 1.824611,
+   "train_residual_first_record": 0.9765741830855911,
+   "degenerate_target": false,
+   "cross_check_first_record": 0.9765741830855911,
+   "moved_target": 2.52648489975715,
+   "moved_protected": 0.30143068161423425,
+   "preserve_ok": false,
+   "eligible": false,
+   "protected_relative_change": 0.30143068161423425,
+   "loo_mean": 1.016921758160041,
+   "loo_spread": 0.08456562568120395,
+   "zero_reference": 1.0,
+   "random_control_mean": 1.00967664889958,
+   "shuffle_control_mean": 1.0114728826391128,
+   "folds": 5,
+   "degenerate_count": 0,
+   "fold_details": [
+    {
+     "task": "103048574adba537c0e5afc644848e71e8fb79aa4f13392e088854bb7ef17932",
+     "residual": 1.0853117066739588,
+     "abs_error": 6.211389826782614,
+     "protected": 0.08550676141667411,
+     "protected_abs": 0.7967408999287284,
+     "movement": 4.1575561942130035,
+     "random": [
+      0.984491259232206,
+      0.9733865048245038,
+      1.0065455361135507
+     ],
+     "shuffled": [
+      1.0155181767138466,
+      1.0229674949397676,
+      1.0231254810044266
+     ]
+    },
+    {
+     "task": "127613baab609a70e67351a574ab301dea99f9104db426bd7f19f6779b45d362",
+     "residual": 1.041498928066552,
+     "abs_error": 9.831699972188149,
+     "protected": 0.12825357719783712,
+     "protected_abs": 1.5274074900962522,
+     "movement": 1.2337440479318964,
+     "random": [
+      1.0230705194895597,
+      1.0265712878242728,
+      1.0021683623069393
+     ],
+     "shuffled": [
+      1.040540543808711,
+      1.0371654787733067,
+      0.9871796751626823
+     ]
+    },
+    {
+     "task": "4dbdd8e439528f6398b3a5209c6527fd134c2f6cc336a474b9f177333aaacb70",
+     "residual": 1.1154207621160128,
+     "abs_error": 8.22580499532299,
+     "protected": 0.05222083961885583,
+     "protected_abs": 0.3914972244537042,
+     "movement": 3.3169541737454895,
+     "random": [
+      1.0006052700314774,
+      1.011909187291975,
+      1.0004084477751742
+     ],
+     "shuffled": [
+      1.1983581776361691,
+      1.1828953161136981,
+      1.0026477533386138
+     ]
+    },
+    {
+     "task": "65dc0c59c231157e69385e400bf281b92c89bccb68d1651570d2783a6bb22f40",
+     "residual": 0.9561444626384057,
+     "abs_error": 10.664460348349456,
+     "protected": 0.03550915949996908,
+     "protected_abs": 0.3027580650095667,
+     "movement": 1.1332668949652922,
+     "random": [
+      1.0292837173651241,
+      1.0443918002311272,
+      0.9947770198183321
+     ],
+     "shuffled": [
+      0.9378738743412902,
+      0.9467633503465215,
+      0.9701449367716081
+     ]
+    },
+    {
+     "task": "67b5b4f7c1d79d5bd8c22673750bf159c6b1116fbbd1a64013e6cb93c543b1fa",
+     "residual": 0.8862329313052754,
+     "abs_error": 10.314989477589114,
+     "protected": 0.30143068161423425,
+     "protected_abs": 2.736970490860812,
+     "movement": 2.7909031879300694,
+     "random": [
+      1.015571129768172,
+      1.03321290913339,
+      0.9987567822878949
+     ],
+     "shuffled": [
+      1.0436110779026835,
+      0.8965479987658698,
+      0.8667539039674977
+     ]
+    }
+   ]
+  }
+ ],
+ "ranking": [],
+ "preserved": [],
+ "selection_rule": "a candidate is only interesting if loo_mean beats BOTH controls by more than the fold spread; ranking on thousandths over few tasks is not evidence",
+ "note": "no editor mutation; packaging only through pack_factored_adapter"
+}

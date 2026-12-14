@@ -45,6 +45,7 @@
 | P2 capture control | done (control only) | 9ab82993: regression-2048-move-ws PASS at max, checkpoints [0,2,3,4,5,6] forkable → retention control, not target. BUDGET VIOLATION recorded: trial spent 55223/40000 (stop_reason token budget exhausted). Per step 5 no further heavy GPU runs this turn; target selection paused pending budget decision. |
 | P2 fail-target | queued (budgeted) | manifest trials/manifests/p2-capture-fail-target.json: official arc-0b17323b (pi_workspace, capture=True, workspace_tests grader) at mt 8192 → baseline_trial a541ad52d9ba74e4fbb1d650 queued (wait 0). If fail → fork contrast with controls; if pass → next arc case. |
 | P2 fail-target retry | queued | a541ad52 invalid (reasoning_budget 12000 vs mt 8192 at max) → minimal fix: budget=8192 in manifest; new baseline fdb23f633a0fd3498c854d57 queued (wait 0). |
+| P2 fail-target 2 | queued | fdb23f63: arc-0b17323b PASS (14404 tok) → control, not target. Second candidate arc-09629e4f-r0 at mt/budget 8192: baseline 776794ea7ce1ce3e2ff295ea queued (wait 0). |
 | P3–P5 | unverified | — |
 
 Git: outer master pushed `efd781c..fb43a1a..2fbabde` (docs + lifecycle patch file). Nested branch push REJECTED (missing object 2ddda80 — partial history); fix preserved as `engine-fixes/lifecycle-fix-45aefd4-to-bbc84a0.patch` instead. Правило: пуш после каждого шага.

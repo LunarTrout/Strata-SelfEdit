@@ -36,7 +36,8 @@
 | P0 identity | partial→manifest written | docs/runtime_manifest.json (hashes, pids, patches, P1 evidence) |
 | P1 измерения | partial (trial queued) | Runtime migration via official tools/sync-leader-runtime.py --apply: leader trial_runtime f5c3b438→80807457 (backup leader.json.bak), commit 8867e20 pushed. Diagnostic trial bdb6f639a7d783aff41aad77 queued (2 cases, adapter aded0327, promotion=diagnostic). Previous attempt 4e853ee4 invalid on runtime mismatch (pre-migration). |
 | P1 измерения | partial | off-детерминизм побитово (scan 072a328a); self-donor no-op (aaaa…); adapter apply через lease (on≠off). Не доказано: exact request/lease/prefix provenance + fail-closed native error + ON receipt с epoch |
-| P2–P5 | unverified | — |
+| P2 причинность | partial (baseline queued) | Grading artifact recorded: bdb6f639 base leg reasoned correctly to «2» but strict contains failed on «**2**» wrapper → not a substantive failure; P2 target must fail substantively. Fresh parent reference on current runtime: manifest trials/manifests/p2-baseline-current-runtime.json (3 official cases, max effort, 8192), baseline_trial 1b40b8b0d396cb765f1c06d0 queued (wait 0). |
+| P3–P5 | unverified | — |
 
 Git: outer master pushed `efd781c..fb43a1a..2fbabde` (docs + lifecycle patch file). Nested branch push REJECTED (missing object 2ddda80 — partial history); fix preserved as `engine-fixes/lifecycle-fix-45aefd4-to-bbc84a0.patch` instead. Правило: пуш после каждого шага.
 

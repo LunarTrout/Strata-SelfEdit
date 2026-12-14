@@ -573,15 +573,26 @@ def causal_site_scan(tokens, candidates, margin_tokens=None, adapter_id=None, ma
         raise ValueError("Need at least two tokens to compare first logits.")
     rows = []
     for candidate in candidates:
-        # probe-paired takes the adapter positionally; "off" means the bare engine for that arm.
-        command = [sys.executable, str(script), str(candidate.get("adapter") or adapter_id or "off"),
+        # probe-paired.py validates the positional adapter as a 24-hex ID from write_adapter;
+        # "off"/None is rejected there, so require a real ID and record a refusal instead of passing it.
+        adapter_arg = candidate.get("adapter") or adapter_id
+        row = {"layer": candidate.get("layer"), "name": candidate.get("name")}
+        if not adapter_arg or not re.fullmatch(r"[a-f0-9]{24}", str(adapter_arg)):
+            row["error"] = "causal_site_scan needs a real 24-hex adapter ID; 'off' is rejected by probe-paired.py"
+            rows.append(row)
+            continue
+        command = [sys.executable, str(script), str(adapter_arg),
                    str(token_path), "--max-new", str(max_new), "--hot-server", HOT_SERVER]
         if candidate.get("proposal"):
             command += ["--factored-proposal", str(candidate["proposal"]), "--factored-layer", str(candidate["layer"])]
         completed = subprocess.run(command, capture_output=True, text=True, timeout=3600)
         directory = (completed.stdout or "").strip().splitlines()
-        result_path = Path(directory[-1]) / "result.json" if directory else None
-        row = {"layer": candidate.get("layer"), "name": candidate.get("name")}
+        # Check exit status and non-empty stdout before touching result.json; never call None.is_file().
+        if completed.returncode != 0 or not directory:
+            row["error"] = (completed.stderr or completed.stdout)[-400:] or f"exit={completed.returncode}, empty stdout"
+            rows.append(row)
+            continue
+        result_path = Path(directory[-1]) / "result.json"
         if not result_path.is_file():
             row["error"] = (completed.stderr or completed.stdout)[-400:]
             rows.append(row)
@@ -597,7 +608,7 @@ def causal_site_scan(tokens, candidates, margin_tokens=None, adapter_id=None, ma
                     "controlled": bool(rollback_equal), "result": str(result_path)})
         rows.append(row)
     ranked = sorted((row for row in rows if row.get("delta") is not None), key=lambda row: -abs(row["delta"]))
-    return {"candidates": len(candidates), "ranking": ranked,
+    return {"candidates": len(candidates), "ranking": ranked, "rows": rows,
             "note": "only controlled rows (bitwise rollback) may be read as an effect"}
 
 

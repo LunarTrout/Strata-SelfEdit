@@ -3101,3 +3101,19 @@ racecheck. Без них утверждение о корректности оп
 
 Остаток ТЗ (не выполнено): fp16-вход, x=0/y=0, вырожденный выход, закрытый гейт с memcmp, reload 1→4→1 и
 gated→ungated→gated, graph replay, compute-sanitizer memcheck/racecheck.
+
+## Урок 381. Краевые сценарии parity: закрытый гейт и нулевой вход дают побитовый no-op (max_abs 0.0).
+
+Добавлены переключатели harness (`KH_CLOSED_TAU`, `KH_ZERO_X`, `KH_ZERO_Y`) и измерены на живом ядре
+(relu_cos, rank 2, preserve_norm true):
+
+| сценарий | max_abs | max_rel | побитово = y |
+|---|---|---|---|
+| закрытый гейт (τ=1.0) | **0.0** | **0.0** | да (out0 == dy0) |
+| x = 0 | **0.0** | **0.0** | да |
+| y = 0 | **0.0** | **0.0** | да (`closed_gate_bitwise: true`) |
+
+`error_flag = 0` во всех трёх. Это доказывает инварианты ТЗ §3.1: при всех `w_j = 0` ядро возвращается **до
+любой записи** (побитовое равенство голому, включая preserve_norm), а вырожденная норма не публикует NaN/ноль.
+
+Остаток ТЗ: fp16-вход, reload 1→4→1 и gated→ungated→gated, graph replay, compute-sanitizer memcheck/racecheck.

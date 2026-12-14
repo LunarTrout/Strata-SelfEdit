@@ -123,6 +123,12 @@ def main():
     gate = rng.normal(size=(rank, din))
     gate /= np.linalg.norm(gate, axis=1, keepdims=True)
     tau = np.full(rank, 0.05) if mode == "step" else np.linspace(-0.2, 0.4, rank)
+    if os.environ.get("KH_ZERO_X"):
+        x[:] = 0.0
+    if os.environ.get("KH_ZERO_Y"):
+        y[:] = 0.0
+    if os.environ.get("KH_CLOSED_TAU"):
+        tau[:] = 1.0
 
     blob = b"".join(struct.pack("<%df" % a.size, *a.ravel()) for a in (x, y))
     blob += struct.pack("<i", rank)

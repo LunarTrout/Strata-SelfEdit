@@ -389,7 +389,9 @@ __device__ inline float reduce_shared(float* shared, int tid, double value) {
         if (tid < step) shared[tid] += shared[tid + step];
         __syncthreads();
     }
-    return shared[0];
+    const float total = shared[0];
+    __syncthreads();  // no lane may refill the buffer while another still reads the result
+    return total;
 }
 
 template <class Input>
@@ -402,23 +404,26 @@ __global__ void factored_kernel(const Input* input, const float* left, const flo
     const int rank = *device_rank;
     if (rank == 0) return;
     constexpr int threads = 128;
+    constexpr int MAX_RANK = 64;
     const auto* x = input + static_cast<size_t>(blockIdx.x) * input_stride;
     auto* y = output + static_cast<size_t>(blockIdx.x) * output_width;
-    // Canonical formula (TZ 3.1): p_j = x.B_j, c_j = clamp((x.G_j)/||x||), q_j by mode, w_j = q_j*p_j,
-    // z = y + w.L. Each reduction uses its own accumulator: sharing one buffer mixed the dot with the
-    // norm and read past the array.
+    // Canonical operator (TZ 3.1): every reduction is block-wide, all weights are computed before any
+    // write to y, and a degenerate norm-preserving edit is rejected before the output is touched.
     __shared__ float partial[threads];
+    __shared__ float weights[MAX_RANK];
     double energy_before = 0.0;
     if (preserve_norm != 0) {
         for (int i = threadIdx.x; i < output_width; i += threads) energy_before += double(y[i]) * y[i];
     }
+    const float before_total = preserve_norm != 0 ? reduce_shared(partial, threadIdx.x, energy_before) : 0.0f;
     double input_energy = 0.0;
     if (gate != nullptr && gate_mode != 0) {
         for (int i = threadIdx.x; i < input_width; i += threads) input_energy += double(as_float(x[i])) * as_float(x[i]);
     }
-    const float input_norm = static_cast<float>(sqrt(input_energy));
-    bool any_weight = false;
-    for (int r = 0; r < rank; ++r) {
+    const float input_norm = (gate != nullptr && gate_mode != 0)
+                                 ? static_cast<float>(sqrt(reduce_shared(partial, threadIdx.x, input_energy)))
+                                 : 0.0f;
+    for (int r = 0; r < rank && r < MAX_RANK; ++r) {
         double dot = 0.0;
         for (int i = threadIdx.x; i < input_width; i += threads)
             dot += double(as_float(x[i])) * double(right[static_cast<size_t>(r) * input_width + i]);
@@ -428,30 +433,39 @@ __global__ void factored_kernel(const Input* input, const float* left, const flo
             double align = 0.0;
             for (int i = threadIdx.x; i < input_width; i += threads)
                 align += double(as_float(x[i])) * double(gate[static_cast<size_t>(r) * input_width + i]);
-            // G is unit length, so the cosine divides by ||x|| only; clamp keeps tau comparisons finite.
-            float c = static_cast<float>(align) / (input_norm > 1e-12f ? input_norm : 1e-12f);
-            c = c < -1.0f ? -1.0f : (c > 1.0f ? 1.0f : c);
+            const float c_raw = static_cast<float>(align) / (input_norm > 1e-12f ? input_norm : 1e-12f);
+            const float c = c_raw < -1.0f ? -1.0f : (c_raw > 1.0f ? 1.0f : c_raw);
             const float limit = threshold[static_cast<size_t>(r)];
             const float q = gate_mode == 2 ? (c > limit ? 1.0f : 0.0f) : fmaxf(0.0f, c - limit);
             w = q * p;
         }
-        if (w != 0.0f) any_weight = true;
-        for (int i = threadIdx.x; i < output_width; i += threads)
-            y[i] = fmaf(left[static_cast<size_t>(r) * output_width + i], w, y[i]);
-        __syncthreads();
+        if (threadIdx.x == r) weights[r] = w;
     }
-    // Zero-weight rows must leave the output bit-identical, including the norm rescale.
+    __syncthreads();
+    int any_weight = 0;
+    for (int r = 0; r < rank && r < MAX_RANK; ++r) if (weights[r] != 0.0f) any_weight = 1;
+    // Zero-weight rows must leave the output bit-identical, before any rescale is considered.
     if (!any_weight) return;
-    if (preserve_norm != 0 && energy_before > 0.0) {
-        // Rescale the edited row back to its original length: greedy decoding breaks when an additive
-        // edit changes the norm (SGNE-CC), and this keeps magnitude separate from direction.
-        double after = 0;
-        for (int i = threadIdx.x; i < output_width; i += threads) after += double(y[i]) * y[i];
-        const float scale = static_cast<float>(sqrt(energy_before / (after > 0.0 ? after : 1e-12f)));
-        for (int i = threadIdx.x; i < output_width; i += threads) y[i] *= scale;
-        return;
+    float scale = 1.0f;
+    if (preserve_norm != 0) {
+        if (!(before_total > 0.0f) || !isfinite(before_total)) return;
+        double after = 0.0;
+        for (int i = threadIdx.x; i < output_width; i += threads) {
+            float acc = y[i];
+            for (int r = 0; r < rank && r < MAX_RANK; ++r) acc += weights[r] * left[static_cast<size_t>(r) * output_width + i];
+            after += double(acc) * double(acc);
+        }
+        const float after_total = reduce_shared(partial, threadIdx.x, after);
+        if (!(after_total > 0.0f) || !isfinite(after_total)) return;
+        scale = static_cast<float>(sqrt(before_total / after_total));
+    }
+    for (int i = threadIdx.x; i < output_width; i += threads) {
+        float acc = y[i];
+        for (int r = 0; r < rank && r < MAX_RANK; ++r) acc += weights[r] * left[static_cast<size_t>(r) * output_width + i];
+        y[i] = acc * scale;
     }
 }
+
 
 template <class Input>
 void apply_factored(int64_t layer, Site site, int64_t rows, const Input* input, int64_t input_width,

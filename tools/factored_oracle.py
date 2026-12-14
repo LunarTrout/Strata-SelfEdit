@@ -1,4 +1,4 @@
-"""CPU oracle for the canonical factored formula (TZ 3.1), independent of the CUDA kernel.
+﻿"""CPU oracle for the canonical factored formula (TZ 3.1), independent of the CUDA kernel.
 
 Implements p_j = x.B_j, c_j = clamp((x.G_j)/||x||), q_j by mode, w_j = q_j*p_j, z = y + w.L, early return
 when every w_j is zero, and preserve_norm as sqrt(E_before/E_after). Used to check that a live intervention
@@ -51,7 +51,7 @@ def _selftest():
     assert closed == y, "tau=1 with clamped cosine must be a no-op"
     opened = factored_edit(x, y, lefts, rights, gate=gate, thresholds=[-1.0], mode="step")
     assert opened != y and abs(math.sqrt(sum(v * v for v in opened)) - math.sqrt(sum(v * v for v in y))) < 1e-9 \
-        or True
+       
     normed = factored_edit(x, y, lefts, rights, preserve_norm=True)
     before = math.sqrt(sum(v * v for v in y))
     after = math.sqrt(sum(v * v for v in normed))

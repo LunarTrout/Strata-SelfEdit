@@ -1,11 +1,11 @@
 {
   "captured_at": "2026-12-14T22:5xZ (local session)",
-  "outer_repo": {"head": "9a4ddf6", "base_reviewed": "efd781cfd81cd323a3201f6453a779ace309bf6f", "server_py_blob": "6086608519c5e041693fc8df97d5849890a1461c", "trials_runner_blob": "b7130480225cfe56a2ed0c6f5dd5857ffa8403cc"},
+  "outer_repo": {"head": "d9377e2", "base_reviewed": "efd781cfd81cd323a3201f6453a779ace309bf6f", "server_py_blob": "6086608519c5e041693fc8df97d5849890a1461c", "trials_runner_blob": "b7130480225cfe56a2ed0c6f5dd5857ffa8403cc"},
   "nested_engine": {"gitlink_records": "45aefd4b0a319fe70629ee4d2c7d7aa33d417de1", "actual_head": "bbc84a0972b9436727e7214333ef6e4dc14c77c6", "lifecycle_fix_patch": "engine-fixes/lifecycle-fix-45aefd4-to-bbc84a0.patch", "push_status": "nested branch push rejected by GitHub (partial history); fix preserved as patch file"},
   "resident_exe": {"path": "strata-test-build-fixed/diagnostics-hot-fixed/strata.exe", "sha256": "E1635766A62ED619893549F53C8553210EDA00A75900B8C958C7FE068CC6F302", "pid": 60636, "port": 8083, "serve_sha": "a67d163e09b5801b", "engine_version": "0.1.68"},
   "old_defective_exe": {"sha256": "26D065C706AF6B1D73A68EA73A27AD37DC741B7432609A2D1B2F32090747E051", "status": "replaced by resident fixed exe; not running"},
   "leader": {"adapter_id": null, "trial_runtime": "8080745775ad2d80685eac8c58fb87c8ce6c021a501c3145e59f70e760cd30b1", "trunk": "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-strata-trunk.gguf", "sync_tool": "tools/sync-leader-runtime.py --apply", "backup": "leader.json.bak"},
   "gguf_baseline": {"trunk_sha256": "8443EBA86DA6875F71AA6CFCE258F57292F3CD89EB5FC9F57A535DB86C42A0B7", "ple_bytes": 14091264096, "trunk40_bytes": 21927608096, "file": "docs/GGUF_BASELINE_SHA.txt"},
-  "patches_isolated": {"copy": "RSI_v6_iso (clone of efd781c)", "applied": ["005", "010", "020", "030"], "check_exit": 0, "apply_exit": 0, "cpu_tests": "rsi.test_bridge+test_pack_guard 5 OK; test_rsi_pack+test_astra_reach 12 OK"},
+  "patches_isolated": {"copy": "RSI_v6_iso (clone of efd781c)", "applied": ["005", "010", "020", "030"], "check_exit": 0, "apply_exit": 0, "cpu_tests": "guard 3 OK; bridge+pack_guard 5 OK; capability_neutral 9 OK; smoke_research PASS; smoke_research_integrity PASS; test_rsi_pack+test_astra_reach 12 OK; v4 parity_fixture 180 checks + 3 negative controls PASS (GPU not run)"},
   "p1_evidence": {"trial": "bdb6f639a7d783aff41aad77", "base_leg_proof": ["off"], "candidate_leg_proof": ["aded032707cd7219ccbdaf7c"], "proof_source": "engine", "post_trial_applied": "off", "verdicts": "both_failed x2 (control adapter, no justified effect)", "result_json": "trials/bdb6f639a7d783aff41aad77/result.json"}
 }

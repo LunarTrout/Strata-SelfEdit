@@ -1,0 +1,9 @@
+{
+  "name": "p2-hyperbaton-causal-probe",
+  "status": "planned, not run",
+  "target_case": "hyperbaton-0 (bench/bbeh23.json, stable substantive fail on two channels: bench xhigh got BCDJ vs D; trial d97f97c7 fail)",
+  "localization_hypothesis": "per-option consistency judgment accepts extra options beyond official D",
+  "channel": "scan_layers/circuit_diagnostic on raw prompt token prefix (prompt cases have capture channel); A/A noise first (two identical off arms), then one frozen intervention arm vs sham/sign/spectrum controls",
+  "blocker": "token IDs for the prompt not obtainable offline (no /tokenize route; logic_fork stale); needs engine-side tokenization or a tokens file produced by an existing sanctioned tool",
+  "budget_note": "measurement probe max_new=1, not a capability run; does not require the 40k trial budget"
+}

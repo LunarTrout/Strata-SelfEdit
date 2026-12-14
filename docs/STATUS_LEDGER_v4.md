@@ -31,6 +31,7 @@
 | Фаза | статус | доказательство |
 |---|---|---|
 | P0 identity | partial | outer HEAD efd781c (=patch base); server.py blob 60866085 (pinned match); trials_runner b713048 (030 base match); nested gitlink 45aefd4 vs actual HEAD bbc84a0 (lifecycle fix) — exe E1635766 built from bbc84a0, НЕ смешивать с outer gitlink; resident pid 60636 port 8083; trunk GGUF SHA256 8443EBA8…B7 записан в docs/GGUF_BASELINE_SHA.txt. Осталось: runtime_manifest.json |
+| Patches | pass (isolated, full matrix) | RSI_v6_iso: guard 3 OK; bridge+pack_guard 5 OK; capability_neutral 9 OK (after copying untracked deps trial_environment/workspace_driver/integrity_check/trial_feedback/iteration/trajectory_tools into disposable copy); smoke_research PASS; smoke_research_integrity PASS. Matches evidence/PATCH_TESTS.txt exit 0. |
 | Patches | pass (isolated) | RSI_v6_iso = clone efd781c; все 4 патча --check exit 0, apply exit 0; rsi.test_bridge+test_pack_guard 5 OK; test_rsi_pack+test_astra_reach 12 OK. Боевое дерево НЕ тронуто |
 | P1 измерения | **pass (lease-level)** | Trial bdb6f639 done: base legs proof [off], candidate legs proof [aded0327] (proof_source=engine), post-trial applied=off → native OFF→ON→OFF. Identity exact: trial_runtime 80807457 = leader, serve_sha a67d163e. Verdicts both_failed x2 → control adapter recorded as no justified effect (falsified for capability), baseline remains leader. GGUF unchanged (trunk SHA baseline). Raw: trials/bdb6f639…/result.json |
 | P0 identity | partial→manifest written | docs/runtime_manifest.json (hashes, pids, patches, P1 evidence) |

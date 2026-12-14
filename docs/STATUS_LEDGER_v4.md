@@ -63,6 +63,15 @@ Git: outer master pushed `efd781c..fb43a1a..2fbabde` (docs + lifecycle patch fil
 Первое незакрытое доказательство: P1 native OFF→ON→OFF с точной привязкой request/lease/adapter/prefix и fail-closed ошибкой (маршрут 005 в боевой server.py не интегрирован).
 Следующий наблюдаемый шаг: runtime_manifest.json (P0 artifact) → P1 proof через ручные probe-прогоны с receipts, без остановки резидентного процесса.
 
+## Сводка P0–P5 (консолидация)
+- P0 identity: PASS — manifest + exe-tie (binary strings) + GGUF baseline; outer head 5adf415, nested bbc84a0, resident E1635766.
+- P1 измерения: PASS — native OFF→ON→OFF lease-level (bdb6f639), provenance exact, GGUF unchanged.
+- P2 причинность: PARTIAL — stable target hyperbaton-0 (verdicts + A/A on real tokens, B>D >> noise); causal probe blocked on correct sibling (internal) and token/case budget (user).
+- P3 автор: NOT STARTED (needs P2 candidate).
+- P4 blind holdout: NOT STARTED.
+- P5 рекурсия: NOT STARTED.
+- Патчи: 4/4 applied on isolated copy, full CPU matrix PASS; production untouched.
+
 ## Правила честности
 - Improvements не заявляются; kernel parity ≠ capability win.
 - Окно батника пользователя и резидентный движок не трогать без явной команды пользователя.

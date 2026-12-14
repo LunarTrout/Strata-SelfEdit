@@ -47,7 +47,8 @@
 | P2 fail-target retry | queued | a541ad52 invalid (reasoning_budget 12000 vs mt 8192 at max) → minimal fix: budget=8192 in manifest; new baseline fdb23f633a0fd3498c854d57 queued (wait 0). |
 | P2 fail-target 2 | queued | fdb23f63: arc-0b17323b PASS (14404 tok) → control, not target. Second candidate arc-09629e4f-r0 at mt/budget 8192: baseline 776794ea7ce1ce3e2ff295ea queued (wait 0). |
 | P2 conclusion | **falsified (no usable causal target within budget)** | 776794ea: arc-09629e4f-r0 fail = environment artifact (truncation at wall 8192, 33062-token prefill, budget 41254/40000) → rejected per P2. Combined with: hyperbaton-0 stable behavioral fail but prompt driver gives no captures; boolean_expressions-0 verdict flips; workspace arc-0b17323b passes. No stable substantive failing dev case with a capture channel exists within budget on current runtime. Baseline remains leader; no candidate authored. |
-| P3–P5 | unverified (blocked by P2 target absence) | — |
+| P2 channel correction | note | Prompt cases DO have a capture channel: scan_layers/circuit_diagnostic operate on raw token prefixes (proved on t-prefix128: bitwise off arms, self-donor no-op). So hyperbaton-0 (stable behavioral fail) can carry a causal probe without workspace; donor from controlled intervention on same context per HOST_LIFECYCLE §5. Queued as next GPU step pending budget/user decision. |
+| P3–P5 | unverified (pending P2 probe) | — |
 
 Git: outer master pushed `efd781c..fb43a1a..2fbabde` (docs + lifecycle patch file). Nested branch push REJECTED (missing object 2ddda80 — partial history); fix preserved as `engine-fixes/lifecycle-fix-45aefd4-to-bbc84a0.patch` instead. Правило: пуш после каждого шага.
 

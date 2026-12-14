@@ -51,6 +51,7 @@
 | P2 channel correction | note | Prompt cases DO have a capture channel: scan_layers/circuit_diagnostic operate on raw token prefixes (proved on t-prefix128: bitwise off arms, self-donor no-op). So hyperbaton-0 (stable behavioral fail) can carry a causal probe without workspace; donor from controlled intervention on same context per HOST_LIFECYCLE §5. Queued as next GPU step pending budget/user decision. |
 | exe↔source tie | confirmed | resident exe E1635766 mtime 22:11 built from fixed working tree; nested commit bbc84a0 recorded 22:12 (build precedes commit by design). |
 | P2 localization tooling | inconclusive (stopped per anti-loop) | v2 simulator (tools/p2-eval-hyperbaton-v2.py) finds a cycle in extracted example constraints → naive pairwise extraction cannot reproduce the official rule set; ranks incomplete, all options trivially consistent. Not a model signal; localization stays verdict-based (BCDJ vs D). No further refinement. |
+| operator parity (CPU) | pass | Recovery_v4 acceptance/parity_fixture.py: PASS 180 CPU fixture/oracle checks + 3 negative comparator controls, GPU NOT RUN, exit 0. Independent reconfirmation of factored-operator math on this machine. |
 | P3–P5 | unverified (pending P2 probe) | — |
 
 Git: outer master pushed `efd781c..fb43a1a..2fbabde` (docs + lifecycle patch file). Nested branch push REJECTED (missing object 2ddda80 — partial history); fix preserved as `engine-fixes/lifecycle-fix-45aefd4-to-bbc84a0.patch` instead. Правило: пуш после каждого шага.

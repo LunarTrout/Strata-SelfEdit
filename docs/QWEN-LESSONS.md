@@ -2409,3 +2409,18 @@ selfEditCycle (строка 357) remain как есть — они уже соо
 
 Контроль: новый `tests/smoke_gate_modes.py` PASS; `tools/test_adapter_math.py` → `FAILURES: none`.
 Ядро не пересобиралось, живые проверки не отключены.
+
+## Урок 346. Descriptor v2: имя режима и колонка preserve_norm дописаны в lease (совместимо с текущим ядром).
+
+Спецификация P1 требует формат `<slot> <rank> <left> <right> <gate> <tau> <mode> <preserve_norm>`. В
+`selfedit_lease.py` не хватало двух частей: режим принимался только числом, а `preserve_norm` в строку
+вообще не писался — то есть нормосохраняющий гейт был unreachable через lease.
+
+Минимальная обратимая правка (Python, без пересборки): режим разрешается по имени
+(`always`/`relu_cos`/`step` → 0/1/2, как в ядре `projection_diagnostic.cu:434`) с сохранением прежнего
+численного входа; при наличии гейта дописывается колонка `norm` (1 при `preserve_norm`, иначе 0). Ядро уже
+читает этот токен после mode (`if (row >> norm_token) preserve_flag = ...`), поэтому совместимо с текущим
+собранным exe; старые строки без гейта не изменились побитово.
+
+Контроль: `py_compile` rc=0, `tests/smoke_factored.py` PASS («factored composition, shape/type validation
+and native attestation on 40 model outputs»). Проверки не отключены, оракулы и гейты не тронуты.

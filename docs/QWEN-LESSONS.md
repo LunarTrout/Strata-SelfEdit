@@ -2440,3 +2440,24 @@ preserve_norm — то есть второе поколение молча ст�
 
 Контроль: `py_compile` rc=0; `tests/smoke_factored.py` PASS; `tools/test_adapter_math.py` → FAILURES: none.
 Правка в Python-сервере (вступит после перезапуска MCP); живые проверки и оракулы не тронуты.
+
+## Урок 348. Регрессия после правок P0/P1: 20/20 smoke PASS, SHA ключевых файлов зафиксированы.
+
+Полный прогон `tests/smoke_*.py` после трёх правок (`server.py`, `projection_tools.py`, `selfedit_lease.py`):
+**PASS 20 / FAIL 0**. Дополнительно `tools/test_adapter_math.py` → FAILURES: none, `node --check
+persistent-goal.ts` rc=0 (уроки 343-347).
+
+SHA-256 изменённых ключевых файлов (требование Части 0 «один этап = проверяемый артефакт»):
+
+```
+6A16CBB655EEAF3EC83023653A5351CAC2DCA75153547B9829650379B1182A2A  server.py
+3E24B048E9031ABE408292709A8FEB55B28137CE061CF19E6874412880FC484F  projection_tools.py
+FF3EB79D08789A2DF55F258F269E2A9BE70C4620B55674A74B8F4D38B93A07F4  tools\protected_fit.py
+DC3E3846FB792E280648F1C0CEB8AC0AB48A0D8C74BC5CD74321DD4684009D3F  tests\smoke_abba_sampling.py
+8B4E9271709228607C1DC87F8B3DD24832A8ADE1E6943823EE2AE6BB90E22827  tests\smoke_gate_modes.py
+CF5DF4DA4C2C802DD87668FD93544E105D6B5CC38F3A24BE2AE5A42C3F909F49  ..\Strata\runtime\bin\serve\selfedit_lease.py
+2F7ED70F373DB4BEA4043A41F60DE4796E0A5136CC8CBF133FCC4002CBB50138  ..\Strata\runtime\bin\serve\selfedit_hot.py
+```
+
+Ничего не отключено: оракулы, `research_gate.py`, `integrity_check.py`, `adapter_proof`, `retained()` не
+трогались; правки только добавляли совместимость и валидацию.

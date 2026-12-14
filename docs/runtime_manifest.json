@@ -7,5 +7,17 @@
   "leader": {"adapter_id": null, "trial_runtime": "8080745775ad2d80685eac8c58fb87c8ce6c021a501c3145e59f70e760cd30b1", "trunk": "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-strata-trunk.gguf", "sync_tool": "tools/sync-leader-runtime.py --apply", "backup": "leader.json.bak"},
   "gguf_baseline": {"trunk_sha256": "8443EBA86DA6875F71AA6CFCE258F57292F3CD89EB5FC9F57A535DB86C42A0B7", "ple_bytes": 14091264096, "trunk40_bytes": 21927608096, "file": "docs/GGUF_BASELINE_SHA.txt"},
   "patches_isolated": {"copy": "RSI_v6_iso (clone of efd781c)", "applied": ["005", "010", "020", "030"], "check_exit": 0, "apply_exit": 0, "cpu_tests": "guard 3 OK; bridge+pack_guard 5 OK; capability_neutral 9 OK; smoke_research PASS; smoke_research_integrity PASS; test_rsi_pack+test_astra_reach 12 OK; v4 parity_fixture 180 checks + 3 negative controls PASS (GPU not run)"},
-  "p1_evidence": {"trial": "bdb6f639a7d783aff41aad77", "base_leg_proof": ["off"], "candidate_leg_proof": ["aded032707cd7219ccbdaf7c"], "proof_source": "engine", "post_trial_applied": "off", "verdicts": "both_failed x2 (control adapter, no justified effect)", "result_json": "trials/bdb6f639a7d783aff41aad77/result.json"}
+  "p1_evidence": {"trial": "bdb6f639a7d783aff41aad77", "base_leg_proof": ["off"], "candidate_leg_proof": ["aded032707cd7219ccbdaf7c"], "proof_source": "engine", "post_trial_applied": "off", "verdicts": "both_failed x2 (control adapter, no justified effect)", "result_json": "trials/bdb6f639a7d783aff41aad77/result.json"},
+  "pre_experiment_correction": {
+    "note": "Read-only /v1/status check on live Fixed engine. Evaluator must FAIL CLOSED on the old baseline because live trial_runtime differs from the historical plan/leader runtime. Historical values kept as provenance only.",
+    "live_trial_runtime": "4c932ecbc590ef85b05c5b53940f6cfff1bd4cb1c9fe29e4063be52c686159c8",
+    "historical_plan_runtime": "8080745775ad2d80685eac8c58fb87c8ce6c021a501c3145e59f70e760cd30b1",
+    "mismatch": true,
+    "fail_closed_on": "old baseline (historical runtime 80807457...)",
+    "gate_enforcement": "research_gate.py:146 (identity.trial_runtime != runtime -> raise) and :201 (active.trial_runtime != runtime or active.trunk != artifact.model -> fail)",
+    "alias_not_weight_proof": "model alias qwen4-35b-a3b-q4km does not prove weight bytes; trunk per leader.json + boot log = Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-strata-trunk.gguf",
+    "port_note": "live listens 8083 though launched from config-fixed-swift-l23-p8093 (port alias); live config/server NOT touched",
+    "live_status": {"engine": "0.1.68", "started": 1797287681, "uptime_s_at_check": 3369, "gpu": "Tesla V100-SXM2-16GB", "lease_active": false, "applied": "off"},
+    "holdout_models_weights_untouched": true
+  }
 }

@@ -2356,3 +2356,23 @@ input_dim 4096 / output_dim 2048). Чтобы править logit-канал, �
 only subscribed Pi session -> next request; mismatch falls back to bare»), `tests/smoke_pi_equivalence.py`
 PASS («real Pi, separate sessions, identical transmitted messages»). Инварианты старых тестов сохранены:
 проверка runtime и adapter_id не отключены, добавлены только две ветви деградации.
+
+## Урок 343. Фаза P0, задача 2.2: `pump()` больше не висит вечно, и активная цель не перезаписывается длинной строкой.
+
+Два дефекта из спецификации исправлены минимально и обратимо (`persistent-goal.ts`):
+
+1. **Вечное зависание.** Раньше: для каждого id читался только `trials/<id>/state.json`, и если ни один не
+   терминален — `if (!completed.length) return;`, то есть чат блокировался навсегда при испорченном id.
+   Правка: если submission-файл `trials/<id>.json` отсутствует или state.json не появился за 120 с, id
+   помечается в `goal.recovery` (с причиной и временем) и убирается из `goal.trials`; возврат происходит
+   только когда не осталось ни завершённых, ни живых испытаний. Инвариант «не сообщать о незавершённых
+   триалах как завершённых» сохранён.
+
+2. **Защита перезаписи.** Раньше условие было `!command.startsWith("set ") && command.length < 2`, то есть
+   любая строка длиннее 1 символа молча перезаписывала активную цель. Правка: список управляющих команд
+   (`pause|resume|clear|status|help|handoff|skip-wait`) и явные префиксы `set `/`selfedit `; всё остальное
+   при активной цели получает предупреждение и НЕ перезаписывает.
+
+Контроль без перезапуска движка: `tests/smoke_pi_inherit.py` PASS, `node --check persistent-goal.ts` rc=0.
+Проверки не отключены: `selfEditCycle` (строки 269-273) и запрет `pi_goal_report(status="complete")` при
+selfEditCycle (строка 357) remain как есть — они уже соответствуют спецификации.

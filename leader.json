@@ -1,5 +1,5 @@
 {
- "adapter_id": null,
- "trial_runtime": "f5c3b438fab6d7038549ab4305c58df80e8a7637fb3fa9d69de8f3f968748150",
- "trunk": "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-strata-trunk.gguf"
+  "adapter_id": null,
+  "trial_runtime": "8080745775ad2d80685eac8c58fb87c8ce6c021a501c3145e59f70e760cd30b1",
+  "trunk": "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-strata-trunk.gguf"
 }

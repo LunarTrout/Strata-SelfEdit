@@ -591,10 +591,10 @@ def pack_factored_adapter(entries, hypothesis, parent=None, drop_tensors=None, d
             gate_data = prior_factor(old["gate_sha256"]) if old and old.get("gate_sha256") else b""
             gate_data += prior_factor(child_gate)
             component["gate_sha256"] = store_factor(gate_data)
-            limits = list(old.get("thresholds", [])) + [float(value) for value in child_limits]
+            limits = list((old or {}).get("thresholds", [])) + [float(value) for value in child_limits]
             component["thresholds"] = limits
             component["gate_mode"] = child_mode
-            component["preserve_norm"] = bool(proposal.get("preserve_norm", False)) or bool(old.get("preserve_norm"))
+            component["preserve_norm"] = bool(proposal.get("preserve_norm", False)) or bool((old or {}).get("preserve_norm"))
         for side, dim, strength in (("left", point["output_dim"], scale), ("right", point["input_dim"], 1.0)):
             rows = proposal.get(side + "s")
             if rows is None and side in proposal:

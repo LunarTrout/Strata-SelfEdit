@@ -41,7 +41,8 @@ def thought_matrix(pairs, input_format="fp16", ridge=1.0, rank=1, protect=None):
     W = np.linalg.solve(G, X.T @ DY).T
     residual = float(np.linalg.norm(X @ W.T - DY) / max(float(np.linalg.norm(DY)), 1e-12))
     u, s, vt = np.linalg.svd(W, full_matrices=False)
-    lefts = u[:, :rank].tolist()
+    # One factor per rank: a row of output_dim for the left side, a row of input_dim for the right.
+    lefts = u[:, :rank].T.tolist()
     rights = vt[:rank].tolist()
     gains = [round(float(value), 6) for value in s[:rank]]
     result = {"pairs": len(pairs), "ridge": ridge, "rank": rank, "reconstruction_error": round(residual, 6),

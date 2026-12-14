@@ -2208,3 +2208,20 @@ range` (job `02c3f7615fa84d17b76b09ea13bf2814`). Симлятор в `cycle_tool
 мишень в выходном logit-канале, которой у движка сейчас нет.
 
 Артефакты: `trials/logic-fork/gold-wrong-pairs-l39.json`, `gold-wrong-stats-l39-final.json`.
+
+## Урок 336. `contrast_proposal` пишет форму rank-1 (`left`/`right`), а packer требует `lefts`/`rights`.
+
+Симптом: `pack_factored_adapter` отклонял валидный контраст с `blk.39.attn_output.weight`:
+`left factor does not match its declared shape` — при любой ориентации (2048/4096 и 4096/2048).
+Причина в `server.py:566`: парсер читает только множественные ключи `lefts`/`rights`, тогда как
+`contrast_proposal` выдаёт единственные `left`/`right` для rank 1. То есть два инструмента контура
+говорют на разных диалектах, и каждый hand-контраст отбрасывался.
+
+Минимальная обратимая правка: в `server.py` добавлен fallback — если `lefts`/`rights` отсутствуют и есть
+`left`/`right` при rank==1, они оборачиваются в список (`py_compile` rc=0). Правка в Python-сервере, поэтому
+вступает в силу после перезапуска MCP; до него обходной путь — писать proposal в множественной форме
+(`trials/projection/f50e9df014194eea8d0a63c26da47dca.l39plural.proposal.json`), что и дало адаптер
+`2c2beeeed0d96f05ca68dd97` без единого перезапуска.
+
+Проверка не отключена: форма по-прежнему валидируется по объявленным размерностям (output_dim для left,
+input_dim для right); исправлен только диалект имён, а не гейт.

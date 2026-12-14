@@ -564,6 +564,9 @@ def pack_factored_adapter(entries, hypothesis, parent=None, drop_tensors=None, d
                      "proposal_ref": proposal_path.relative_to(ROOT).as_posix(), "scale": scale}
         for side, dim, strength in (("left", point["output_dim"], scale), ("right", point["input_dim"], 1.0)):
             rows = proposal.get(side + "s")
+            if rows is None and side in proposal:
+                # contrast_proposal emits the singular rank-1 form; accept it instead of rejecting a valid edit.
+                rows = [proposal[side]] if rank == 1 else None
             if not isinstance(rows, list) or len(rows) != rank or any(len(row) != dim for row in rows):
                 raise ValueError(f"{tensor}: {side} factor does not match its declared shape.")
             data = struct.pack(f"<{rank * dim}f", *(number(value) * strength for row in rows for value in row))

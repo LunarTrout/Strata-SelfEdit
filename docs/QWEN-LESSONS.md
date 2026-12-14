@@ -2332,3 +2332,27 @@ input_dim 4096 / output_dim 2048). Чтобы править logit-канал, �
 Практическое следствие: до этого решения единственная измеренная величина, доступная горячо, — retention
 (урок 338/340: 0 losses, +185…+1213 токенов на joint pass). Repair из контрастных состояний не получается
 (уроки 335, 339), переноса между экземплярами нет (ρ=0.035).
+
+## Урок 342. Фаза P0 по обновлённой спецификации: 2.1 подтверждён критерием, 2.3 закрыт (binding не роняет провайдер-хук).
+
+**Задача 2.1 (синхронизация Swift-ствола).** Критерий приёмки из документа выполнен и проверен живым
+импортом, без перезапуска:
+
+    server.MODEL: Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-strata-trunk.gguf
+    pt.NATIVE:    Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-strata-trunk.gguf
+    ACCEPT 2.1 criterion: PASS
+
+`STRATA_SELFEDIT_NATIVE` присутствует в обоих `mcp.json` (SelfEditMCP/.pi и pi-selfedit), порядок разрешения
+(env → leader.json trunk → дефолт) реализован в `projection_tools.py:46-49`. Хардкод имени в lease не
+добавлялся, проверки `artifact.model` не убирались.
+
+**Задача 2.3 (устойчивость `selfedit-binding.ts`).** Найден реальный дефект: `fetch(.../v1/status)` в
+`before_provider_headers` не был обёрнут в try/catch, поэтому кратковременная недоступность движка
+бросала исключение из провайдер-хука. Минимальная обратимая правка: обёрнута в try/catch с деградацией
+`X-Strata-Adapter: off` и статусом «engine unreachable, using bare»; добавлена проверка
+`leader.trunk` против `binding.trunk` (несовпадение → принудительно `off`), как требует документ.
+
+Контроль после правки (без перезапуска движка): `tests/smoke_pi_inherit.py` PASS («matching accepted trial ->
+only subscribed Pi session -> next request; mismatch falls back to bare»), `tests/smoke_pi_equivalence.py`
+PASS («real Pi, separate sessions, identical transmitted messages»). Инварианты старых тестов сохранены:
+проверка runtime и adapter_id не отключены, добавлены только две ветви деградации.

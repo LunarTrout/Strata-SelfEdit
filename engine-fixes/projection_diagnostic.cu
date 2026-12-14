@@ -1,4 +1,4 @@
-#include "strata/core/projection_diagnostic.hpp"
+﻿#include "strata/core/projection_diagnostic.hpp"
 #include "strata/core/geometry.hpp"
 
 #include <cuda_runtime.h>
@@ -381,6 +381,17 @@ bool factored_multi_selected[kFactoredEntries]{};
 __device__ float as_float(float value) { return value; }
 __device__ float as_float(uint16_t value) { return __half2float(__ushort_as_half(value)); }
 
+// Device helper: one reduction over the shared buffer, barriers around every step.
+__device__ inline float reduce_shared(float* shared, int tid, double value) {
+    shared[tid] = static_cast<float>(value);
+    __syncthreads();
+    for (int step = 64; step; step >>= 1) {
+        if (tid < step) shared[tid] += shared[tid + step];
+        __syncthreads();
+    }
+    return shared[0];
+}
+
 template <class Input>
 __global__ void factored_kernel(const Input* input, const float* left, const float* right,
                                 const int* device_rank, float* output, int input_width,
@@ -393,68 +404,52 @@ __global__ void factored_kernel(const Input* input, const float* left, const flo
     constexpr int threads = 128;
     const auto* x = input + static_cast<size_t>(blockIdx.x) * input_stride;
     auto* y = output + static_cast<size_t>(blockIdx.x) * output_width;
+    // Canonical formula (TZ 3.1): p_j = x.B_j, c_j = clamp((x.G_j)/||x||), q_j by mode, w_j = q_j*p_j,
+    // z = y + w.L. Each reduction uses its own accumulator: sharing one buffer mixed the dot with the
+    // norm and read past the array.
     __shared__ float partial[threads];
-    float original_norm = 0.0f;
+    double energy_before = 0.0;
     if (preserve_norm != 0) {
-        // The row's own norm is known before any factor lands, so the spherical edit can restore it.
-        double before = 0;
-        for (int i = threadIdx.x; i < output_width; i += threads) before += double(y[i]) * y[i];
-        partial[threadIdx.x] = static_cast<float>(before);
-        __syncthreads();
-        for (int step = threads / 2; step; step /= 2) {
-            if (threadIdx.x < step) partial[threadIdx.x] += partial[threadIdx.x + step];
-            __syncthreads();
-        }
-        original_norm = partial[0];
+        for (int i = threadIdx.x; i < output_width; i += threads) energy_before += double(y[i]) * y[i];
     }
+    double input_energy = 0.0;
+    if (gate != nullptr && gate_mode != 0) {
+        for (int i = threadIdx.x; i < input_width; i += threads) input_energy += double(as_float(x[i])) * as_float(x[i]);
+    }
+    const float input_norm = static_cast<float>(sqrt(input_energy));
+    bool any_weight = false;
     for (int r = 0; r < rank; ++r) {
-        float sum = 0;
+        double dot = 0.0;
         for (int i = threadIdx.x; i < input_width; i += threads)
-            sum = fmaf(as_float(x[i]), right[static_cast<size_t>(r) * input_width + i], sum);
-        partial[threadIdx.x] = sum;
-        __syncthreads();
-        for (int step = threads / 2; step; step /= 2) {
-            if (threadIdx.x < step) partial[threadIdx.x] += partial[threadIdx.x + step];
-            __syncthreads();
-        }
-        // A gated factor contributes nothing outside its trigger region, so normal tokens keep the
-        // original activation by construction instead of paying regressions everywhere.
-        const float dot = partial[0];
-        float multiplier = dot;
+            dot += double(as_float(x[i])) * double(right[static_cast<size_t>(r) * input_width + i]);
+        const float p = reduce_shared(partial, threadIdx.x, dot);
+        float w = p;
         if (gate != nullptr && gate_mode != 0) {
-            // The norm needs its own accumulator: partial[0] already holds the reduced dot product and the
-            // other lanes hold stale partial sums, so reusing them made the cosine (and therefore tau) wrong.
-            double norm = 0;
-            for (int i = threadIdx.x; i < input_width; i += threads) norm += double(as_float(x[i])) * as_float(x[i]);
-            __syncthreads();
-            partial[threadIdx.x] = static_cast<float>(norm);
-            __syncthreads();
-            for (int step = threads / 2; step; step /= 2) {
-                if (threadIdx.x < step) partial[threadIdx.x] += partial[threadIdx.x + step];
-                __syncthreads();
-            }
-            const float cosine = dot / (partial[0] + 1e-8f);
+            double align = 0.0;
+            for (int i = threadIdx.x; i < input_width; i += threads)
+                align += double(as_float(x[i])) * double(gate[static_cast<size_t>(r) * input_width + i]);
+            // G is unit length, so the cosine divides by ||x|| only; clamp keeps tau comparisons finite.
+            float c = static_cast<float>(align) / (input_norm > 1e-12f ? input_norm : 1e-12f);
+            c = c < -1.0f ? -1.0f : (c > 1.0f ? 1.0f : c);
             const float limit = threshold[static_cast<size_t>(r)];
-            multiplier = gate_mode == 2 ? (cosine > limit ? 1.0f : 0.0f)
-                                        : fmaxf(0.0f, cosine - limit);
+            const float q = gate_mode == 2 ? (c > limit ? 1.0f : 0.0f) : fmaxf(0.0f, c - limit);
+            w = q * p;
         }
+        if (w != 0.0f) any_weight = true;
         for (int i = threadIdx.x; i < output_width; i += threads)
-            y[i] = fmaf(left[static_cast<size_t>(r) * output_width + i], multiplier, y[i]);
+            y[i] = fmaf(left[static_cast<size_t>(r) * output_width + i], w, y[i]);
         __syncthreads();
     }
-    if (preserve_norm != 0 && original_norm > 0.0f) {
+    // Zero-weight rows must leave the output bit-identical, including the norm rescale.
+    if (!any_weight) return;
+    if (preserve_norm != 0 && energy_before > 0.0) {
         // Rescale the edited row back to its original length: greedy decoding breaks when an additive
         // edit changes the norm (SGNE-CC), and this keeps magnitude separate from direction.
         double after = 0;
         for (int i = threadIdx.x; i < output_width; i += threads) after += double(y[i]) * y[i];
-        partial[threadIdx.x] = static_cast<float>(after);
-        __syncthreads();
-        for (int step = threads / 2; step; step /= 2) {
-            if (threadIdx.x < step) partial[threadIdx.x] += partial[threadIdx.x + step];
-            __syncthreads();
-        }
-        const float scale = original_norm / (sqrtf(partial[0]) + 1e-8f);
+        const float scale = static_cast<float>(sqrt(energy_before / (after > 0.0 ? after : 1e-12f)));
         for (int i = threadIdx.x; i < output_width; i += threads) y[i] *= scale;
+        return;
     }
 }
 

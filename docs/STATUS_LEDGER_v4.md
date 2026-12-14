@@ -53,6 +53,7 @@
 | P2 localization tooling | inconclusive (stopped per anti-loop) | v2 simulator (tools/p2-eval-hyperbaton-v2.py) finds a cycle in extracted example constraints → naive pairwise extraction cannot reproduce the official rule set; ranks incomplete, all options trivially consistent. Not a model signal; localization stays verdict-based (BCDJ vs D). No further refinement. |
 | operator parity (CPU) | pass | Recovery_v4 acceptance/parity_fixture.py: PASS 180 CPU fixture/oracle checks + 3 negative comparator controls, GPU NOT RUN, exit 0. Independent reconfirmation of factored-operator math on this machine. |
 | P2 A/A on real tokens | done | Tokenized hyperbaton-0 offline via runtime strata_tokenizer (tools/p2-tokenize-hyperbaton.py → t-hyperbaton.tokens, 2120 tok). Two identical off answer_margin runs: margin B−D 1.0739 / 1.0812 (spread 0.007), ranking B>D stable → wrong-option preference is a real signal far above noise. Raw: trials/projection/03012e0a… and c7b700ed…. |
+| site-level scan | flaky (0 runs) | scan_layers via MCP on hyperbaton tokens returned 0 runs (known empty-log launcher quirk); site-level noise floor not obtained. answer_margin A/A remains the noise evidence. |
 | P3–P5 | unverified (pending P2 probe) | — |
 
 Git: outer master pushed `efd781c..fb43a1a..2fbabde` (docs + lifecycle patch file). Nested branch push REJECTED (missing object 2ddda80 — partial history); fix preserved as `engine-fixes/lifecycle-fix-45aefd4-to-bbc84a0.patch` instead. Правило: пуш после каждого шага.

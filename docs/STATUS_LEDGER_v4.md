@@ -35,6 +35,8 @@
 | P1 измерения | partial | off-детерминизм побитово (scan 072a328a); self-donor no-op (aaaa…); adapter apply через lease (on≠off). Не доказано: exact request/lease/prefix provenance + fail-closed native error + ON receipt с epoch |
 | P2–P5 | unverified | — |
 
+Git: outer master pushed `efd781c..fb43a1a..2fbabde` (docs + lifecycle patch file). Nested branch push REJECTED (missing object 2ddda80 — partial history); fix preserved as `engine-fixes/lifecycle-fix-45aefd4-to-bbc84a0.patch` instead. Правило: пуш после каждого шага.
+
 Первое незакрытое доказательство: P1 native OFF→ON→OFF с точной привязкой request/lease/adapter/prefix и fail-closed ошибкой (маршрут 005 в боевой server.py не интегрирован).
 Следующий наблюдаемый шаг: runtime_manifest.json (P0 artifact) → P1 proof через ручные probe-прогоны с receipts, без остановки резидентного процесса.
 

@@ -20,7 +20,10 @@ new temp dir, `realpath(os.homedir())` must match before importing the Goal hook
 
 This resolves the two Windows failures of the earlier non-isolated fixture (`ecae0ee`): with USERPROFILE also
 scoped, `os.homedir()` returns the temp dir and the goal-hook tests pass on Windows (Astra verified Linux 14/14;
-Windows now confirmed here). Still a nonmutating offline review, not a completed P0.2, LIVE NO-GO stands.
+Windows now confirmed here). **Windows process-isolation verified held**: the fixture scopes HOME+USERPROFILE
+before importing the Goal hook and checks `realpath(os.homedir())`; no stray goal file was created in the real
+profile during the run (real goals dir unchanged apart from the active RSI goal). Still a nonmutating offline
+review, not a completed P0.2, LIVE NO-GO stands.
 
 ## P0.3 ABBA Hard Budget Offline Followup
 

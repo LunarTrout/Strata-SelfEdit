@@ -31,6 +31,19 @@ matters only for selecting PASS/FAIL OUTCOMES (decode), not for the prefill acti
 for the pair), not the activation capture. Verify by capturing the same prompt/position at
 both envelopes once runs are allowed. If prefill activations DO differ by scale -> reject -> NO_ELIGIBLE_EDIT.
 
+## Alternative route to u: built-in CAA tools (probe_activations + make_direction)
+SelfEdit has a built-in Contrastive Activation Addition flow that derives the SAME
+direction formula u = normalize(mean(positive) - mean(negative)) WITHOUT Astra's custom
+patch: `probe_activations(prompts, label)` runs prompts and stores mean pre-edit output of
+the editable layer as activation artifacts; `make_direction(positive_ids, negative_ids,
+alpha)` computes u and writes the projector. Positive set = PASS cases (web_of_lies-0),
+negative set = FAIL cases (web_of_lies-1). PREREQUISITES (currently NOT met): lease server
+must run with STRATA_SELFEDIT_PROBE_MEAN=1 (engine_info shows lease_active=false) and GPU
+prompt runs are needed (Vlad recently said not to open new GPU runs). Also captures the
+editable layer (L23), whereas the donor hypothesis prefers a non-L23 GDN site — so this is
+a fallback, not the primary route. If lease probe mode + runs are authorized, this yields u
+directly; otherwise rely on Astra's registered donor patch.
+
 ## Derivation once captures arrive
 u = normalize(mean(y_PASS) - mean(y_FAIL)) over >=2 distinct pairs (tools/derive_donor_u.py);
 matching p = u^T y with threshold FIXED before independent controls; relative dose alpha

@@ -14,3 +14,5 @@ Synthetic data only. Real normalization/witnesses/answer keys/grader agreement s
 
 ## Verdict
 Combinatorial oracle logic CPU acceptance PASS (10 synthetic tests). Panel-building progress for the guided families; blind panel still needs the closed independent manifest (reviewer -> aggregate). No GPU/run/holdout touched; code not changed.
+
+Scaling probe (synthetic, larger inputs): zebra 5 categories x 5 items with a fixed constraint -> UNIQUE [3,'e0'] within node_budget=200000; shuffled_objects 12-item adjacent-swap chain -> UNIQUE ['g',5] (hand-verified correct: bubble shifts 'a' to slot 12, slot6='g', position_of 'f'=5). Oracles scale within budget on larger inputs -> ready to attest determinability of bigger real cases once the normalizer + evaluator supply typed inputs.

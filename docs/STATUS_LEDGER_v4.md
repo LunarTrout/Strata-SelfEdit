@@ -560,3 +560,10 @@ Git: outer master pushed `efd781c..fb43a1a..2fbabde` (docs + lifecycle patch fil
 - Improvements не заявляются; kernel parity ≠ capability win.
 - Окно батника пользователя и резидентный движок не трогать без явной команды пользователя.
 - score_sequence_logprobs имеет межзапросный дрейф (off-ноги -32.5/-34.9/-38.0 монотонно) из-накопления состояния движка (expert-cache auto / conversation cache); для lifecycle-proof использовать paired-ноги внутри одного прогона (scan_layers / projection_diagnostic), не межзапросные сравнения.
+
+## Текущее научное состояние (wol1 failure analysis, онлайн a17a3a8/691b435)
+- wol1 (bbeh-hard/web_of_lies-1): оракульный ответ unique (no,yes,no); reliability 12 прогонов = 25% correct, гетерогенные сбои (6 wrong + 3 unknown).
+- Failure-mode = ненадёжная многошаговая propagation (run-dependent), НЕ детерминированный equality-collapse баг.
+- Leda chain: два явных промаха расходятся на РАЗНЫХ подшагах (49d4c682 — Rashida-eval; 9225976e — Olympia/Sanket-collapse) → Leda диагностика не мишень (по правилу Влада). 3a1dbbdc (unknown) отдельно.
+- Sherrie yes-class: cardinality sum вариативен (1 vs 2) → нет детерминированной мишени.
+- Вывод: единого детерминированного edit-target из wol1 по частоте НЕТ; statement-level only; без точных token IDs + admitted capture дозу/правку против held-out не авторю. Critical path внешний (native-provenance префикс + owner-approved GPU capture → факторы → compile → A/B → рекурсия A1→A2).

@@ -16,3 +16,11 @@ Both traces make the identical statement-level error at Kandi (mutual pair Orin<
 
 ## ONE falsifiable author hypothesis (statement-level; NOT attributed to L23 — no exact token IDs; no dose/held-out authoring)
 H: In web_of_lies multi-hop chains the first verifiable reasoning failure is non-collapse of mutual-equality pairs (X<->Y) into count in {0,2} before summing with the rest; an asked value is wrong only when it depends on that count (trace2 Kandi->Raymond), and correct otherwise (trace1). Falsifiable: refuted if any trace that gets an asked value wrong does NOT make this equality-collapse error at the outcome-determining step, or if the oracle shows asked values independent of such counts. NO_TARGET not selected — the failure mode is present in both traces.
+
+## Multi-trace test REFINES the hypothesis (5 more wol1 runs vs oracle no,yes,no)
+- 032d80cd: CORRECT (no,yes,no) — collapses total=2 correctly (Vina+exactly-one Mike/Oswin = 2).
+- 32df6473: CORRECT — counts exactly two => Sherrie no.
+- 49d4c682: Leda wrong (yes vs no); Sherrie/Raymond correct.
+- 6f21cbd7: Sherrie wrong (yes) via count error.
+- 731ae248: premature unknown (Mandy undetermined path).
+=> Equality-collapse is NOT a universal deterministic bug; cardinality propagation is VARIABLE across runs (some collapse correctly, failures are heterogeneous: count error / wrong Leda / premature unknown). REFINED hypothesis: the failure mode is unreliable multi-hop propagation (run-dependent), not a single equality-collapse error. This weakens attributing any one trace's error to a fixed mechanism and reinforces: without exact token IDs + admitted capture, do not author a dose/edit against held-out.

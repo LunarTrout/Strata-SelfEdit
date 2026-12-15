@@ -15,3 +15,5 @@ Synthetic ACK model CPU acceptance PASS (16 tests). This is ONLY a synthetic ACK
 
 ## Constraints honored
 Real holdout/weights/Goal/Strata EXE/GPU/server untouched; no launch; code not changed; past acceptances not repeated.
+
+Byte-identity verified: `off_receipt.py` SHA-256 == `2b8efe9c6ee58be49e74dab599c3cce37c75ce2e8a2b2ab145df9016a4179283` (matches README claim) -> the reused exact-prefix natural-late row verifier is UNCHANGED in custody v2.1.

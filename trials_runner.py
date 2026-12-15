@@ -346,14 +346,23 @@ def _sha256_file(path):
         return None
 
 
-def build_identity(server, model):
+def build_identity(server, model, expected_trunk_sha256=None):
     """What produced the answers: model, engine build and the server code fingerprint.
 
     Every cache key and every packet record carries this, so a cached leg is never reused
     across a different build (the runbook forbids stitching KV/GDN between versions).
+
+    P0.1 identity gate: reject incomplete identity (missing trunk_sha256) and hash mismatch
+    fail-closed BEFORE any generation, so a mismatched runtime never dispatches a trial.
     """
     status, payload = http(server, "/v1/status", timeout=10)
     payload = payload if isinstance(payload, dict) else {}
+    manifest = payload.get("model_manifest") if isinstance(payload.get("model_manifest"), dict) else {}
+    trunk_sha = manifest.get("trunk_sha256") or payload.get("trunk_sha256")
+    if not trunk_sha:
+        raise ValueError("incomplete runtime identity: trunk_sha256 missing")
+    if expected_trunk_sha256 and trunk_sha != expected_trunk_sha256:
+        raise ValueError("runtime/trunk sha256 mismatch")
     serve_py = Path(os.environ.get("STRATA_SERVE_PY")
                     or (ROOT.parent / "Strata" / "runtime" / "bin" / "serve" / "server.py"))
     identity = {"model": model, "server": server, "engine": payload.get("engine"),
@@ -996,7 +1005,7 @@ def evaluate(packet, work_dir=None, state=None, save=None, on_pair=None):
     server, model = packet["server"], packet["model"]
     adapter_id = packet.get("adapter")
     mode = str(packet.get("mode") or ("promotion" if adapter_id else "baseline"))
-    identity = build_identity(server, model)
+    identity = build_identity(server, model, packet.get("expected_trunk_sha256"))
     profile = server_profile(server)
     validation = validate_packet(packet, profile)
     state = state if state is not None else {}

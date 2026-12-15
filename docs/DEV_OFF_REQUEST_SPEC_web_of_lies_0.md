@@ -39,30 +39,20 @@ are the actual renderer.)
 - `max_tokens = 500` — the bench value for web_of_lies-0, **not reduced**.
 - Single OFF run; no ABBA pairing, no broker, no new protections. Budget context (40k total / 30k reasoning +
   10k reserve) is not invoked by this single-case OFF; P01 cap=512 does not apply to this DEV request.
-- **Token-budget math (measured offline with the pinned renderer):** the raw input encodes to **329 tokens**
-  (`strata_tokenizer.py`, qwen35 pre, vocab/merges/token_type from the pack). Under `cap=500` only **171 tokens**
-  remain for reasoning + answer (chat template adds a little more overhead). With `reasoning_effort=max` this is
-  tight — truncation of reasoning/answer is plausible, which per owner is **truncated/INFRA**, not a logical FAIL.
-  Astras should anticipate this; the cap stays 500 (bench value, not cut).
+- **Token budget (corrected per owner):** `max_tokens=500` is the **generation limit** (native GEN 500), not
+  input+output — the prompt is **not** subtracted from it. The exact CPU render of web_of_lies-0 is **352 IDs**
+  (Astra's independent count, matching historical `prompt_tokens=352` for web_of_lies-0/max/cap500 OFF); the raw
+  329 from a bare encode is not the right count. Up to **500 generated tokens** remain if the context fits
+  (context ≫ 352 + 500). A length finish (truncation) is still **not** a semantic FAIL. Config unchanged.
 
-### Cross-case token budget (measured, informs the DEV-smoke choice)
+### Cross-case note (corrected model)
 
-| case | prompt_tok | cap | remaining (reasoning+answer) |
-|---|---|---|---|
-| word_sorting-0 | 1604 | 700 | **-904 (infeasible: prompt alone exceeds cap)** |
-| word_sorting-1 | 114 | 900 | 786 |
-| time_arithmetic-0 | 507 | 1000 | 493 |
-| time_arithmetic-1 | 329 | 1000 | 671 |
-| web_of_lies-0 | 329 | 500 | 171 (tight under reasoning=max) |
-| web_of_lies-1 | 693 | 1200 | 507 |
-| boolean_expressions-0 | 1144 | 1600 | 456 |
-
-Findings: `word_sorting-0` is fundamentally infeasible at its cap (prompt 1604 > cap 700) — it cannot run without
-immediate truncation/INFRA, so it is ruled out as a DEV smoke. `web_of_lies-0` fits the prompt but leaves only 171
-tokens for reasoning+answer under `reasoning=max` (truncation plausible → INFRA). Higher-headroom alternatives in
-the same/adjacent families: `web_of_lies-1` (507), `time_arithmetic-1` (671), `word_sorting-1` (786). Owner/consensus
-decides: keep `web_of_lies-0` (accept possible INFRA) or switch to a higher-headroom case for a cleaner baseline;
-the cap of the chosen case is not cut either way.
+The earlier "remaining = cap − prompt" column was based on a wrong model and is **retracted**: `max_tokens` is the
+generation limit, the prompt does not reduce it, and every listed case fits the context easily (context ≫ prompt +
+gen). So `word_sorting-0` is **not** infeasible on this basis (prompt 1604 + gen 700 ≪ context); the earlier
+"infeasible" claim is withdrawn. Truncation risk depends only on whether generation (reasoning + answer) exceeds
+the case's generation cap, independent of prompt size. The DEV-smoke choice stays with owner/consensus; the cap of
+the chosen case is not cut.
 
 ## Physical row/ordinal criterion (corrected per owner)
 

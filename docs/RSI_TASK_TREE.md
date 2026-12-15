@@ -26,3 +26,6 @@ Either (a) live BW1 native reader receipt proving exact L23/attn_output/width-20
 
 ## No bootstrap shortcut (checked)
 No existing VERIFIED positive capability result to recurse from: P1 trial bdb6f639 = both_failed x2, control adapter "no justified effect (falsified for capability)"; earlier "+0.5..1.3 positive" in QWEN-LESSONS was a sarc-decode token artifact, not real gain. => RSI must start with a NEW verified edit; b7e73f6e-l23-bound (rank-1, fit 0.0099, unit-norm, pending provenance) is the cheapest candidate direction.
+
+## Alternative direction sources checked
+trials/projection layer_contrasts (ex1/ex5/ex6) are at layers 3/7/11/19 — NOT L23; donor_* files non-L23. => no alternative verified L23 contrast source offline; b7e73f6e remains the sole L23 lead pending Astra's reader receipt.

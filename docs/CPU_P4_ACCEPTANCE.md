@@ -18,3 +18,8 @@ No engineering code written; blind cases/conditions/answers NOT read or publishe
 
 ## Verdict
 CPU ACCEPTANCE PASS on synthetic tests. This is NOT panel clearance, NOT independence proof, NOT a runnable/capability result, NOT A1. Blind panel still requires an independent reviewer issuing admission/hashes (NOT answers to the author); without it blind is not ready. P4 independent-checker boundary: reviewer gives only допуск/хеши.
+
+## Benchmark source SHA-256 pins (for reviewer metadata `benchmark_source_sha256`)
+- `bench/bbeh23.json` = `8966a03992c8164d2fdc53994a672cc88f33a92e382aa2218ce31c69eb83bbaf` (166676 B).
+- `bench/bbeh23b.json` = `d452cdecf75ba6c198c78d6114f93d41af933df291feb4f4662ad53297e727b3` (155743 B).
+Source integrity pins only; no blind case content read or published. Reviewer must independently attest unseen + oracle receipts before generating redacted metadata.

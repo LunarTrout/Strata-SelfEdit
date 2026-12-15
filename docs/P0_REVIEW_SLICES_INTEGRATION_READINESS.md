@@ -56,3 +56,11 @@ Production vs test distinction: in production the native producer supplies the f
 P0.1's gate is satisfied and the two slices are compatible; the 6 test errors are a **fixture gap** (P0.3's
 stand-in `/v1/status` predates P0.1's stricter gate), not a production design conflict. So reconciliation option A
 (fixture expansion) is the test-side fix; production behaviour is unaffected by the incompatibility.
+
+Unit-level verification of option A (disposable, P0.1-applied `runtime_identity`): a fully-formed native manifest
+(`loaded=true`, matching `model`, `schema=strata.native.loaded-model.v1`, five 64-hex SHA fields, matching
+`trial_runtime`, `trunk_path`, `geometry`, `adapter_slots`) is **accepted** by `require_native_status`; the
+current fixture-style status (only `trunk_sha256`) is **rejected** ("native loaded-model manifest unavailable").
+So expanding the fake status fixture satisfies the gate without weakening it, and a missing manifest still
+rejects before generation — consistent with the owner guidance (expand fixture only; production gate not relaxed;
+negative missing manifest = 0 gen).

@@ -505,11 +505,19 @@ def effective_params(case, packet, profile=None):
     # Max Thinking gets the whole max_tokens, and the budget is always sent explicitly: a server
     # default shorter than the request (the 1100-vs-4096 case) can then never apply silently.
     wall = budget
+    sampling = {**TRIAL_SAMPLING,
+                **sampling_overrides(packet.get("sampling", {})),
+                **sampling_overrides(case.get("sampling", {}))}
+    # P0.3 wiring: deterministic ABBA seed derived from manifest_sha + case id (never chosen
+    # after viewing the result). Base leg takes s1; the candidate leg is given s2 downstream.
+    manifest_sha = packet.get("manifest_sha")
+    if manifest_sha:
+        from deterministic_seeds import abba_sampling_seeds
+        s1, _s2 = abba_sampling_seeds(str(manifest_sha), str(cid), int(case.get("replicate") or 0))
+        sampling["seed"] = s1
     return {"max_tokens": mt, "reasoning_effort": effort, "reasoning_budget_tokens": budget,
             "wall": wall, "wall_source": "declared" if declared else "inferred(max_tokens)",
-            "sampling": {**TRIAL_SAMPLING,
-                         **sampling_overrides(packet.get("sampling", {})),
-                         **sampling_overrides(case.get("sampling", {}))}}
+            "sampling": sampling}
 
 
 def chat_headers(adapter_id):
@@ -1155,6 +1163,12 @@ def evaluate(packet, work_dir=None, state=None, save=None, on_pair=None):
             remaining_after = len(cases) - len(pairing) - 1
             state.update(stage="candidate", active_case=name)
             save()
+            # P0.3 wiring: candidate leg uses the reversed-order seed s2 (distinct from base s1).
+            if params.get("sampling", {}).get("seed") is not None and packet.get("manifest_sha"):
+                from deterministic_seeds import abba_sampling_seeds
+                _s1, s2 = abba_sampling_seeds(str(packet["manifest_sha"]), str(name),
+                                              int(case.get("replicate") or 0))
+                params = dict(params, sampling=dict(params["sampling"], seed=s2))
             cand = run_bound_leg(server, model, case, params, adapter_id, summary)
             summary["candidate_legs"] = summary.get("candidate_legs", 0) + 1
             spent += int((cand.get("usage") or {}).get("total_tokens") or 0)

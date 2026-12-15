@@ -40,3 +40,11 @@ Contract: observational donor for direction is SEPARATE from causal A/A→sham�
 | Card A1/B2 (grounding) | Independent ref A=20,B=21,C=6→35 (checker exit 0); a1_oracle=7; A1 wrong 4/10; B2 ->< confused; case SHA-bound (bench/bbeh23.json + stable-fail-three manifest). | Native prefix+position+activation at the chosen non-L23 site for A1 (and B2 repeat); committed-action bytes + mirror artifact bound to exact native emission/receipt. | ready to capture after P01 |
 
 Alpha remains null/unproven until an author-selected dose is pinned on the same train-only direction with 95% lower margin clearing all other measured upper intervals and the A/A noise upper bound. No fit/sweep/publish before separate P01 admission.
+
+## First admitted experiment runbook (turnkey, after separate P01)
+1. P01 in-process registrar attests one-resident image/profile/birth/startup + true FIFO; native producer exports original prefix up to the designated A1 action (observed final consumed index + all chunk ends, LE-u32[:cut], cut<=8192).
+2. Capture at the chosen NON-L23 site (GDN ssm_out / QSA attn_output, rank<=4): device readback before/after, input fp16, logits, emitted bytes, committed action + mirror artifact — per leg.
+3. verify_legs 6 legs: OFF base -> A/A (aa1, aa2) -> sham (own-row scale-one) -> ON (authored factor) -> OFF rollback; require bitwise A/A/sham/rollback == base; check sham/ON target + mirror preservation.
+4. Observational donor (SEPARATE from causal legs): independently admitted natural correct+incorrect captures of the declared parent in one resident engine -> build_direction (u=normalize(mean(y_bad-y_correct)); y'=y-alpha*u*(u^T y); alpha train-only gated).
+5. make_diagnostic_bundle: prospective exact_answer registration + distinct control that passed the unchanged official scorer on same runtime/parent/params; submit_trial promotion=diagnostic (wait_seconds 0).
+6. FAIL boundaries per card: sham==ON effect / logits-only / regression / unmatched ceiling (8192 vs 4096) / prefix>HOT_CAP / truncation => STOP or INFRA, not an effect.

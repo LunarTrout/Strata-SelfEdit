@@ -3,7 +3,7 @@
 Purpose: A1 acceptance = independent improvement on FRESH held-out tasks at equal actual budget, no degradation. Source must be known public benchmark cases the editor has not seen (AGENTS.md: no synthetic). Editor saw only bbeh-hard's 7 cases; `bench/bbeh23.json` (instances `-0`) and `bench/bbeh23b.json` (instances `-1`) are held-out.
 
 ## Proposed panel (dev screening first, then blind)
-- Primary family 1 (hypothesis target, multi-hop propagation): `bbeh23b/web_of_lies-1` (fresh instance of the wol task).
+- Primary family 1 (hypothesis target, multi-hop propagation): `bbeh23b/web_of_lies-1` (fresh instance of the wol task). Identified: target `no,no,yes` for Delfina/Conception/Willian. Partial trace: Willian↔¬Jim↔¬Jaymie↔¬Conception (asked triple interlinked); full determinability needs robust enumeration of ~70 statements → delegated to consensus/Astras (complex code).
 - Primary family 2 (breadth, logical/determinable): `bbeh23/dyck_languages-0` — VERIFIED determinable by stack simulation: target=11 (Thought 11 drops a `[`; correct stack `[ < [ ({` vs shown `[ < ( {`).
 - Guard (protected regression, separate STOP): `bbeh23/word_sorting-0`.
 - Budget: equal actual Max — configured_total=40000, effective_reason=30000, answer_reserve=10000; immutable official grader; `fresh_replay=true` (no baseline cache).

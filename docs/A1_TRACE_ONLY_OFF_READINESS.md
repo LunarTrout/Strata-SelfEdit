@@ -38,6 +38,9 @@ The frozen r03 is INERT: three native STOP checks (NaturalStopFence serial_eos/t
 3. Exact T/DONE/drain/release sequence with clean FIFO release + private durable bytes readback before broker terminal.
 Until this owner-check is registered+proven AND a real channel exists, do NOT ask GO / register / launch.
 
+## Risk that could change the decision (A1 target viability)
+The byte-boundary checker requires an independently attested typed action window (single exact integer equation for the A1 compound, or strict three-row typed primitive fold). If the natural A1 rollout yields no clean typed action (prose / inline quote / ambiguous / incomplete), it returns INFRA/untyped — NOT NO_TARGET and NOT an approximate cut. => Viability of 614-multistep_arithmetic-0 as an A1 target depends on it actually producing such a certifiable typed window. Verify this (does the natural rollout yield a typed action window?) BEFORE locking it as the A1 target; if not, it is not a valid causal A1 target even with the sink.
+
 ## EXECUTE WHEN GATE OPENS (TRACE_ONLY OFF first)
 - Immutable 614-token Max shell, budget 40k/30k+10k; OFF only (no weights/ON/sham in first experiment).
 - Produce NativeCommittedTrace (committed_emitted_ids); independent checker finds exact action boundary j>0 (first substantive wrong action vs oracle 35).

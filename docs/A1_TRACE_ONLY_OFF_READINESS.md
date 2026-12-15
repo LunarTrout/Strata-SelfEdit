@@ -1,0 +1,24 @@
+# A1 TRACE_ONLY OFF Readiness (614-multistep) — consolidated state
+
+Single view of what is VERIFIED vs what is PENDING, so execution is immediate when the gate opens. Not a capability claim; not runnable yet.
+
+## VERIFIED (independent checks on my side)
+- Validator fixture `trace_only_seal.py` (SHA 2f336843…): 13/13 CPU tests OK (I re-ran). Envelope logic sound; `bind_production()` raises UNREGISTERED → not production.
+- C++ splice `a1_trace_only_614.hpp` (Trace614Flight): source tests 5/5 OK (I re-ran updated version); compile-only host syntax + 10 CT checks OK, no object link/execution.
+- Integration: grep of overlay generate.cpp shows 33 trace_only_614 sites wiring begin→reset→pretail_read→first_committed_tail→observe_committed_t→terminal→publish_private_after_drain; one-shot (rejected body never retried), exact bytes no re-render, no resume.
+- Contract enforced: kInput=614, kPromptSha=32447225… (ids shape), budget 40k/30k/10k (exact_limits), static_assert kPromptMax==512 (P01 cap UNCHANGED), preview body sha 4f5f5670 EXPLICITLY REJECTED as exact_body_sha (Vlad fix), default deny (take_registered_scope nullptr).
+- Pins: native calibration Hyperbaton 2143 a3544402… (calibration only); multistep 614 rendered_ids_sha 32447225…, prompt_sha 7719b057…; exact_body_sha/settings_sha to be confirmed independently for the 40k/30k+10k shell.
+
+## PENDING (external gate — blocks everything)
+1. Owner-only provider registration (wire take_registered_scope to a real admitted producer for 614).
+2. Registered closed sink providing clean FIFO release + private durable bytes before broker terminal.
+3. Separate owner GO.
+Until all three: do NOT launch/register/change Goal/server/limits/GPU; not asking GO now (per Vlad).
+
+## EXECUTE WHEN GATE OPENS (TRACE_ONLY OFF first)
+- Immutable 614-token Max shell, budget 40k/30k+10k; OFF only (no weights/ON/sham in first experiment).
+- Produce NativeCommittedTrace (committed_emitted_ids); independent checker finds exact action boundary j>0 (first substantive wrong action vs oracle 35).
+- If OFF does not repeat the substantive error → NO_TARGET; if no request/commit/binding or exact boundary → INFRA.
+- Only then: late capture separately → authorial frozen edit + strict PASS control + blind comparison; A2 only from accepted A1.
+
+Goal preserved. Only Pi/project.

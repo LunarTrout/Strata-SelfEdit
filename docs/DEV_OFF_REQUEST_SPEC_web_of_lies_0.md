@@ -39,6 +39,11 @@ are the actual renderer.)
 - `max_tokens = 500` — the bench value for web_of_lies-0, **not reduced**.
 - Single OFF run; no ABBA pairing, no broker, no new protections. Budget context (40k total / 30k reasoning +
   10k reserve) is not invoked by this single-case OFF; P01 cap=512 does not apply to this DEV request.
+- **Token-budget math (measured offline with the pinned renderer):** the raw input encodes to **329 tokens**
+  (`strata_tokenizer.py`, qwen35 pre, vocab/merges/token_type from the pack). Under `cap=500` only **171 tokens**
+  remain for reasoning + answer (chat template adds a little more overhead). With `reasoning_effort=max` this is
+  tight — truncation of reasoning/answer is plausible, which per owner is **truncated/INFRA**, not a logical FAIL.
+  Astras should anticipate this; the cap stays 500 (bench value, not cut).
 
 ## Physical row/ordinal criterion (corrected per owner)
 

@@ -44,6 +44,17 @@ def match_score(u, y):
     return sum(a * b for a, b in zip(u, y))
 
 
+def relative_alpha(u, y, d):
+    """Dose for projection edit y' = y - alpha*u*(u^T y) as a RELATIVE dose.
+    Per research (Steering Strength / CAA): absolute scale does not transfer between
+    axes/models, so the displacement magnitude alpha*|u^T y| is set to a fraction d
+    of the typical signal norm |y|. Returns alpha."""
+    uy = abs(match_score(u, y))
+    if uy == 0.0:
+        raise ValueError("zero projection onto u")
+    return d * math.sqrt(sum(x * x for x in y)) / uy
+
+
 def apply_criterion(u, threshold, pos_controls, neg_controls):
     """Threshold FIXED before controls. Positive controls must match (p>=threshold);
     negative controls must not (p<threshold). Returns (ok, details)."""
@@ -67,6 +78,11 @@ def _selftest():
     neg = [[0.3, 0.5, 0.0, 0.0]]
     ok, det = apply_criterion(u, threshold, pos, neg)
     assert ok and det["pos_ok"] and det["neg_ok"], "criterion failed on synthetic separation"
+    # relative dose: displacement alpha*|u^T y| == d*|y|
+    y0 = [2.0, 0.5, 0.0, 0.0]
+    a = relative_alpha(u, y0, 0.1)
+    disp = a * abs(match_score(u, y0))
+    assert abs(disp - 0.1 * math.sqrt(sum(x * x for x in y0))) < 1e-9, "relative dose mismatch"
     # sign-invariance is a property of the EDIT y-alpha*u*(u^T y) (unchanged under u<->-u),
     # not of the matching score; threshold is calibrated on the donor train for the chosen sign.
     return "DERIVE_DONOR_U_SYNTHETIC_CPU_OK"

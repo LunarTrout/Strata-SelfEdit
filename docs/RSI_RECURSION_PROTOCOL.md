@@ -8,6 +8,8 @@ capture card (native-provenance prefix) -> point OFF-capture (`Strata_Exact_L23_
 ## A1 acceptance
 Per `a1_l23_check.py`: DEV_SCREEN_POSITIVE (screening) then BLIND_BEHAVIOR_POSITIVE_NARROW (>=2 gaining families + frozen significance). Protected-guard failure = separate STOP (BLOCKED_PROTECTED_GUARD), not a capability claim. Only a comparison-passing A1 gets the blind test and the right to propose E2 (docs/A1_A2_AUTHORSHIP_BINDING.md).
 
+Measurement note (from wol1 failure analysis, c0e8d16): dev-case verdicts are RUN-VARIABLE (wol1 oracle achieved in only 25% of 12 runs; failures heterogeneous across chains). Therefore A1 improvement is measured as **pass-rate lift across N fresh runs per gaining family** at equal actual Max budget with frozen significance — NOT a single-run verdict flip. Single-run flips are noise; neither gain nor degradation. This prevents accepting/rejecting an edit on one stochastic rollout and matches the immutable-grader + equal-budget requirement.
+
 ## E2 (A1-proposed) recursion
 After E1 is accepted, A1 proposes E2 by RE-RUNNING the same pipeline on a NEW task family / mechanism (new capture card + new falsifiable hypothesis, distinct from E1's target), with its own matched A/B + guard. A2 verifies E2 improves A1 at equal actual budget without degradation. Sign-per-task removed (u <-> -u invariant); dose relative, swept on train.
 

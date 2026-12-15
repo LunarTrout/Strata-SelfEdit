@@ -17,6 +17,17 @@ Objective: fix everything in `SELFEDIT_TZ_v3.md` as main priority; commit+push a
 - `test_descriptor_reference.cpp` (21 scenarios) referenced by spec is ABSENT from engine-fixes → integration gap; do not invent it (synthetic). Need source from owner/consensus.
 - lifecycle-fix patch references `45aefd4→bbc84a0`; verify lesson-357 CUDA fix not already present before redoing.
 
+## Later commits (real wiring + STOP-fix)
+- **P0.1 real wiring** → `9e190b6`: identity gate in `build_identity`/`evaluate` rejects incomplete trunk_sha256 + hash mismatch BEFORE generation; `evaluate` passes `packet.expected_trunk_sha256`; transport-substituted test on real entrypoint sees 0 generation requests on mismatch (3/3 OK).
+- **P0.3 STOP-fix** → `396aef5`: seed identical WITHIN an ABBA pair (candidate inherits base seed, no per-leg substitution); reversed pair freezes common s2 (TZ §5.2 A(s1),B(s1),B(s2),A(s2)).
+- **fake-driver test through real evaluate** → `caffa8f`+`864f1b0`: substitutes leg-executor + transport (no GPU), records actually-passed leg seeds, confirms within-pair identity; cache-pollution fix (fresh_replay) → 23/23 OK.
+- **seed differentiation** → `02c2d09`: different case ids -> different pair seeds (multi-pair ABBA distinctness at params level) → 24/24 OK.
+- descriptor parser test integrated live MSVC 21/21 (`87eb7bc`).
+
+## Findings (later)
+- Single-resolver unification to `runtime_identity.resolve_runtime` requires `trunk_path`(+hash) in live `/v1/status`; current manual gate works without it. Sanctioned path per TZ P0.1: extend endpoint/manifest (live-engine change, owner lifecycle).
+- Full ABBA 4-leg ordering needs runner order/replicate support (validate_packet rejects duplicate case ids); two-case evaluate showed params sharing nuance (deeper), while effective_params differentiates case ids correctly.
+
 ## Pending (need owner/consensus decision)
 - Authorship + sequencing for live-infra steps: wiring resolve_runtime/seeds into `server.py`/`trials_runner`/`pi_trial_driver` (touches live MCP code; no server restart — lifecycle owner); P0.2 binding fail-closed in `selfedit-binding.ts` (live extension controlling this session's binding; owner-review required).
 - P1 gated runtime CUDA + P2 data/math constructor need GPU/CUDA verification (lifecycle owner).

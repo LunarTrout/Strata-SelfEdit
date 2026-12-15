@@ -1,0 +1,34 @@
+# CPU static acceptance: cb484 trusted-dormant terminal link proof (web_of_lies-0 research prep)
+
+Owner task: **static acceptance only** of the terminal proof — no rebuild, no run. V100 is busy with the working
+Strata (15496/16384 MiB); a separate GO is asked from Vlad. Nothing stopped; Goal/server/keys/weights/holdout
+untouched.
+
+## Artifact + SHAs (all verified independently against owner-stated values)
+
+| file | SHA-256 | check |
+|---|---|---|
+| `strata-l23-scientific-build-trusted-dormant-98f08860-20261215\build\out\strata.exe` | `2AD54463A51EA3DCCE5DC7009CF5670BAAF0C0875DA4E466BBFF0C99D024E46E` (87822336 B) | PASS |
+| `strata-l23-dev-wol0-research-prep-20261215\BUILD_IDENTITY.json` | `D78C6B1AD7E8D5955693D01E11242FBF94EC89DBF8D927F0B94B153151A402DF` | PASS |
+| `…\ninja-build.log` | `28DE289022FD4692CB2126B34016FBB980F90A958151FA79CFFF51796211D79E` | PASS |
+| `…\local_wol0.py` | `3E310030C40AB228F7DEF545DB1B8A26C423D1E563DE4BEB0D5BA0DF0D051869` | PASS |
+
+## Static content consistency
+
+- `BUILD_IDENTITY.json`: `case=web_of_lies-0`, `binary_sha=2ad54463…` (matches exe), `binary_bytes=87822336`,
+  `exit=0`, `pe=PE32+ AMD64`, `native_executable=true`, `status=LINK_EXITED_NO_ENGINE_RUN`,
+  `approval_to_run=false`, `evidence_class=local_research_only_unsigned`. Consistent with "separate GO from Vlad"
+  and "not production/donor/A1".
+- `ninja-build.log` tail: `[149/149] Linking CXX executable out\strata.exe` — confirms the [149/149] link, exit 0.
+- Build is isolated cb484 local research-only, SM70 (V100), PE32+ AMD64, 87822336 B.
+
+## First scope (per owner)
+
+ONE `web_of_lies-0`, 352 IDs, GEN 500, ordinary spec, no HOLD, row352→emitted ordinal1, dual OFF, finite x/y,
+clean DRAIN/EOF/code0. **Not** production, not donor for promotion, not A1.
+
+## Verdict
+
+`CB484_TRUSTED_DORMANT_TERMINAL_LINK_STATIC_ACCEPTANCE_OK` — all four SHAs match owner-stated values; BUILD_IDENTITY
+and ninja log are internally consistent with the stated scope and `LINK_EXITED_NO_ENGINE_RUN` / `approval_to_run=false`.
+Static acceptance complete; no rebuild, no run, no GPU. The DEV OFF on a free V100 awaits Vlad's separate GO.

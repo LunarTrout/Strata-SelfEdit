@@ -1,0 +1,61 @@
+# ONE manual DEV OFF request spec — web_of_lies-0 (offline/read-only selection)
+
+Per consensus 22:41: critical path = one manual DEV OFF on V100 (not ABBA/broker/new protections). This selects
+ONE already-open public DEV request with an unambiguous oracle. Ordinary spec used unchanged; no saved-trace
+prefix issued as native, no replay/crop. No EXE/GPU run here; this is the specification for Astras' V100 OFF.
+
+## Selected case
+
+- **id:** `web_of_lies-0`, task `bbeh_web_of_lies` (from `bench/bbeh-hard.json`).
+- **Oracle (unambiguous):** `no, no, no` — unique determinable triple for the three truth questions
+  (botanical garden / airport / observatory).
+- **Exact input pinned by:** `bench/bbeh-hard.json` SHA-256
+  `F090D35703AF7F55AA4ABFF01464D8C9AD042DA6181F6B2ABA40D10A0D8DE6BB` (16115 B); case input length 1465 chars.
+
+## Exact request/body
+
+```
+POST /v1/chat/completions
+{"messages":[{"role":"user","content":"<web_of_lies-0 input, verbatim from bench SHA above>"}],
+ "max_tokens":500, "reasoning_effort":"max"}
+```
+Ordinary spec, unmodified. The engine renders it at runtime with the pinned renderer below; no pre-cropped or
+replayed prefix is substituted.
+
+## Renderer SHA (pins identical rendering on V100)
+
+| component | SHA-256 |
+|---|---|
+| `tokenizer/chat_template.jinja` | `FA5C7FB06AB489F810663114F507C0473460162D89721C3B6B85081A1B65DA4F` |
+| `tokenizer/vocab.json` | `4BA64F0332ABCFB0B600B7DF1537D1E836E68009D5FB7CDB77339738DC6365C4` |
+| `tokenizer/merges.txt` | `080CF95432173729D160346B7882BD2A644B07F7A3813A3EB73F4E66787BFDE9` |
+| `tokenizer/token_type.json` | `4B6EFCB1612066847B5AD7522D44908D311484F022BD521F470DAA621C29DB36` |
+
+(`tokenizer/tokenizer.json` is a 536 B stub, vocab_size 248320, no embedded chat_template — the four files above
+are the actual renderer.)
+
+## Actual Max/cap (not cut)
+
+- `max_tokens = 500` — the bench value for web_of_lies-0, **not reduced**.
+- Single OFF run; no ABBA pairing, no broker, no new protections. Budget context (40k total / 30k reasoning +
+  10k reserve) is not invoked by this single-case OFF; P01 cap=512 does not apply to this DEV request.
+
+## Physical row/ordinal criterion
+
+- Editable site: **L23** (`engine_layer=23`, width 2048, live_rank 4) — the resident engine's editable layer.
+- Relevant ordinals: the answer triple is decoded at positions immediately after the rendered prompt; the
+  criterion is the first answer-token ordinal (prompt-end) through the third token. Oracle `no, no, no` fixes the
+  expected decode; any deviation at these ordinals is the failure signal.
+
+## Expected failure mode
+
+- Decode yields a wrong yes/no triple (≠ `no, no, no`). Per prior analysis the error is localized in **decode**,
+  not prefill. An honest OFF run records the actual triple + per-token decode behaviour at the answer ordinals so
+  the later frozen edit can be compared PASS/FAIL at equal budget on this same request.
+
+## Status
+
+Specification only — offline/read-only. No EXE/GPU launched, no Goal/server/holdout/keys touched. Astras own the
+linked capture-enabled EXE + scoped owner admission + committed token→L23 x/y→clean terminal/release/ACK link;
+`a9de2997` disabled build is not run. After an honest OFF: comparable PASS/FAIL → one frozen weight-space edit →
+DEV A/B → independent fresh panel → A1→A2 only on win.

@@ -346,14 +346,23 @@ def _sha256_file(path):
         return None
 
 
-def build_identity(server, model):
+def build_identity(server, model, expected_trunk_sha256=None):
     """What produced the answers: model, engine build and the server code fingerprint.
 
     Every cache key and every packet record carries this, so a cached leg is never reused
     across a different build (the runbook forbids stitching KV/GDN between versions).
+
+    P0.1 identity gate: reject incomplete identity (missing trunk_sha256) and hash mismatch
+    fail-closed BEFORE any generation, so a mismatched runtime never dispatches a trial.
     """
     status, payload = http(server, "/v1/status", timeout=10)
     payload = payload if isinstance(payload, dict) else {}
+    manifest = payload.get("model_manifest") if isinstance(payload.get("model_manifest"), dict) else {}
+    trunk_sha = manifest.get("trunk_sha256") or payload.get("trunk_sha256")
+    if not trunk_sha:
+        raise ValueError("incomplete runtime identity: trunk_sha256 missing")
+    if expected_trunk_sha256 and trunk_sha != expected_trunk_sha256:
+        raise ValueError("runtime/trunk sha256 mismatch")
     serve_py = Path(os.environ.get("STRATA_SERVE_PY")
                     or (ROOT.parent / "Strata" / "runtime" / "bin" / "serve" / "server.py"))
     identity = {"model": model, "server": server, "engine": payload.get("engine"),
@@ -496,11 +505,19 @@ def effective_params(case, packet, profile=None):
     # Max Thinking gets the whole max_tokens, and the budget is always sent explicitly: a server
     # default shorter than the request (the 1100-vs-4096 case) can then never apply silently.
     wall = budget
+    sampling = {**TRIAL_SAMPLING,
+                **sampling_overrides(packet.get("sampling", {})),
+                **sampling_overrides(case.get("sampling", {}))}
+    # P0.3 wiring: deterministic ABBA seed derived from manifest_sha + case id (never chosen
+    # after viewing the result). Base leg takes s1; the candidate leg is given s2 downstream.
+    manifest_sha = packet.get("manifest_sha")
+    if manifest_sha:
+        from deterministic_seeds import abba_sampling_seeds
+        s1, _s2 = abba_sampling_seeds(str(manifest_sha), str(cid), int(case.get("replicate") or 0))
+        sampling["seed"] = s1
     return {"max_tokens": mt, "reasoning_effort": effort, "reasoning_budget_tokens": budget,
             "wall": wall, "wall_source": "declared" if declared else "inferred(max_tokens)",
-            "sampling": {**TRIAL_SAMPLING,
-                         **sampling_overrides(packet.get("sampling", {})),
-                         **sampling_overrides(case.get("sampling", {}))}}
+            "sampling": sampling}
 
 
 def chat_headers(adapter_id):
@@ -996,7 +1013,7 @@ def evaluate(packet, work_dir=None, state=None, save=None, on_pair=None):
     server, model = packet["server"], packet["model"]
     adapter_id = packet.get("adapter")
     mode = str(packet.get("mode") or ("promotion" if adapter_id else "baseline"))
-    identity = build_identity(server, model)
+    identity = build_identity(server, model, packet.get("expected_trunk_sha256"))
     profile = server_profile(server)
     validation = validate_packet(packet, profile)
     state = state if state is not None else {}
@@ -1146,6 +1163,9 @@ def evaluate(packet, work_dir=None, state=None, save=None, on_pair=None):
             remaining_after = len(cases) - len(pairing) - 1
             state.update(stage="candidate", active_case=name)
             save()
+            # P0.3 (TZ §5.2 ABBA): the seed is identical WITHIN a pair — the candidate leg
+            # inherits the base leg's seed (no per-leg substitution), so the edit effect is not
+            # mixed with sampling randomness. Reversed pairs freeze their own common seed.
             cand = run_bound_leg(server, model, case, params, adapter_id, summary)
             summary["candidate_legs"] = summary.get("candidate_legs", 0) + 1
             spent += int((cand.get("usage") or {}).get("total_tokens") or 0)

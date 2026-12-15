@@ -62,6 +62,23 @@ def trial_server():
 TRIAL_SERVER = trial_server()
 
 
+def resolve_runtime_identity(endpoint=None, expected_trunk=None):
+    """P0.1 single identity source: one immutable runtime snapshot from live /v1/status.
+
+    Additive accessor; MODEL/NATIVE globals are kept for old import-tests but production
+    callers should use this. Truth is /status + model manifest, not leader.json as a path
+    source; expected_trunk (STRATA_SELFEDIT_NATIVE) is a requirement, mismatch raises.
+    """
+    from runtime_identity import resolve_runtime as _resolve
+    ep = endpoint or trial_server()
+
+    def _reader(url):
+        with urlopen(url.rstrip("/") + "/v1/status", timeout=3) as response:
+            return json.loads(response.read())
+
+    return _resolve(ep, _reader, expected_trunk)
+
+
 def engine_layer(server=None):
     """The layer the resident engine actually captures, from the lease capabilities.
 

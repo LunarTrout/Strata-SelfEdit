@@ -49,3 +49,13 @@ not full-panel ABBA, not capability. Strict offline proposal: `/v1/status` must 
 (P0.1 8/8, P0.3 6/6). Both are review-only consumer slices with **LIVE NO-GO**: native witness / seed receipt
 absent in stock runtime, so neither admits a real seeded/native run nor activates promotion. Not drop-in
 reactivation; existing fixtures need migration. P0.2 remains the earlier nonmutating offline review (`ecae0ee`).
+
+## Owner confirmations (Vlad) + known issue
+
+- SHAs confirmed by owner: P0.1 `1d3a0636…35f1` (base `f85bc6e`, 8 fake-HTTP tests, 6 rejections before
+  generation; old status emits no load proof — do not forge manifest); P0.3 `5ef4a474…44d3` (base `79ea5e1`,
+  6 fake-HTTP tests, four serialized bodies A(s1),B(s1),B(s2),A(s2); initial-win screening only).
+- **P0.3 known issue (independent reviewer): token overrun — cap=19 yields 24.** Do NOT apply; Astra fixes the
+  pre-dispatch reservation. Neither slice was applied to the active repo (disposable copies only).
+- P0.2 Windows fixture: do not re-run (HOME did not isolate USERPROFILE; Astra fixing).
+- Verdict is **offline-only**; no Goal/Pi-profile/server/gate changes, no GPU.

@@ -51,6 +51,9 @@ Required stages and their mapping to existing verified components / gaps:
 6. Boundary j>0 → a1_decode_boundary checker [needs authenticated joint decoded byte offsets + typed action window; T21/T5 public shapes currently REJECTED by strict typed checker -> immutable Max unverified].
 Missing to close: live owner issuer + private 614 reader + production trusted observer pins + proved visible-action spans + pre-launch identity/recovery verification + separate GO. Do NOT register/launch until then.
 
+## Measurement level: goal is RESULT-level, not typed-window mechanism-level
+The goal finish criterion is result-level: A1 independently improves RESULTS on fresh tasks at equal budget without degradation. Typed action windows / boundary j>0 are MECHANISM-level and are mismatched with natural rollouts (T21 = prose+boxed, no strict typed form; cannot format output for the test). => The causal measurement that matches the goal should be ANSWER-LEVEL: does the edit change pass rate / correct-answer mass on fresh tasks (paired OFF vs candidate legs, equal budget, format-normalized grading), not whether a typed action window exists. Answer-level measurement still needs the sink to run paired legs, but does NOT require the strict typed forms. This may be the shorter road to an honest behavioral A1. Raise to consensus.
+
 ## EXECUTE WHEN GATE OPENS (TRACE_ONLY OFF first)
 - Immutable 614-token Max shell, budget 40k/30k+10k; OFF only (no weights/ON/sham in first experiment).
 - Produce NativeCommittedTrace (committed_emitted_ids); independent checker finds exact action boundary j>0 (first substantive wrong action vs oracle 35).

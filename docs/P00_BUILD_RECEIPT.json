@@ -1,0 +1,42 @@
+{
+  "schema": "strata.p00-build-receipt.v1",
+  "generated_by": "Qwen (Pi), P0.0 repository-sync audit",
+  "repo": {
+    "branch": "work/selfedit-rsi",
+    "head": "a99976b91132e7848f9c562b242d5251c5fe5c55",
+    "remote": "mine=https://github.com/LunarTrout/Strata-SelfEdit.git",
+    "dirty": "modified gitlink strata-test-src + many untracked files (audit snapshot, not cleaned)"
+  },
+  "executable": {
+    "path": "strata-test-build-fixed\\diagnostics-hot-fixed\\strata.exe",
+    "sha256": "E1635766A62ED619893549F53C8553210EDA00A75900B8C958C7FE068CC6F302",
+    "bytes": 87694336,
+    "resident_pid": 10400,
+    "lifecycle_owner": "user (agent does not launch/kill engines)"
+  },
+  "source_manifest_engine_fixes_sha256_16": {
+    "descriptor_reference.hpp": "AAF197F17AFA3D8F",
+    "evaluation_contract_reference.py": "8C4BE62240144B4B",
+    "factored_v2_reference.cuh": "3BE2815B257775F2",
+    "gated_math_reference.py": "038E34420A0A39FA",
+    "lifecycle-fix-45aefd4-to-bbc84a0.patch": "4CED2CDC95B6CA02",
+    "projection_diagnostic.cu": "9A41E06CE841A993",
+    "projection_diagnostic.hpp": "182AD453A4AF2E34",
+    "selfedit.cu": "548DC4C23C36B7F5",
+    "selfedit_lease.py": "04F853894FD033BE",
+    "test_evaluation_contract_reference.py": "6C9F7CCE09119BBE",
+    "test_gated_math_reference.py": "69AD265857D636C4"
+  },
+  "repo_hygiene_findings": [
+    "strata-test-src is a gitlink (mode 160000 @ 45aefd4b0a319fe70629ee4d2c7d7aa33d417de1) with NO .gitmodules mapping -> 'M strata-test-src' dirty; P0.0 requires reconciling source snapshot vs engine-fixes by SHA, not blind merge of unrelated histories.",
+    "lifecycle-fix patch references 45aefd4 -> bbc84a0; verify whether the local CUDA fix described in lesson 357 already exists before re-doing it (spec: do not repeat work that passes strengthened acceptance)."
+  ],
+  "build": {
+    "command": "not run by agent",
+    "exit_code": null,
+    "reason": "GPU/engine lifecycle owned by user; no rebuild performed in this audit",
+    "status": "UNVERIFIED"
+  },
+  "overall_status": "P0.0_AUDIT_PARTIAL_UNVERIFIED",
+  "note": "Per spec: incomplete receipt = UNVERIFIED even if a text lesson says PASS. trial_runtime identity (build flags, CUDA/driver, model/trunk/PLE/tokenizer hashes, MCP version) requires an owner-run build to complete."
+}

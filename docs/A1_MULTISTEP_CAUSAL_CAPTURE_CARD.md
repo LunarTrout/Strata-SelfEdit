@@ -41,10 +41,26 @@ Contract: observational donor for direction is SEPARATE from causal A/A→sham�
 
 Alpha remains null/unproven until an author-selected dose is pinned on the same train-only direction with 95% lower margin clearing all other measured upper intervals and the A/A noise upper bound. No fit/sweep/publish before separate P01 admission.
 
-## First admitted experiment runbook (turnkey, after separate P01)
-1. P01 in-process registrar attests one-resident image/profile/birth/startup + true FIFO; native producer exports original prefix up to the designated A1 action (observed final consumed index + all chunk ends, LE-u32[:cut], cut<=8192).
-2. Capture at the chosen NON-L23 site (GDN ssm_out / QSA attn_output, rank<=4): device readback before/after, input fp16, logits, emitted bytes, committed action + mirror artifact — per leg.
-3. verify_legs 6 legs: OFF base -> A/A (aa1, aa2) -> sham (own-row scale-one) -> ON (authored factor) -> OFF rollback; require bitwise A/A/sham/rollback == base; check sham/ON target + mirror preservation.
-4. Observational donor (SEPARATE from causal legs): independently admitted natural correct+incorrect captures of the declared parent in one resident engine -> build_direction (u=normalize(mean(y_bad-y_correct)); y'=y-alpha*u*(u^T y); alpha train-only gated).
-5. make_diagnostic_bundle: prospective exact_answer registration + distinct control that passed the unchanged official scorer on same runtime/parent/params; submit_trial promotion=diagnostic (wait_seconds 0).
-6. FAIL boundaries per card: sham==ON effect / logits-only / regression / unmatched ceiling (8192 vs 4096) / prefix>HOT_CAP / truncation => STOP or INFRA, not an effect.
+## Two-phase runbook (cycle fixed) + go/no-go
+
+Order fix: the ON factor and the official control must exist BEFORE the causal mirror check. Phase A0 proves measurement quality only (NOT A1); A1 prep freezes the edit; only then the matched causal legs run.
+
+### Phase A0 — admission + measurement quality (NOT A1 proof)
+- Needs: separate P01 admission; exact native prefix/position; OFF/A/A legs.
+- GO receipts (first unlock A0): (1) P01 admission receipt attesting one-resident runtime/image/parent/PID-birth + true FIFO; (2) native prefix export receipt (prefix_sha, position=n-1, chunk ends, LE-u32[:cut], cut<=8192); (3) OFF/A/A bitwise-equality receipt establishing the noise floor.
+- NO-GO if any receipt missing/mismatched. A0 pass does NOT prove A1.
+
+### Phase A1 prep — observational direction + frozen edit (separate from causal legs)
+- Needs: natural bad/correct captures with compatible parent/site for the observational direction; independent strict-pass dev control on the SAME runtime; freeze criterion + numeric edit.
+- GO receipts: (1) admitted natural donor pair (NATURAL_CONTRAST_ADMITTED_NOT_CAUSAL, compatible parent/site, distinct request/resident/files); (2) strict-pass control receipt — distinct control PASSED the unchanged official scorer on same runtime/parent/effective params with engine proof; (3) frozen direction u=normalize(mean(y_bad-y_correct)) + alpha (train-only gated, 95% lower margin clears A/A noise upper).
+- NO_DIRECTION until (1); NO_BUNDLE until (2)+(3).
+
+### Phase A1 causal — matched legs (only after prep frozen)
+- verify_legs 6 legs at the SAME cut: OFF base -> A/A -> sham (own-row scale-one, ==OFF bitwise) -> ON (uses the FROZEN factor from prep) -> OFF rollback; real committed action + mirror check.
+- GO: ON changes the row at same pre-action state and commits a corrected action with mirror preserved. FAIL boundaries: sham==ON effect / logits-only / regression / unmatched ceiling (8192 vs 4096) / prefix>HOT_CAP / truncation => STOP or INFRA.
+
+### Status notes
+R02 currently attests only OFF; the engineering L23 single-token proof is NOT admission for the non-L23 A1 case/action. Do not alias v1/v2/A0 identities.
+
+### ONE concrete Owner blocker (single, not a series)
+Separate P01 admission receipt for the exact runtime + native prefix export at the non-L23 A1 site. Everything else (A0 measurement, A1 prep, causal legs) is downstream of this one receipt.

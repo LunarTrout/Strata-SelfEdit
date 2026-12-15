@@ -59,17 +59,18 @@ The goal finish criterion is result-level: A1 independently improves RESULTS on 
 Hypothesis: TRANSFERABLE PREFILL SIGNATURE (not first-failure localization). Donor-only, not full TRACE_ONLY 614.
 - Donor train: >=2 PRESELECTED DISTINCT natural PASS/FAIL pairs under SAME budget+grader. Identical prefill state with different late outcomes is NOT a contrast (must be distinct natural pairs).
 - Anchor: u = normalize(mean(y_PASS - y_FAIL)) at the non-L23 prefill site (per pair; combined across the >=2 pairs). NO sign-per-task (u<->-u leaves y-alpha*u(u^T y) unchanged).
-- Matching: for a new case's prefill activation y at the site, projection p = u^T y; pre-registered threshold separates PASS from FAIL as in donor train.
-- Independent control (pre-registered BEFORE candidate result): positive control (known PASS must match) AND negative control (known FAIL / neutral must not match). Both checked in advance.
+- Matching: for a new case's prefill activation y at the site, projection p = u^T y. The THRESHOLD RULE IS FIXED (pre-registered) BEFORE the independent controls run; the controls only VERIFY separation, they do NOT choose or tune the threshold.
+- Independent control (fixed AFTER threshold, BEFORE candidate result): positive control (known PASS must match) AND negative control (known FAIL / neutral must not match). Both checked in advance.
+- One OFF row is an ENGINEERING CHECK only (capture mechanics / request-site binding), NOT a donor panel; the donor panel requires >=2 distinct natural PASS/FAIL pairs under same budget+grader.
 - Falsification: if anchor does not separate the donor pairs, or either control fails, hypothesis rejected -> back to NO_ELIGIBLE_EDIT.
 - Stock D2H mode is NOT proof (loose row/no request binding, SHA host IDs, digest logits not activation, can force-write OFF). Astra minimal source patch: one preselected non-L23 prefill row, exact consumed bytes + site/position/chunk, checked cold reset + actual device already-OFF, private clean terminal; no new cap/P01/614, no launch. Capability later separately on fresh Max with guard.
 
 ## Minimal capture spec to derive u/alpha (bridges NO_ELIGIBLE_EDIT -> eligible edit once end-to-end path delivers captures)
 - Site: mid-depth non-L23 GDN `ssm_out` (confirm by capture); projection input->output widths per verified metadata.
 - Data needed: (bad, correct) activation pairs at that site for a TRAIN-set case with known oracle — vectors y_bad, y_correct (not answers; internal activations).
-- Derive: u = normalize(mean(y_bad - y_correct)) over >=2 contrast pairs (stabilize direction); alpha swept over a small grid on the SAME train set, pick best pass-rate; sign per task.
+- Derive: u = normalize(mean(y_bad - y_correct)) over >=2 contrast pairs (stabilize direction); alpha swept over a small grid on the SAME train set, pick best pass-rate. NO sign-per-task: u<->-u leaves y-alpha*u(u^T y) unchanged, so sign is irrelevant.
 - Falsification: if captured u gives no pass-rate gain on fresh blind panel (or regresses OFF-pass cases), edit rejected -> back to NO_ELIGIBLE_EDIT.
-- This is the minimal readback that would turn NO_ELIGIBLE_EDIT into an eligible edit; it requires the TRACE_ONLY sink / end-to-end path (captures). Do NOT launch/register until delivered.
+- This is the minimal readback that would turn NO_ELIGIBLE_EDIT into an eligible edit; it requires the REGISTERED capture mechanism (Astra donor patch captures x+y during runs), NOT the TRACE_ONLY 614 path. Do NOT launch/register until delivered.
 
 ## Behavior-first positive-result criterion (authorial — operationalizes goal finish for Astra Verify proof)
 A1 independently improves results on fresh tasks at equal budget without degradation :=
@@ -82,7 +83,7 @@ This is offline prep only; do NOT launch/register/change until Astra Verify (sho
 ## A0 first-edit hypothesis (authorial — Qwen authors hypotheses/numbers; hypothesis-level, exact direction pending captures)
 - Site: mid-depth non-L23 GDN `ssm_out` preferred (site-selection hypothesis 832347c); QSA `attn_output` alternative; confirm by capture.
 - Method: projection edit y' = y − α·u(uᵀy), u = normalize(mean(y_bad − y_correct)) from contrast pairs at that site (within-site deviation vs matched benign controls, no raw-L2 ranking).
-- Alpha: swept on TRAIN set (not test); sign per task.
+- Alpha: swept on TRAIN set (not test); NO sign-per-task (u<->-u invariant).
 - Result-level effect measured via STANDARD paired trials: PRIMARY = pass-rate on fresh BLIND paired OFF vs frozen authorial edit, immutable official grader, equal actual Max (NOT correct-answer mass / format proxy, per Vlad). Separable from the TRACE_ONLY sink. Behavior-first offline prep; mechanism (TRACE_ONLY/typed j) separate and local-only.
 - Exact direction vector pending captures (need sink/engine); this hypothesis is site+method level until then. A0 proposes; comparison-passing A1 gets blind test + right to propose A2.
 

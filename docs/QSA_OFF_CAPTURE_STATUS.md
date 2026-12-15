@@ -13,3 +13,6 @@ README: "The old local b7e73f6e output is not reusable evidence: adb7d837 was re
 
 ## Before any approved run
 Connect disabled take_registered_owner_plan() to owner-private one-use acquisition + private sink; bind native process/start/boot/trunk + exact GEN/run identities; build/link matched image; test one short isolated cold request; verify/retain row receipt. Owner approval required; not done here.
+
+## Tool status (pack_verified.py witness)
+`compile_verified_unregistered_not_live`, `prior_probe_eligible=False`. Source SHA pins: generate.cpp `af696035…`, projection_diagnostic.cu `d99e32b2…`, prefill.cpp `be3e8734…`, layer.cpp untouched `2004304a…`. Requires donor GDN prefill seed (StrataDonorGdnPrefill_staging) for the GEN lifecycle diff + owner plan connection for live. Confirms: compile-ready, not live; live needs owner approval + native-provenance prefix.

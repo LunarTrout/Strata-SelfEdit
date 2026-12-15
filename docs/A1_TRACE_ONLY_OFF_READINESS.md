@@ -9,6 +9,11 @@ Single view of what is VERIFIED vs what is PENDING, so execution is immediate wh
 - Contract enforced: kInput=614, kPromptSha=32447225… (ids shape), budget 40k/30k/10k (exact_limits), static_assert kPromptMax==512 (P01 cap UNCHANGED), preview body sha 4f5f5670 EXPLICITLY REJECTED as exact_body_sha (Vlad fix), default deny (take_registered_scope nullptr).
 - Pins: native calibration Hyperbaton 2143 a3544402… (calibration only); multistep 614 rendered_ids_sha 32447225…, prompt_sha 7719b057…; exact_body_sha/settings_sha to be confirmed independently for the 40k/30k+10k shell.
 
+## REJECTED variant + verification criterion for Astra's fix
+- exact614 SHA `4869c779` is REJECTED (blocking independent review): observe_committed_t requires total_now==kTotal(40000), but required hold 30000:close sets cap_now()=30000; first observe_committed_t before close processing rejects any non-empty trace. Do NOT use/test/register this variant duplicatingly.
+- Astra Repo fixing attestation 30k→40k by ACTUAL committed close (no model-budget change) + dynamic test.
+- Verification criterion when fixed variant arrives: observe_committed_t/terminal must accept total_now == actual committed close (30000 at hold), not hardcoded 40000; dynamic test must yield a NON-EMPTY trace that passes attestation (begin→reset→pretail_read→first_committed_tail→observe_committed_t→terminal→publish_private_after_drain) with OFF-only proof; admission + live provider only on the NEW SHA, not 4869c779.
+
 ## PENDING (external gate — blocks everything)
 1. Owner-only provider registration (wire take_registered_scope to a real admitted producer for 614).
 2. Registered closed sink providing clean FIFO release + private durable bytes before broker terminal.

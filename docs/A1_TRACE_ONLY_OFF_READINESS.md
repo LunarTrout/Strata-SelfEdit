@@ -59,7 +59,7 @@ The goal finish criterion is result-level: A1 independently improves RESULTS on 
 - Site: mid-depth non-L23 GDN `ssm_out` preferred (site-selection hypothesis 832347c); QSA `attn_output` alternative; confirm by capture.
 - Method: projection edit y' = y − α·u(uᵀy), u = normalize(mean(y_bad − y_correct)) from contrast pairs at that site (within-site deviation vs matched benign controls, no raw-L2 ranking).
 - Alpha: swept on TRAIN set (not test); sign per task.
-- Result-level effect measured via STANDARD paired trials (pass rate / correct-answer mass on fresh tasks, equal budget, format-normalized grading) — separable from the TRACE_ONLY sink.
+- Result-level effect measured via STANDARD paired trials: PRIMARY = pass-rate on fresh BLIND paired OFF vs frozen authorial edit, immutable official grader, equal actual Max (NOT correct-answer mass / format proxy, per Vlad). Separable from the TRACE_ONLY sink. Behavior-first offline prep; mechanism (TRACE_ONLY/typed j) separate and local-only.
 - Exact direction vector pending captures (need sink/engine); this hypothesis is site+method level until then. A0 proposes; comparison-passing A1 gets blind test + right to propose A2.
 
 ## EXECUTE WHEN GATE OPENS (TRACE_ONLY OFF first)

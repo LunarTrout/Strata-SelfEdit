@@ -20,5 +20,7 @@ Purpose: A1 acceptance = independent improvement on FRESH held-out tasks at equa
 
 Candidate status (offline check): `bbeh23b/word_sorting-1` determinable in principle (20 words, unique alphabetical sort exists); first-mistake verification (oracle=2, Thought 2) needs full thought-sim -> consensus; family seen in bbeh-hard => fallback not primary. `bbeh23b/object_counting-1` = subset-sum (musical instruments + fruits, oracle=1535) needing categorization of ~100 items -> consensus.
 
+UNSEEN-family inventory (freshness): bbeh-hard editor-seen families = {word_sorting, time_arithmetic, web_of_lies, boolean_expressions} (7 cases). NOTE web_of_lies family is editor-SEEN (held-out instances only) => prefer fully-unseen families. UNSEEN held-out families (19): boardgame_qa, buggy_tables, causal_understanding, disambiguation_qa, dyck_languages, geometric_shapes, hyperbaton, linguini, movie_recommendation, multistep_arithmetic, nycc, object_counting, object_properties, sarc_triples, shuffled_objects, spatial_reasoning, sportqa, temporal_sequence, zebra_puzzles. Offline-verifiable unseen: dyck_languages (VERIFIED -0 target=11, -1 thought=16); object_counting (complex subset-sum -> consensus); multistep_arithmetic/temporal_sequence need enumeration -> consensus. Panel must draw >=6 primary across >=2 UNSEEN families.
+
 ## Status
 Spec prepared offline. Actual run requires owner GPU grant / live BW1 native receipts (a1_l23_check validates native receipts via behavior_receipt_gate). This panel is the ready target for the A1 comparison once direction/alpha exist.

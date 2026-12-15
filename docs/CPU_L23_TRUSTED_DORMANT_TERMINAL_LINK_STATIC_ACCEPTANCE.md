@@ -21,6 +21,10 @@ untouched.
   and "not production/donor/A1".
 - `ninja-build.log` tail: `[149/149] Linking CXX executable out\strata.exe` — confirms the [149/149] link, exit 0.
 - Build is isolated cb484 local research-only, SM70 (V100), PE32+ AMD64, 87822336 B.
+- `local_wol0.py` (static read, not run) is scope-aligned: `EXPECTED_GEN=caff0ac9…` matches BUILD_IDENTITY
+  `sha256_gen`; `ids=struct.unpack("<352I")` → 352 IDs; `GEN 500 top_k=20`; `collect_native` requires `code==0`
+  and `eof is True` (clean DRAIN/EOF/code0); `Scope(...352,1,...4096,2048)` → row352→emitted ordinal1, width 2048
+  (L23); dual OFF gates rechecked before READY; no legacy A0 GEN provided to the child.
 
 ## First scope (per owner)
 

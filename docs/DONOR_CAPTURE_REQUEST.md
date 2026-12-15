@@ -21,9 +21,15 @@ Not runnable; no launch/register. Single PASS-FAIL contract per Vlad.
 ## Open question: scale/budget transfer
 Donor capture envelope is diagnostic (kDiagnosticMax=8192); edit evaluation is Max
 (40k/30k/10k). The "transferable prefill signature" hypothesis assumes the site
-signature captured at diagnostic scale transfers to Max-scale behavior. This must be
-verified (capture at both scales, or confirm signature stability) before treating the
-donor u as valid for the Max-budget edit. If it does not transfer -> reject -> NO_ELIGIBLE_EDIT.
+signature captured at diagnostic scale transfers to Max-scale behavior.
+ANALYSIS (hypothesis, verify empirically): a PREFILL activation at position p is
+determined by tokens 0..p; max_tokens is a generation (decode) budget and does not
+change the prefill forward pass. So prefill activations are budget-INDEPENDENT, and a
+diagnostic-scale capture should transfer to Max for the PREFILL signature. The budget
+matters only for selecting PASS/FAIL OUTCOMES (decode), not for the prefill activation.
+=> If confirmed, the scale-transfer risk is limited to outcome selection (same budget+grader
+for the pair), not the activation capture. Verify by capturing the same prompt/position at
+both envelopes once runs are allowed. If prefill activations DO differ by scale -> reject -> NO_ELIGIBLE_EDIT.
 
 ## Derivation once captures arrive
 u = normalize(mean(y_PASS) - mean(y_FAIL)) over >=2 distinct pairs (tools/derive_donor_u.py);

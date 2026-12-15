@@ -21,3 +21,6 @@ The native prefix token IDs for this trace are NOT present in any saved artifact
 
 ## Note on 5cd02fc7
 Per Vlad: its identical final Sherrie=yes is NOT proof of the same first cause — its first error is at the Kandi step (Orin=Melinda equality), not Sherrie. This card targets only 2d90f4c7's Sherrie-step error.
+
+## Candidate native prefix artifact (provenance unconfirmed)
+`t-wol1.tokens` (SelfEditMCP root, 3290B) holds native-looking comma-separated IDs (incl 9405=yes). BUT provenance is unconfirmed (no references in trials/manifests/harness) and it is not tied to trace 2d90f4c7's exact consumed uint32-LE IDs. => NOT usable as the capture prefix without a native-provenance confirmation; the missing-artifact conclusion stands (no local-tokenizer substitution).

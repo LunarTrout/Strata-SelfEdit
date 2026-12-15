@@ -40,3 +40,8 @@ oracle-consistent triple **without** touching prefill or the ordinary spec.
 Template only — offline/read-only. No GPU, no EXE, no Goal/server/keys touched. The frozen edit is authored **only
 after** the honest OFF returns real capture data; until then all numeric fields remain TBD by design. Astras own
 the capture-enabled cb484 image + linked EXE + scoped owner admission; `a9de2997` disabled build is not run.
+
+Implementability confirmed: the method maps onto existing repo tooling — `tools/derive_donor_u.py`
+(SHA `AACD4964BB571714…`), `tools/select_relative_alpha.py` (`F5A052BAEC95ABEE…`),
+`tools/assemble_factored_intent.py` (`82225B02004DF66A…`). No new tool is required to author the edit once the
+OFF capture supplies the donor contrast.

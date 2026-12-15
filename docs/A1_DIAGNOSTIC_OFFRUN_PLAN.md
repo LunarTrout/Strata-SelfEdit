@@ -6,20 +6,24 @@ Status: **PLANNED ONLY**. Gated on separate admission + runnable capture (both a
 - Stimulus: original dev `multistep_arithmetic-0` = **614 native IDs** pre-generation (SHA `3244722547c0a9689f6cfdf42c4105025e60124898db1f4d973de3557b9dfd48`; render path confirmed offline via stock `Service.render_prompt/encode_prompt(store=False)`, calibrated to native Hyperbaton 2143 parity).
 - This exceeds the current 512 native cap (+102) → it is NOT a live-run target under current caps; it is the priority stimulus for a SEPARATE diagnostic OFF-run project with its own admission.
 
-## Planned protocol (when separate admission + runnable capture exist)
-- **Late cut**: intervention applied at a LATE prefill position (near the end of the 614-token input, before first emitted token), not early — to test whether a late-site edit changes the first substantive action.
-- **Exact oracle**: the known correct final answer for multistep_arithmetic-0 (oracle value 35 from stable-fail-three / a1_oracle 7 for the sub-question); grading exact, format-normalized, no meta/format credit.
-- **Immutable original Max**: fixed single-turn Max shell, unchanged settings/budget; no limit changes.
-- Arms: OFF / A / A (reproducibility) + matched sham + ON + rollback, paired within one run; mirror check on a distinct unchanged PASS control.
-- Site: non-L23 GDN `ssm_out` preferred (authorial hypothesis), confirmed by capture; within-site deviation vs matched benign controls (no raw-L2 ranking).
+## Blocking correction (Vlad, supersedes 474a1cc protocol)
+- "Late prefill cut before first emitted token" is **NOT** the A1 cut. The substantive error is **inside generation (decode)**, not prefill.
+- Site is NOT chosen in advance; control is NOT ready. Astra Repo decides the real capture path; Astra Research independently checks a shorter road to an honest behavioral A1.
+
+## Corrected protocol — TRACE_ONLY OFF FIRST (no ON/sham/weights)
+1. **TRACE_ONLY OFF**: immutable original 614-token Max shell; record the actually committed native IDs/chunks; an INDEPENDENT checker finds the exact action boundary j>0 (first substantive wrong action inside generation). NO ON, NO sham, NO weights in this first experiment.
+2. Outcomes: if OFF does NOT reproduce the substantive error → **NO_TARGET** for this run; if there is no request/commit/binding or no exact boundary → **INFRA**.
+3. Only AFTER a reproduced boundary: separate activation measurement in the needed decode window, or proven exact replay; THEN ON/sham/rollback as paired arms with mirror check on a distinct unchanged PASS control.
+- Exact oracle: registered answer 35 (manifest); grading exact, format-normalized, no meta/format credit.
 
 ## Gates (must be satisfied before any run)
 1. Separate admission granted (owner GO for this diagnostic project).
-2. Runnable capture available (registered seam, not stub).
-3. No registration / no limit change / no execution until both above.
+2. Runnable capture available (Astra Repo real capture path; registered seam, not stub).
+3. Do NOT call this plan runnable; do NOT request launch; no registration / no limit change / no execution until the above + Astra results.
 
 ## Current state
-- Separate admission: ABSENT. Runnable capture: ABSENT. → NO run. Stop one-WAIT summaries per Vlad while these are absent.
+- Blocking correction applied: error is in decode; first experiment is TRACE_ONLY OFF to find exact boundary j>0; site/control not chosen in advance.
+- Separate admission: ABSENT. Runnable capture: ABSENT (Astra Repo to decide real path). Astra Research checking shorter road to honest behavioral A1. → NO run, NO launch request. Stop one-WAIT summaries per Vlad while these are absent.
 - word_sorting-1 EXCLUDED (independent check); COMMIT/ABORT = P01 check, not A1; do not re-dig the archive.
 
 Goal preserved. Only Pi/project. No Goal/server/GPU/limits change.

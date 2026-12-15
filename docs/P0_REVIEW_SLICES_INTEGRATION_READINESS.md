@@ -51,3 +51,8 @@ Fixture-gap detail: the P0.3 test's fake `/v1/status` emits only `model_manifest
 `geometry`, `adapter_slots`. So reconciliation option A is a meaningful fixture expansion (not a one-liner);
 option B (scope the gate for screening tests) changes measurement semantics and needs owner sign-off. Either way
 the merge must be deliberate, not blind.
+
+Production vs test distinction: in production the native producer supplies the full loaded-model manifest, so
+P0.1's gate is satisfied and the two slices are compatible; the 6 test errors are a **fixture gap** (P0.3's
+stand-in `/v1/status` predates P0.1's stricter gate), not a production design conflict. So reconciliation option A
+(fixture expansion) is the test-side fix; production behaviour is unaffected by the incompatibility.

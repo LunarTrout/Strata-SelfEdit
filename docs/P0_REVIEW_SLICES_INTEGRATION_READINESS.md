@@ -44,3 +44,10 @@ loaded-model manifest (it was authored against the pre-P0.1 base). So `evaluate`
 the P0.3 fixture must provide the native loaded-model manifest, or the identity gate must be scoped so ABBA
 screening tests are not blocked by it. This is a concrete authorial/consensus decision for when the slices are
 merged; recorded here so the merge is not attempted blind.
+
+Fixture-gap detail: the P0.3 test's fake `/v1/status` emits only `model_manifest.trunk_sha256`, while P0.1's
+`require_native_status` demands `loaded=true`, matching `model`, `schema=strata.native.loaded-model.v1`, five
+64-hex SHA fields (trunk/ple/tokenizer/executable/boot), matching `trial_runtime`, plus `trunk_path`,
+`geometry`, `adapter_slots`. So reconciliation option A is a meaningful fixture expansion (not a one-liner);
+option B (scope the gate for screening tests) changes measurement semantics and needs owner sign-off. Either way
+the merge must be deliberate, not blind.

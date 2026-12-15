@@ -24,6 +24,19 @@ class DeterministicSeedsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ds.derive_seed("m", "t", -1)
 
+    def test_sampling_seeds_within_valid_range(self):
+        for rep in range(5):
+            s1, s2 = ds.abba_sampling_seeds("m", "t", rep)
+            self.assertGreaterEqual(s1, 1); self.assertLessEqual(s1, 2**31 - 1)
+            self.assertGreaterEqual(s2, 1); self.assertLessEqual(s2, 2**31 - 1)
+            self.assertNotEqual(s1, s2)
+
+    def test_sampling_seed_stable_and_distinct_per_order(self):
+        a = ds.abba_sampling_seeds("m", "t", 2)
+        b = ds.abba_sampling_seeds("m", "t", 2)
+        self.assertEqual(a, b)
+        self.assertNotEqual(a[0], ds.abba_sampling_seeds("m", "t", 3)[0])
+
     def test_supports_seed_explicit(self):
         self.assertFalse(ds.supports_seed({}))
         self.assertFalse(ds.supports_seed({"sampling": {}}))

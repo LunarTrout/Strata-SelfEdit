@@ -30,6 +30,24 @@ def abba_seeds(manifest_sha: str, task_id: str, replicate: int) -> tuple[int, in
     return s1, s2
 
 
+_SEED_MAX = 2**31 - 1  # trials_runner validates seed in [1, 2^31-1]
+
+
+def derive_sampling_seed(manifest_sha: str, task_id: str, replicate: int) -> int:
+    """Deterministic seed within trials_runner's valid sampling range [1, 2^31-1]."""
+    seed = derive_seed(manifest_sha, task_id, replicate) % _SEED_MAX
+    return seed if seed >= 1 else seed + 1
+
+
+def abba_sampling_seeds(manifest_sha: str, task_id: str, replicate: int) -> tuple[int, int]:
+    """(s1, s2) for A/B and B/A leg orders, both within the valid sampling range."""
+    s1 = derive_sampling_seed(manifest_sha, task_id, replicate * 2)
+    s2 = derive_sampling_seed(manifest_sha, task_id, replicate * 2 + 1)
+    if s1 == s2:
+        raise AssertionError("ABBA sampling seeds collided")
+    return s1, s2
+
+
 def supports_seed(engine_status: dict) -> bool:
     """Explicit unsupported when the engine cannot accept a seed field; never assume seeded."""
     sampling = engine_status.get("sampling") if isinstance(engine_status, dict) else None

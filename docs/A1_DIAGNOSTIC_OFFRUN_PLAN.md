@@ -43,6 +43,12 @@ The live trusted producer + registered sink must satisfy exactly what trace_only
 - NativeTerminal completeness: legs==1, recovery=False, hold=False, cancelled=False, consumer_stopped_early=False, device_off=True, native_epoch==armed epoch — else NATIVE_TERMINAL_SIDECAR_MISMATCH.
 - Never production until registered — `test_never_production` (bind_production must be wired to a real admitted producer for 614).
 
+## Required pins (producer must reproduce exactly; confirmed across two artifacts)
+- Native calibration parity (Hyperbaton): count=2143, native_ids_sha=`a3544402961b58e2300524d40237f688f7005978abb63141ba6fb49654b87cea`.
+- Multistep stimulus render: count=614, rendered_ids_sha=`3244722547c0a9689f6cfdf42c4105025e60124898db1f4d973de3557b9dfd48`, prompt_sha=`7719b0570a0df0ae24dc80605bb36ef8b9bb705b0d76f0259e089bf6ef5643bf`, preview_body_canonical_sha=`4f5f5670c3d946d0edd4a61cea2a7b7c9d477069afb6af3ce7fe7b9fff906902`.
+- Render budget field parity: ids identical across 8192/8192, 40000/30000, 40000/40000 (byte-for-byte) = render stability, NOT runtime attestation; effective_caps_attested=false, eligible=false.
+- Producer Scope must bind request/nonce/exact_body_sha/prompt_sha/settings_sha/deadline_ns/vocab to these; Origin to the real retained child (pid/birth/runtime/image). Any mismatch → Rejected.
+
 ## Gates (must be satisfied before any run)
 1. Separate admission granted (owner GO for this diagnostic project).
 2. Runnable capture available (Astra Repo real capture path; registered seam, not stub).

@@ -50,7 +50,8 @@ class AbbaPairSeedRecording(unittest.TestCase):
             "adapter": "cand", "budget": {"max_total_tokens": 1000}, "max_seconds": 0,
             "cases": [{"case": "c0", "driver": {"id": "prompt"}, "input": {"prompt": "hi"},
                        "graders": [{"id": "exact_answer"}], "oracle": {"answer": "42"},
-                       "max_tokens": 64, "reasoning_effort": "off", "reasoning_budget_tokens": 0}],
+                       "max_tokens": 64, "reasoning_effort": "off", "reasoning_budget_tokens": 0,
+                       "fresh_replay": True}],
         }
         tr.evaluate(packet)
         # base leg + candidate leg of the one pair; both must carry the SAME seed

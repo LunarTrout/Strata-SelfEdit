@@ -59,3 +59,15 @@ Specification only — offline/read-only. No EXE/GPU launched, no Goal/server/ho
 linked capture-enabled EXE + scoped owner admission + committed token→L23 x/y→clean terminal/release/ACK link;
 `a9de2997` disabled build is not run. After an honest OFF: comparable PASS/FAIL → one frozen weight-space edit →
 DEV A/B → independent fresh panel → A1→A2 only on win.
+
+## Grading + comparison protocol (authorial, pre-defined for the post-OFF step)
+
+- **PASS criterion (web_of_lies-0):** the final answer normalizes to exactly `no, no, no` — case-insensitive,
+  whitespace/comma-normalized, three tokens in order (botanical garden, airport, observatory). Any deviation =
+  FAIL. Oracle is unique, so no partial credit.
+- **Comparison for the frozen edit:** OFF baseline triple vs edited triple on the *same* request at *equal*
+  budget (`max_tokens=500`, `reasoning_effort=max`, same renderer SHA). The edit improves iff it flips this
+  case FAIL→PASS **and** does not regress the protected guard cases at equal budget. One frozen edit, one
+  hypothesis, numbers chosen by Qwen after the honest OFF is observed — not before.
+- **No format/service mining:** a pass that only changes answer formatting without matching the oracle triple is
+  FAIL; grading is semantic (oracle match), not structural.

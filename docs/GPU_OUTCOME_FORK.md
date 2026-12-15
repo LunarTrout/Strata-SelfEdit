@@ -14,11 +14,18 @@ authorial protocol. It is NOT upgraded to A1.
 
 ## P1 fork (infrastructure receipt test)
 
+Boundary correction (Vlad): P1 ENGINEERING PASS needs only exact GPU readback + OFF rollback =>
+P1_CONTROL_PASS_NOT_A1, achievable WITHOUT absolute position/sham. Position + matched sham are a SEPARATE
+barrier for the causal protocol, not required for the engineering pass.
+
 | GPU outcome | evidence required | decision |
 |---|---|---|
-| A: OFF/ON/OFF executes, fp32 row changed at position 126, rollback==base bitwise, sham==OFF | per-request native receipts + position-bound witness + matched sham | infra PASS; proceed to separate authorial OFF/sham/ON/OFF with position-bound evidence (not A1) |
-| B: fp32 row changed but position not certified, or sham != OFF | witness lacks absolute position, or sham effect == ON | INFRA_CAPTURE_BLOCKED; do NOT upgrade engineering witness; keep separate authorial protocol; no A1 claim |
+| A (engineering): exact GPU readback of applied edit + OFF rollback==base bitwise | per-request native receipts (readback + rollback) | P1_CONTROL_PASS_NOT_A1; engineering infra proven |
+| Causal-protocol barrier (separate): position 126 activation certified + matched sham==OFF | position-bound witness + matched sham | only then authorial OFF/sham/ON/OFF causal protocol; absence => causal barrier open, NOT an engineering failure |
 | C: rollback != base bitwise | rollback leg diverges from base | discard control (infra failure); re-freeze before any retry |
+
+Length boundary: 512 is the INITIAL prompt ceiling, not the full native replay prefix (includes generated
+native IDs up to the set break). Compute length by real trace; INFRA-by-length NOT yet excluded.
 
 Old runtime 4c932ecb is author provenance, never candidate admission. Only three native receipts certify
 later transport. f5758567... is a negative example for another trunk; do not relabel/copy its receipts.

@@ -20,6 +20,15 @@ Single view of what is VERIFIED vs what is PENDING, so execution is immediate wh
 3. Separate owner GO.
 Until all three: do NOT launch/register/change Goal/server/limits/GPU; not asking GO now (per Vlad).
 
+## Boundary-finding method (j>0) — core causal step, ready for post-trace analysis
+Once TRACE_ONLY OFF yields NativeCommittedTrace.committed_emitted_ids:
+1. Detokenize committed_emitted_ids → generated reasoning text (decode output).
+2. Reference: correct A, B, C values and final oracle 35 (registered). Need correct intermediates to align against.
+3. Align the model's step-by-step custom-operator computation to the reference; the FIRST step where the model's computed value diverges from correct = j>0 (first substantive wrong action).
+4. Reproducibility: OFF must repeat this divergence across runs (same first-wrong-action locus) for it to be a stable causal target; varied divergence → not a clean single-mode target.
+5. Only a proven j>0 + repeated OFF error justifies late capture → authorial frozen edit + strict PASS control + blind comparison.
+(Note: reference intermediates require a correct evaluator of the nested custom operators; parsing ambiguity in shorthand operator strings is a known risk — resolve before claiming a boundary.)
+
 ## EXECUTE WHEN GATE OPENS (TRACE_ONLY OFF first)
 - Immutable 614-token Max shell, budget 40k/30k+10k; OFF only (no weights/ON/sham in first experiment).
 - Produce NativeCommittedTrace (committed_emitted_ids); independent checker finds exact action boundary j>0 (first substantive wrong action vs oracle 35).

@@ -24,3 +24,7 @@ H: In web_of_lies multi-hop chains the first verifiable reasoning failure is non
 - 6f21cbd7: Sherrie wrong (yes) via count error.
 - 731ae248: premature unknown (Mandy undetermined path).
 => Equality-collapse is NOT a universal deterministic bug; cardinality propagation is VARIABLE across runs (some collapse correctly, failures are heterogeneous: count error / wrong Leda / premature unknown). REFINED hypothesis: the failure mode is unreliable multi-hop propagation (run-dependent), not a single equality-collapse error. This weakens attributing any one trace's error to a fixed mechanism and reinforces: without exact token IDs + admitted capture, do not author a dose/edit against held-out.
+
+## Reliability quantification (12 bbeh-hard wol1 runs vs oracle no,yes,no)
+CORRECT=3 (25%): 032d80cd, 32df6473, 442c4129. WRONG=6: 49d4c682(no,yes,yes), 6f21cbd7(yes,yes,no), 2f893357(no,no,yes), 3aaca692(yes,no,yes), 85e05d4c(no,no,yes), 9225976e(no,yes,yes). UNKNOWN=3: 731ae248(unknown x3), 0e605546(unknown,unknown,no), 3a1dbbdc(no,yes,unknown).
+=> Oracle answer achieved in only 25% of runs; failures heterogeneous (wrong tuples + premature unknown). Quantitatively confirms unreliable propagation, not a single deterministic bug. wol1 is a genuinely hard, high-variance case.

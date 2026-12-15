@@ -39,6 +39,8 @@ The live trusted producer + registered sink must satisfy exactly what trace_only
 - Exactly one receipt, no raw tokens published — `test_good_fixture_only_one_receipt_and_no_raw`.
 - No hold/recovery/other-off terminal mismatch — `test_no_hold_recovery_or_other_off_terminal_mismatch`.
 - Nonce/request/budget/body binding exact — `test_nonce_request_budget_and_body_binding`.
+- AdmitEvidence completeness (arm phase): exclusive_same_child=True, device_off=True, synchronized_reset=True, native_epoch>=1, caps==(40000,30000,10000) — else UNBOUND_OFF_RESET_OR_EFFECTIVE_SCOPE.
+- NativeTerminal completeness: legs==1, recovery=False, hold=False, cancelled=False, consumer_stopped_early=False, device_off=True, native_epoch==armed epoch — else NATIVE_TERMINAL_SIDECAR_MISMATCH.
 - Never production until registered — `test_never_production` (bind_production must be wired to a real admitted producer for 614).
 
 ## Gates (must be satisfied before any run)

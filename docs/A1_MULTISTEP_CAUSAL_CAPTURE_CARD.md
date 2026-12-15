@@ -62,5 +62,8 @@ Order fix: the ON factor and the official control must exist BEFORE the causal m
 ### Status notes
 R02 currently attests only OFF; the engineering L23 single-token proof is NOT admission for the non-L23 A1 case/action. Do not alias v1/v2/A0 identities.
 
+### Site selection hypothesis (authorial; confirm by capture, not assumed)
+A1 failure = under-decomposition of a compound operator token in a step-wise arithmetic fold carried through the reasoning chain. Candidate locus: a mid-depth NON-L23 GDN `ssm_out` output projection (stateful sequential accumulation is the likely carrier of step-wise fold), rank<=4; alternative QSA `attn_output` if capture shows attention-side divergence. Exact layer + cut confirmed only by the A0 native capture + donor; do not alias L23 or v1/v2 identities.
+
 ### ONE concrete Owner blocker (single, not a series)
 Separate P01 admission receipt for the exact runtime + native prefix export at the non-L23 A1 site. Everything else (A0 measurement, A1 prep, causal legs) is downstream of this one receipt.

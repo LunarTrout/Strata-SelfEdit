@@ -42,6 +42,13 @@ class AbbaSeedWiringTests(unittest.TestCase):
         self.assertNotIn("seed", params["sampling"]) or self.assertEqual(
             params["sampling"].get("seed"), tr.TRIAL_SAMPLING.get("seed"))
 
+    def test_seed_differentiates_case_ids(self):
+        # multi-pair ABBA distinctness: different case ids -> different pair seeds
+        packet = {"manifest_sha": "sha-live", "sampling": {}}
+        s0 = tr.effective_params(self._case(cid="c0"), packet)["sampling"]["seed"]
+        s1 = tr.effective_params(self._case(cid="c1"), packet)["sampling"]["seed"]
+        self.assertNotEqual(s0, s1)
+
     def test_seed_stable_across_calls(self):
         packet = {"manifest_sha": "sha-live", "sampling": {}}
         a = tr.effective_params(self._case(), packet)["sampling"]["seed"]

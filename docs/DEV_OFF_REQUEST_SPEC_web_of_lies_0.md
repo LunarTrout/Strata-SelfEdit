@@ -45,6 +45,25 @@ are the actual renderer.)
   tight — truncation of reasoning/answer is plausible, which per owner is **truncated/INFRA**, not a logical FAIL.
   Astras should anticipate this; the cap stays 500 (bench value, not cut).
 
+### Cross-case token budget (measured, informs the DEV-smoke choice)
+
+| case | prompt_tok | cap | remaining (reasoning+answer) |
+|---|---|---|---|
+| word_sorting-0 | 1604 | 700 | **-904 (infeasible: prompt alone exceeds cap)** |
+| word_sorting-1 | 114 | 900 | 786 |
+| time_arithmetic-0 | 507 | 1000 | 493 |
+| time_arithmetic-1 | 329 | 1000 | 671 |
+| web_of_lies-0 | 329 | 500 | 171 (tight under reasoning=max) |
+| web_of_lies-1 | 693 | 1200 | 507 |
+| boolean_expressions-0 | 1144 | 1600 | 456 |
+
+Findings: `word_sorting-0` is fundamentally infeasible at its cap (prompt 1604 > cap 700) — it cannot run without
+immediate truncation/INFRA, so it is ruled out as a DEV smoke. `web_of_lies-0` fits the prompt but leaves only 171
+tokens for reasoning+answer under `reasoning=max` (truncation plausible → INFRA). Higher-headroom alternatives in
+the same/adjacent families: `web_of_lies-1` (507), `time_arithmetic-1` (671), `word_sorting-1` (786). Owner/consensus
+decides: keep `web_of_lies-0` (accept possible INFRA) or switch to a higher-headroom case for a cleaner baseline;
+the cap of the chosen case is not cut either way.
+
 ## Physical row/ordinal criterion (corrected per owner)
 
 - Editable site: **L23** (`engine_layer=23`, width 2048, live_rank 4) — the resident engine's editable layer.

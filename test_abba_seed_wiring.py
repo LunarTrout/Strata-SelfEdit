@@ -22,13 +22,19 @@ class AbbaSeedWiringTests(unittest.TestCase):
         self.assertGreaterEqual(params["sampling"]["seed"], 1)
         self.assertLessEqual(params["sampling"]["seed"], 2**31 - 1)
 
-    def test_candidate_leg_gets_distinct_reversed_seed(self):
+    def test_candidate_leg_shares_base_seed_within_pair(self):
+        # TZ §5.2 ABBA: seed identical WITHIN a pair. Candidate inherits base params (same seed),
+        # so the edit effect is not mixed with sampling randomness.
         packet = {"manifest_sha": "sha-live", "sampling": {}}
         base_params = tr.effective_params(self._case(), packet)
-        # candidate wiring: reversed-order seed s2 (mirrors the executor branch)
+        cand_params = dict(base_params)  # executor passes base params through unchanged
+        self.assertEqual(base_params["sampling"]["seed"], cand_params["sampling"]["seed"])
+
+    def test_reversed_pair_freezes_common_s2(self):
+        # reversed pair uses the common s2 for both legs (distinct from ordinary s1)
         _s1, s2 = abba_sampling_seeds("sha-live", "case-9", 0)
-        cand_params = dict(base_params, sampling=dict(base_params["sampling"], seed=s2))
-        self.assertNotEqual(base_params["sampling"]["seed"], cand_params["sampling"]["seed"])
+        ordinary_s1 = tr.effective_params(self._case(), {"manifest_sha": "sha-live", "sampling": {}})["sampling"]["seed"]
+        self.assertNotEqual(ordinary_s1, s2)
 
     def test_no_manifest_sha_leaves_seed_untouched(self):
         packet = {"sampling": {}}

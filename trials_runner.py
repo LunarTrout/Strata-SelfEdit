@@ -1163,12 +1163,9 @@ def evaluate(packet, work_dir=None, state=None, save=None, on_pair=None):
             remaining_after = len(cases) - len(pairing) - 1
             state.update(stage="candidate", active_case=name)
             save()
-            # P0.3 wiring: candidate leg uses the reversed-order seed s2 (distinct from base s1).
-            if params.get("sampling", {}).get("seed") is not None and packet.get("manifest_sha"):
-                from deterministic_seeds import abba_sampling_seeds
-                _s1, s2 = abba_sampling_seeds(str(packet["manifest_sha"]), str(name),
-                                              int(case.get("replicate") or 0))
-                params = dict(params, sampling=dict(params["sampling"], seed=s2))
+            # P0.3 (TZ §5.2 ABBA): the seed is identical WITHIN a pair — the candidate leg
+            # inherits the base leg's seed (no per-leg substitution), so the edit effect is not
+            # mixed with sampling randomness. Reversed pairs freeze their own common seed.
             cand = run_bound_leg(server, model, case, params, adapter_id, summary)
             summary["candidate_legs"] = summary.get("candidate_legs", 0) + 1
             spent += int((cand.get("usage") or {}).get("total_tokens") or 0)

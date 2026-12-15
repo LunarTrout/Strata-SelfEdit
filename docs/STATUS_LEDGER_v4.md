@@ -567,3 +567,11 @@ Git: outer master pushed `efd781c..fb43a1a..2fbabde` (docs + lifecycle patch fil
 - Leda chain: два явных промаха расходятся на РАЗНЫХ подшагах (49d4c682 — Rashida-eval; 9225976e — Olympia/Sanket-collapse) → Leda диагностика не мишень (по правилу Влада). 3a1dbbdc (unknown) отдельно.
 - Sherrie yes-class: cardinality sum вариативен (1 vs 2) → нет детерминированной мишени.
 - Вывод: единого детерминированного edit-target из wol1 по частоте НЕТ; statement-level only; без точных token IDs + admitted capture дозу/правку против held-out не авторю. Critical path внешний (native-provenance префикс + owner-approved GPU capture → факторы → compile → A/B → рекурсия A1→A2).
+
+## CPU-приёмки (синтетические, онлайн 3954033/4fb76ea/8fa5ad8)
+- v2 (`Strata_CPU_P4_v2_and_OFF_Capture_30e3ae5c`): capture-handoff unittest 7 OK (`same_digest_replay_is_not_natural` → prefill НЕ естественная генерация, CPU-квитанция НЕ разрешает запуск); P4 oracles witness+differential PASS; unittest 13 OK; SHA 7/7.
+- v3 (`Strata_P4_CPU_Oracles_and_Blind_Preflight_v3` 71e9cf3f): unittest 47 OK (arithmetic/object_count/temporal_schedule/panel incl `seen_family_excluded_from_primary` + exposure-never-credit); witness+differential PASS; SHA 15/15. Stricter preselection: seen-семейства исключены из primary.
+- cb484-inert + P4-custody (`60fca6c0`): P4 custody `test_review_redacted_pins` 5 OK (Pi только агрегат, без ответов/голых хешей); inert native seam `test_natural_trace` MSVC /W4 /WX RUN_EXIT=0; inert splice serial-only/default-disabled, НЕ применялся к checkout, MTP/spec не выключены.
+- Exposure correction: dyck/object_count/multistep/temporal candidates = revealed/exposed → dev-only, НЕ blind-primary; blind требует СВЕжих unseen кейсов → консенсус.
+- Недостающие предпосылки: (1) точный cb484 generate.cpp raw source (`af696035…`) для verify_serial_splice (локально отсутствует); (2) закрытый независимый манифест со СВЕжими unseen кейсами (reviewer → агрегат); (3) owner-approved capture (+ native-provenance префикс token IDs) для edit.
+- Вердикт: все CPU-приёмки PASS на синтетике — НЕ panel clearance, НЕ independence proof, НЕ capability result, НЕ A1. Frozen gate не изменён.

@@ -31,3 +31,8 @@ CORRECT=3 (25%): 032d80cd, 32df6473, 442c4129. WRONG=6: 49d4c682(no,yes,yes), 6f
 
 ## Failure-position distribution (which asked value is least reliable, 12 runs)
 Not-correct count per position: Leda(pos3)=7/12, Raymond(pos2)=5/12, Sherrie(pos1)=4/12. => LEDA is the least reliable asked value (its chain Jerry->Rashida/Sanket/Olympia is the weakest propagation path). An edit meant to stabilize propagation must target Leda's chain most; this refines target selection (still statement-level; no L23 attribution without token IDs).
+
+## Yes-instead-of-no class check (Vlad: 5 explicit yes-vs-no)
+- 6f21cbd7 (Sherrie=yes): first divergence at **cardinality summation** — Vina(true)+Mike/Oswin(exactly one) counted as "exactly one"(1) instead of 2 -> Sherrie statement true -> yes. This is the equality-collapse/cardinality pattern.
+- 032d80cd (correct): sums to 2 correctly -> Sherrie no.
+=> Even Sherrie's cardinality sum is VARIABLE across runs (1 vs 2); no deterministic target. Reinforces unreliable propagation; consistent with Vlad: do not choose edit by frequency, Leda diagnostic not target, no single mechanism.

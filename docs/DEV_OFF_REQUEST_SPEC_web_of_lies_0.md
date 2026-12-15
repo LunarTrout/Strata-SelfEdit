@@ -40,12 +40,19 @@ are the actual renderer.)
 - Single OFF run; no ABBA pairing, no broker, no new protections. Budget context (40k total / 30k reasoning +
   10k reserve) is not invoked by this single-case OFF; P01 cap=512 does not apply to this DEV request.
 
-## Physical row/ordinal criterion
+## Physical row/ordinal criterion (corrected per owner)
 
 - Editable site: **L23** (`engine_layer=23`, width 2048, live_rank 4) — the resident engine's editable layer.
-- Relevant ordinals: the answer triple is decoded at positions immediately after the rendered prompt; the
-  criterion is the first answer-token ordinal (prompt-end) through the third token. Oracle `no, no, no` fixes the
-  expected decode; any deviation at these ordinals is the failure signal.
+- With `reasoning_effort=max`, reasoning tokens are emitted **before** the literal answer: prompt-end and the
+  first three outputs are **not** the three answers. Literal answer, punctuation, and reasoning carry different
+  tokens, so the answer triple is not at a fixed prompt-end offset.
+- The oracle is for the **full final triple** (semantic match), not a pre-assigned position.
+- For the first physical capture: pre-fix the **reachable emitted ordinal** per the chosen native contract, and
+  note **separately** whether that ordinal is even answer-bearing.
+- The check does **not** require a pre-known target token: the native run records the actual token/ordinal/
+  prefix/row; the predictor row and the emitted token must **not** be conflated.
+- If `cap=500` truncates reasoning/answer, that is **truncated/INFRA**, not a logical FAIL.
+- Old E163 raw x/y do not give proof of a committed row; do not port guards from them.
 
 ## Expected failure mode
 

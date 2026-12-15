@@ -28,6 +28,8 @@ Once TRACE_ONLY OFF yields NativeCommittedTrace.committed_emitted_ids:
 4. Reproducibility: OFF must repeat this divergence across runs (same first-wrong-action locus) for it to be a stable causal target; varied divergence → not a clean single-mode target.
 5. Only a proven j>0 + repeated OFF error justifies late capture → authorial frozen edit + strict PASS control + blind comparison.
 (Note: reference intermediates require a correct evaluator of the nested custom operators; parsing ambiguity in shorthand operator strings is a known risk — resolve before claiming a boundary.)
+(CORRECTION per Vlad: one detokenize/approx align is INSUFFICIENT to bind visible verifiable action bytes to j. Astra Research is preparing the EXACT binding of visible verifiable action bytes to j in parallel. Use that exact binding, not approx align.)
+(SHA 5a7516d2 r02 patch NOT admitted to live: EOS+STOP ambiguity — stock serial EOS can win against simultaneously raised STOP; final clean does not see stop_req. Astra Repo adding rejection at ambiguous EOS+STOP at native termination; separate owner-check of cancel/closed FIFO/DRAIN/release mandatory. Do NOT register/launch this SHA even if a provider appears.)
 
 ## EXECUTE WHEN GATE OPENS (TRACE_ONLY OFF first)
 - Immutable 614-token Max shell, budget 40k/30k+10k; OFF only (no weights/ON/sham in first experiment).

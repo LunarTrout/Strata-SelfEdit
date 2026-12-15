@@ -51,12 +51,14 @@ def verify_loaded_model_manifest(status: dict, trunk_path: Path) -> dict:
 
 
 def resolve_runtime(endpoint: str, status_reader: Callable[[str], dict],
-                    expected_trunk: Optional[str] = None) -> RuntimeIdentity:
+                    expected_trunk: Optional[str] = None,
+                    expected_trunk_sha256: Optional[str] = None) -> RuntimeIdentity:
     """Resolve one immutable runtime identity from a live /status payload.
 
     status_reader(endpoint) must return the parsed /v1/status dict (injected for offline tests).
     expected_trunk (from STRATA_SELFEDIT_NATIVE) is a requirement: a mismatch raises, it never
-    silently falls back to another healthy machine or bare Qwen.
+    silently falls back to another healthy machine or bare Qwen. Incomplete identity (missing
+    trunk_sha256) and hash mismatch are rejected fail-closed before any dispatch.
     """
     info = status_reader(endpoint)
     if not isinstance(info, dict):
@@ -73,13 +75,18 @@ def resolve_runtime(endpoint: str, status_reader: Callable[[str], dict],
         if path != expected:
             raise ValueError("runtime/trunk mismatch")
     manifest = verify_loaded_model_manifest(info, path)
+    trunk_sha = str(manifest.get("trunk_sha256", ""))
+    if not trunk_sha:
+        raise ValueError("incomplete identity: trunk_sha256 missing")
+    if expected_trunk_sha256 and trunk_sha != expected_trunk_sha256:
+        raise ValueError("runtime/trunk sha256 mismatch")
     geometry = tuple(manifest.get("geometry", ()))
     slots = tuple(manifest.get("adapter_slots", ()))
     return RuntimeIdentity(
         endpoint=endpoint,
         trial_runtime=str(info.get("trial_runtime", "")),
         trunk_path=path,
-        trunk_sha256=str(manifest.get("trunk_sha256", "")),
+        trunk_sha256=trunk_sha,
         ple_sha256=manifest.get("ple_sha256"),
         tokenizer_sha256=manifest.get("tokenizer_sha256"),
         geometry=geometry,

@@ -40,6 +40,31 @@ class ResolveRuntimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ri.resolve_runtime("http://x:8083", lambda _: {"trial_runtime": "rt"})
 
+    def test_incomplete_identity_rejected(self):
+        status = {"trial_runtime": "rt-A", "trunk_path": str(self.trunk),
+                  "model_manifest": {}}  # no trunk_sha256 -> incomplete
+        with self.assertRaises(ValueError):
+            ri.resolve_runtime("http://x:8083", lambda _: status)
+
+    def test_hash_mismatch_rejected(self):
+        status = {"trial_runtime": "rt-A", "trunk_path": str(self.trunk),
+                  "model_manifest": {"trunk_sha256": "sha-A"}}
+        with self.assertRaises(ValueError):
+            ri.resolve_runtime("http://x:8083", lambda _: status, expected_trunk_sha256="sha-X")
+
+    def test_no_dispatch_on_rejected_identity(self):
+        # A downstream dispatch must not run when identity resolution is rejected (fail-closed).
+        dispatched = []
+        status = {"trial_runtime": "rt-A", "trunk_path": str(self.trunk),
+                  "model_manifest": {"trunk_sha256": "sha-A"}}
+        try:
+            ident = ri.resolve_runtime("http://x:8083", lambda _: status,
+                                      expected_trunk_sha256="sha-X")
+            dispatched.append(ident)
+        except ValueError:
+            pass
+        self.assertEqual(dispatched, [])  # nothing dispatched on mismatch
+
     def test_catalog_keyed_by_runtime_and_trunk_sha(self):
         tensors = [type("T", (), {"name": "blk.23.attn_output.weight"})()]
         sA = {"trial_runtime": "rt-A", "trunk_path": str(self.trunk),

@@ -46,6 +46,8 @@ for a,b,s in BINARY:
 
 def propagate(v):
     """Force binary neighbors and count constraints; return False on conflict."""
+    for n,val in v.items():
+        if n in FIXED and val!=FIXED[n]: return False
     changed = True
     stack = [n for n in v]
     while changed:

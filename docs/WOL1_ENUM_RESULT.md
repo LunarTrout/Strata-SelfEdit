@@ -8,6 +8,11 @@ Method: CSP propagation over all web_of_lies statements (`tools/wol1_enum2.py`, 
 - Raymond=yes is DERIVED from constraints (Vina↔Raymond, Kandi↔count(Willian,Orin,Melinda), …), not substituted.
 - => Hypothesis of `dc1f5f1` CONFIRMED: Sherrie=no is determinable via multi-hop propagation; the wrong traces (`yes`/`unknown`) are propagation failures, not genuine ambiguity.
 
+## web_of_lies family determinability map (both cases)
+- web_of_lies-0 (location-based, `tools/wol0_enum.py`): 1 consistent assignment; asked triple UNIQUE `(no,no,no)` = target. Fully determined.
+- web_of_lies-1: 65536 assignments (16 free people); asked triple UNIQUE `(no,yes,no)` = target.
+- => BOTH dev cases are fully logical/determinable; neither admits genuine unknown. Confirms FAIL is a propagation failure, and WOL0 is not unknown-protection. (Fixed a FIXED-var propagation bug that briefly yielded a spurious 2nd wol0 model.)
+
 ## Available ternary dev-case with true unknown
 - NONE in bbeh-hard: web_of_lies-1 is fully determined (above); web_of_lies-0 is binary yes/no (no unknown option). WOL0 without unknown is not such protection.
 

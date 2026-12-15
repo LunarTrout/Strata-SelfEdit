@@ -36,3 +36,12 @@ clean DRAIN/EOF/code0. **Not** production, not donor for promotion, not A1.
 `CB484_TRUSTED_DORMANT_TERMINAL_LINK_STATIC_ACCEPTANCE_OK` — all four SHAs match owner-stated values; BUILD_IDENTITY
 and ninja log are internally consistent with the stated scope and `LINK_EXITED_NO_ENGINE_RUN` / `approval_to_run=false`.
 Static acceptance complete; no rebuild, no run, no GPU. The DEV OFF on a free V100 awaits Vlad's separate GO.
+
+## Static inventory of the prep dir (read-only)
+
+The prep dir holds 12 files (owner listed 3). Notable: `expected_prompt.u32le` = **1408 B = 352 × 4**, which
+independently confirms the **352 IDs** scope from the binary artifact (matches `local_wol0.py`'s
+`struct.unpack("<352I")` and owner's "352 IDs"). Also present: `prereg.json` (`AC6B3D10…`, source_sha referenced by
+`local_wol0.py`), `expected_gen.txt` (`2B16BA48…`), `generate.cpp` (`9030FB73…`), `native-local-wol0.patch`
+(`615B0018…`), `test_local_wol0.py` (`E9B60413…`), `link-local-research.cmd/.py`, `native_build.once`. The three
+owner-listed SHAs (BUILD_IDENTITY, ninja-build.log, local_wol0.py) match exactly.

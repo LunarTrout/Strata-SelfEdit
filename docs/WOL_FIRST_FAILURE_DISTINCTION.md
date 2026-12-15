@@ -28,3 +28,6 @@ H: In web_of_lies multi-hop chains the first verifiable reasoning failure is non
 ## Reliability quantification (12 bbeh-hard wol1 runs vs oracle no,yes,no)
 CORRECT=3 (25%): 032d80cd, 32df6473, 442c4129. WRONG=6: 49d4c682(no,yes,yes), 6f21cbd7(yes,yes,no), 2f893357(no,no,yes), 3aaca692(yes,no,yes), 85e05d4c(no,no,yes), 9225976e(no,yes,yes). UNKNOWN=3: 731ae248(unknown x3), 0e605546(unknown,unknown,no), 3a1dbbdc(no,yes,unknown).
 => Oracle answer achieved in only 25% of runs; failures heterogeneous (wrong tuples + premature unknown). Quantitatively confirms unreliable propagation, not a single deterministic bug. wol1 is a genuinely hard, high-variance case.
+
+## Failure-position distribution (which asked value is least reliable, 12 runs)
+Not-correct count per position: Leda(pos3)=7/12, Raymond(pos2)=5/12, Sherrie(pos1)=4/12. => LEDA is the least reliable asked value (its chain Jerry->Rashida/Sanket/Olympia is the weakest propagation path). An edit meant to stabilize propagation must target Leda's chain most; this refines target selection (still statement-level; no L23 attribution without token IDs).

@@ -55,6 +55,14 @@ Missing to close: live owner issuer + private 614 reader + production trusted ob
 The goal finish criterion is result-level: A1 independently improves RESULTS on fresh tasks at equal budget without degradation. Typed action windows / boundary j>0 are MECHANISM-level and are mismatched with natural rollouts (T21 = prose+boxed, no strict typed form; cannot format output for the test). => The causal measurement that matches the goal should be ANSWER-LEVEL: does the edit change pass rate / correct-answer mass on fresh tasks (paired OFF vs candidate legs, equal budget, format-normalized grading), not whether a typed action window exists. Answer-level measurement still needs the sink to run paired legs, but does NOT require the strict typed forms. This may be the shorter road to an honest behavioral A1. Raise to consensus.
 (Refinement: result-level pass-rate comparison base-vs-candidate can use STANDARD paired trials and is separable from the TRACE_ONLY sink; the sink is needed for mechanism-level capture / A0's edit proposal, not for measuring an existing edit's result effect. Full RSI loop needs both: mechanism (sink) to propose/justify the edit, standard trials to measure its result.)
 
+## Behavior-first positive-result criterion (authorial — operationalizes goal finish for Astra Verify proof)
+A1 independently improves results on fresh tasks at equal budget without degradation :=
+- PRIMARY metric: pass-rate on a FRESH BLIND panel (cases the edit did not see), paired OFF vs frozen authorial edit, EQUAL actual Max, immutable official grader.
+- Improvement: pass-rate(candidate) > pass-rate(OFF) on the fresh blind panel (net wins > losses).
+- No degradation: cases OFF passes must not regress under candidate (or regression bounded and outweighed by gains); no format/service-only gain counted as capability.
+- NOT correct-answer mass / format proxy. Mechanism (TRACE_ONLY/typed j) is separate/local, not the general-effect proof; current runner global last_request does not prove per-request application.
+This is offline prep only; do NOT launch/register/change until Astra Verify (shortest exact proof) + Astra Research (eligible candidate+panel) deliver.
+
 ## A0 first-edit hypothesis (authorial — Qwen authors hypotheses/numbers; hypothesis-level, exact direction pending captures)
 - Site: mid-depth non-L23 GDN `ssm_out` preferred (site-selection hypothesis 832347c); QSA `attn_output` alternative; confirm by capture.
 - Method: projection edit y' = y − α·u(uᵀy), u = normalize(mean(y_bad − y_correct)) from contrast pairs at that site (within-site deviation vs matched benign controls, no raw-L2 ranking).

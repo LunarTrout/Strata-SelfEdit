@@ -55,6 +55,13 @@ Missing to close: live owner issuer + private 614 reader + production trusted ob
 The goal finish criterion is result-level: A1 independently improves RESULTS on fresh tasks at equal budget without degradation. Typed action windows / boundary j>0 are MECHANISM-level and are mismatched with natural rollouts (T21 = prose+boxed, no strict typed form; cannot format output for the test). => The causal measurement that matches the goal should be ANSWER-LEVEL: does the edit change pass rate / correct-answer mass on fresh tasks (paired OFF vs candidate legs, equal budget, format-normalized grading), not whether a typed action window exists. Answer-level measurement still needs the sink to run paired legs, but does NOT require the strict typed forms. This may be the shorter road to an honest behavioral A1. Raise to consensus.
 (Refinement: result-level pass-rate comparison base-vs-candidate can use STANDARD paired trials and is separable from the TRACE_ONLY sink; the sink is needed for mechanism-level capture / A0's edit proposal, not for measuring an existing edit's result effect. Full RSI loop needs both: mechanism (sink) to propose/justify the edit, standard trials to measure its result.)
 
+## A0 first-edit hypothesis (authorial — Qwen authors hypotheses/numbers; hypothesis-level, exact direction pending captures)
+- Site: mid-depth non-L23 GDN `ssm_out` preferred (site-selection hypothesis 832347c); QSA `attn_output` alternative; confirm by capture.
+- Method: projection edit y' = y − α·u(uᵀy), u = normalize(mean(y_bad − y_correct)) from contrast pairs at that site (within-site deviation vs matched benign controls, no raw-L2 ranking).
+- Alpha: swept on TRAIN set (not test); sign per task.
+- Result-level effect measured via STANDARD paired trials (pass rate / correct-answer mass on fresh tasks, equal budget, format-normalized grading) — separable from the TRACE_ONLY sink.
+- Exact direction vector pending captures (need sink/engine); this hypothesis is site+method level until then. A0 proposes; comparison-passing A1 gets blind test + right to propose A2.
+
 ## EXECUTE WHEN GATE OPENS (TRACE_ONLY OFF first)
 - Immutable 614-token Max shell, budget 40k/30k+10k; OFF only (no weights/ON/sham in first experiment).
 - Produce NativeCommittedTrace (committed_emitted_ids); independent checker finds exact action boundary j>0 (first substantive wrong action vs oracle 35).

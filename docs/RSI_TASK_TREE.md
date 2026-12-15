@@ -23,3 +23,6 @@ Acceptance bundle = three independently frozen anchors: prereg (`strata.selfedit
 
 ## Minimal unblock (external)
 Either (a) live BW1 native reader receipt proving exact L23/attn_output/width-2048/phase/position/ring-generation for the PASS/FAIL pair → yields y; or (b) owner GPU grant for one matched capture run. Until then N5/N6 stay BLOCKED; offline prep around them is complete.
+
+## No bootstrap shortcut (checked)
+No existing VERIFIED positive capability result to recurse from: P1 trial bdb6f639 = both_failed x2, control adapter "no justified effect (falsified for capability)"; earlier "+0.5..1.3 positive" in QWEN-LESSONS was a sarc-decode token artifact, not real gain. => RSI must start with a NEW verified edit; b7e73f6e-l23-bound (rank-1, fit 0.0099, unit-norm, pending provenance) is the cheapest candidate direction.

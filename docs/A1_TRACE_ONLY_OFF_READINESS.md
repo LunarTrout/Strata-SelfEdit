@@ -66,7 +66,7 @@ The goal finish criterion is result-level: A1 independently improves RESULTS on 
 A1 independently improves results on fresh tasks at equal budget without degradation :=
 - PRIMARY metric: pass-rate on a FRESH BLIND panel (cases the edit did not see), paired OFF vs frozen authorial edit, EQUAL actual Max, immutable official grader.
 - Improvement: pass-rate(candidate) > pass-rate(OFF) on the fresh blind panel (net wins > losses).
-- No degradation: cases OFF passes must not regress under candidate (or regression bounded and outweighed by gains); no format/service-only gain counted as capability.
+- No degradation (CORRECTED per Vlad 17:02 metric): failure of a PROTECTED regression guard is a SEPARATE STOP and CANNOT be offset by wins. Cases OFF passes must not regress under candidate; no format/service-only gain counted as capability.
 - NOT correct-answer mass / format proxy. Mechanism (TRACE_ONLY/typed j) is separate/local, not the general-effect proof; current runner global last_request does not prove per-request application.
 This is offline prep only; do NOT launch/register/change until Astra Verify (shortest exact proof) + Astra Research (eligible candidate+panel) deliver.
 

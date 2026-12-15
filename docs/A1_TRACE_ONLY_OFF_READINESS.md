@@ -55,6 +55,15 @@ Missing to close: live owner issuer + private 614 reader + production trusted ob
 The goal finish criterion is result-level: A1 independently improves RESULTS on fresh tasks at equal budget without degradation. Typed action windows / boundary j>0 are MECHANISM-level and are mismatched with natural rollouts (T21 = prose+boxed, no strict typed form; cannot format output for the test). => The causal measurement that matches the goal should be ANSWER-LEVEL: does the edit change pass rate / correct-answer mass on fresh tasks (paired OFF vs candidate legs, equal budget, format-normalized grading), not whether a typed action window exists. Answer-level measurement still needs the sink to run paired legs, but does NOT require the strict typed forms. This may be the shorter road to an honest behavioral A1. Raise to consensus.
 (Refinement: result-level pass-rate comparison base-vs-candidate can use STANDARD paired trials and is separable from the TRACE_ONLY sink; the sink is needed for mechanism-level capture / A0's edit proposal, not for measuring an existing edit's result effect. Full RSI loop needs both: mechanism (sink) to propose/justify the edit, standard trials to measure its result.)
 
+## Matching criterion for general prefill anchor + independent control (authorial, fixed in advance per Vlad donor-only priority)
+Hypothesis: TRANSFERABLE PREFILL SIGNATURE (not first-failure localization). Donor-only, not full TRACE_ONLY 614.
+- Donor train: >=2 PRESELECTED DISTINCT natural PASS/FAIL pairs under SAME budget+grader. Identical prefill state with different late outcomes is NOT a contrast (must be distinct natural pairs).
+- Anchor: u = normalize(mean(y_PASS - y_FAIL)) at the non-L23 prefill site (per pair; combined across the >=2 pairs). NO sign-per-task (u<->-u leaves y-alpha*u(u^T y) unchanged).
+- Matching: for a new case's prefill activation y at the site, projection p = u^T y; pre-registered threshold separates PASS from FAIL as in donor train.
+- Independent control (pre-registered BEFORE candidate result): positive control (known PASS must match) AND negative control (known FAIL / neutral must not match). Both checked in advance.
+- Falsification: if anchor does not separate the donor pairs, or either control fails, hypothesis rejected -> back to NO_ELIGIBLE_EDIT.
+- Stock D2H mode is NOT proof (loose row/no request binding, SHA host IDs, digest logits not activation, can force-write OFF). Astra minimal source patch: one preselected non-L23 prefill row, exact consumed bytes + site/position/chunk, checked cold reset + actual device already-OFF, private clean terminal; no new cap/P01/614, no launch. Capability later separately on fresh Max with guard.
+
 ## Minimal capture spec to derive u/alpha (bridges NO_ELIGIBLE_EDIT -> eligible edit once end-to-end path delivers captures)
 - Site: mid-depth non-L23 GDN `ssm_out` (confirm by capture); projection input->output widths per verified metadata.
 - Data needed: (bad, correct) activation pairs at that site for a TRAIN-set case with known oracle — vectors y_bad, y_correct (not answers; internal activations).

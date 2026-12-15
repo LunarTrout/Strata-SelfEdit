@@ -16,6 +16,16 @@ Status: **PLANNED ONLY**. Gated on separate admission + runnable capture (both a
 3. Only AFTER a reproduced boundary: separate activation measurement in the needed decode window, or proven exact replay; THEN ON/sham/rollback as paired arms with mirror check on a distinct unchanged PASS control.
 - Exact oracle: registered answer 35 (manifest); grading exact, format-normalized, no meta/format credit.
 
+## Closed one-shot sink — build target (per Vlad, both Astras)
+TRACE_ONLY OFF is priority but runnable path ABSENT. Required sink properties:
+- **Process identity** bound to the run (not a global/shared handle).
+- **Exact request/OFF** pinned (the immutable 614-ID Max stimulus; no substitution).
+- **Native T + DONE/DRAIN** captured (committed native IDs/chunks through completion/drain).
+- **No reuse / HOLD / recovery** — strictly one-shot.
+- Stock trace v2 gap: it sees input + native T, but requires separate permission at startup and returns raw outward → insufficient; the closed sink must not expose raw externally.
+- Budget: 40k total / 30k reasoning + 10k reserve (NOT the 8192 counting preview). P01 cap=512 unchanged. Trace-buffer overflow → INFRA, do NOT reduce Max.
+- Independent checker then finds exact action boundary j>0 from committed native IDs/chunks; AB/BA global last_request does NOT prove application to a specific request → not A1.
+
 ## Gates (must be satisfied before any run)
 1. Separate admission granted (owner GO for this diagnostic project).
 2. Runnable capture available (Astra Repo real capture path; registered seam, not stub).

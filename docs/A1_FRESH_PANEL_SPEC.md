@@ -4,7 +4,7 @@ Purpose: A1 acceptance = independent improvement on FRESH held-out tasks at equa
 
 ## Proposed panel (dev screening first, then blind)
 - Primary family 1 (hypothesis target, multi-hop propagation): `bbeh23b/web_of_lies-1` (fresh instance of the wol task).
-- Primary family 2 (breadth, logical/determinable): `bbeh23/dyck_languages-0`.
+- Primary family 2 (breadth, logical/determinable): `bbeh23/dyck_languages-0` — VERIFIED determinable by stack simulation: target=11 (Thought 11 drops a `[`; correct stack `[ < [ ({` vs shown `[ < ( {`).
 - Guard (protected regression, separate STOP): `bbeh23/word_sorting-0`.
 - Budget: equal actual Max — configured_total=40000, effective_reason=30000, answer_reserve=10000; immutable official grader; `fresh_replay=true` (no baseline cache).
 

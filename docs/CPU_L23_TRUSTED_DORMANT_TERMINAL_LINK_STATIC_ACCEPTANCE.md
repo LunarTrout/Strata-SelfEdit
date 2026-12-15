@@ -45,3 +45,13 @@ independently confirms the **352 IDs** scope from the binary artifact (matches `
 `local_wol0.py`), `expected_gen.txt` (`2B16BA48…`), `generate.cpp` (`9030FB73…`), `native-local-wol0.patch`
 (`615B0018…`), `test_local_wol0.py` (`E9B60413…`), `link-local-research.cmd/.py`, `native_build.once`. The three
 owner-listed SHAs (BUILD_IDENTITY, ninja-build.log, local_wol0.py) match exactly.
+
+### prereg.json binding (read-only) — fully consistent
+
+`prereg.json` binds consistently across all artifacts: `source_sha=82d57f2e…` **matches** the value `local_wol0.py`
+enforces; `prompt_sha=0238544e…` matches `expected_prompt.u32le`; `request_sha=caff0ac9…` matches BUILD_IDENTITY
+`sha256_gen` and `local_wol0.py` `EXPECTED_GEN`; `native_source_sha=9030fb73…` matches `generate.cpp`. Scope fields:
+`case=web_of_lies-0`, `cap=500`, `row=352`, `ordinal=1`, `prompt_count=352`, `nx=4096`, `ny=2048` (L23 width),
+`hold_id=-1`/`hold_n=-1` (no HOLD), greedy sampling (`temperature=0`, `top_k=20`, `top_p=1.0`, zero penalties).
+Gate fields: `dispatch_authorized=false`, `native_run=false`, `evidence_class=local_research_only_unsigned` — the
+DEV OFF prep is internally consistent and awaits the GO.

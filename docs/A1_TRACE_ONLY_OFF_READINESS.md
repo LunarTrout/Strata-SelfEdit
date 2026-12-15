@@ -41,6 +41,16 @@ Until this owner-check is registered+proven AND a real channel exists, do NOT as
 ## Risk that could change the decision (A1 target viability)
 The byte-boundary checker requires an independently attested typed action window (single exact integer equation for the A1 compound, or strict three-row typed primitive fold). If the natural A1 rollout yields no clean typed action (prose / inline quote / ambiguous / incomplete), it returns INFRA/untyped — NOT NO_TARGET and NOT an approximate cut. => Viability of 614-multistep_arithmetic-0 as an A1 target depends on it actually producing such a certifiable typed window. Verify this (does the natural rollout yield a typed action window?) BEFORE locking it as the A1 target; if not, it is not a valid causal A1 target even with the sink.
 
+## End-to-end host/native path (build target per Vlad — ONE path, not new fixtures)
+Required stages and their mapping to existing verified components / gaps:
+1. **Exact owner scope** → r03 Trace614Flight.begin(owner scope: request/nonce/exact_body_sha/settings_sha/close_id/private_sink) [component exists; needs LIVE owner issuer + registered producer].
+2. **Private transfer same-child, bound DONE** → outer transfer FixtureOuterTransfer (retained-job/sole-reader custody, clean_release closed FIFO, bound DONE) [fixture 6/6 CPU; needs REAL owner issuer + private 614 reader, not fixture].
+3. **cancel/drain/release/durable commit** → NaturalStopFence veto + checked_drain + Release + NTFS durable readback [fixture verified; needs live authority].
+4. **Before launch: separately verify identity and recovery** → process identity (pid/birth/runtime/image) + recovery check [GAP: must be added as a distinct pre-launch verification].
+5. Visible-byte provenance → swift_origin byte-map consumer [raw per-ID spans possible; stock visible-action spans NOT proved; needs production trusted observer pins].
+6. Boundary j>0 → a1_decode_boundary checker [needs authenticated joint decoded byte offsets + typed action window; T21/T5 public shapes currently REJECTED by strict typed checker -> immutable Max unverified].
+Missing to close: live owner issuer + private 614 reader + production trusted observer pins + proved visible-action spans + pre-launch identity/recovery verification + separate GO. Do NOT register/launch until then.
+
 ## EXECUTE WHEN GATE OPENS (TRACE_ONLY OFF first)
 - Immutable 614-token Max shell, budget 40k/30k+10k; OFF only (no weights/ON/sham in first experiment).
 - Produce NativeCommittedTrace (committed_emitted_ids); independent checker finds exact action boundary j>0 (first substantive wrong action vs oracle 35).

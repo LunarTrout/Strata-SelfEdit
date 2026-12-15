@@ -3,7 +3,7 @@
 Source: `Strata_L23_Factored_CPU_Staging_20261215/Strata_L23_Factored_CPU_Compiler_20261215.zip` (`l23_compile.py`). CPU-only; does not start engine/contact Pi/load weights/write leader/submit trial/run bench.
 
 ## Independently verified (this session, CPU)
-`python -B -m unittest -v` → 9 tests OK, incl `test_projector_cannot_be_substituted`, `test_negative_controls`, `test_exact_full_rank4_roundtrip`. NativeFactorSmoke verify-offline.log ends `NATIVE_EXACT_FACTOR_SMOKE_FULL_EXE_LINK_OK_NOT_EXECUTED` (link OK, not run; GPU needs separate owner approval).
+`python -B -m unittest -v` → 9 tests OK, incl `test_projector_cannot_be_substituted`, `test_negative_controls`, `test_exact_full_rank4_roundtrip`. NativeFactorSmoke verify-offline.log ends `NATIVE_EXACT_FACTOR_SMOKE_FULL_EXE_LINK_OK_NOT_EXECUTED` (link OK, not run; GPU needs separate owner approval). Smoke decoder `verify_smoke` independently CPU-verified this session: 3 tests OK (`test_on_off` ranks 0/1/4, `test_wrong_exit_or_false_scope_rejected`, `test_mismatch_and_incomplete`) — accepts correct ON/OFF factor pins, rejects wrong exit/scope/mismatch/incomplete/pin changes.
 
 ## Input format (corrects earlier framing)
 - Edit = FACTORED rank-many update: explicit `lefts` (rows of 2048) + `rights` (rows of 4096), rank ≤ 4, unconditional `blk.23.attn_output.weight` (4096→2048). Policy pins model/runtime/trunk SHA + Frobenius caps.

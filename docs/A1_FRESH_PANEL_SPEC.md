@@ -3,8 +3,10 @@
 Purpose: A1 acceptance = independent improvement on FRESH held-out tasks at equal actual budget, no degradation. Source must be known public benchmark cases the editor has not seen (AGENTS.md: no synthetic). Editor saw only bbeh-hard's 7 cases; `bench/bbeh23.json` (instances `-0`) and `bench/bbeh23b.json` (instances `-1`) are held-out.
 
 ## Proposed panel (dev screening first, then blind)
+- PANEL SIZE REQUIREMENT (corrected per frozen gate + BLIND_PANEL_SIZING.md c1ee96f): the blind phase needs >=2 gaining families AND exact_discordance p<=0.05, which requires >=6 gaining primary cases at 0 losses (exact_discordance(2,0)=0.5>0.05). The earlier 2-primary proposal CANNOT pass the blind gate. Primary panel must carry >=6 held-out cases across >=2 families (+ guard); each tolerated loss adds ~2 more gains.
 - Primary family 1 (hypothesis target, multi-hop propagation): `bbeh23b/web_of_lies-1` (fresh instance of the wol task). Identified: target `no,no,yes` for Delfina/Conception/Willian. Partial trace: Willian↔¬Jim↔¬Jaymie↔¬Conception (asked triple interlinked); full determinability needs robust enumeration of ~70 statements → delegated to consensus/Astras (complex code).
 - Primary family 2 (breadth, logical/determinable): `bbeh23/dyck_languages-0` — VERIFIED determinable by stack simulation: target=11 (Thought 11 drops a `[`; correct stack `[ < [ ({` vs shown `[ < ( {`).
+- Additional primary cases (to reach >=6 across >=2 families): draw further held-out bbeh23/bbeh23b instances the editor has NOT seen (no synthetic); each must have verified determinability before inclusion. Candidate families beyond wol/dyck to be selected by consensus/Astras with oracle verification.
 - Guard (protected regression, separate STOP): `bbeh23/word_sorting-0`.
 - Budget: equal actual Max — configured_total=40000, effective_reason=30000, answer_reserve=10000; immutable official grader; `fresh_replay=true` (no baseline cache).
 

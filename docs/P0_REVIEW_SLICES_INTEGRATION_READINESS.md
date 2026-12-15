@@ -30,3 +30,17 @@ All five slices are review-only consumer slices accepted on synthetic CPU in dis
 (`ecae0ee`, `b9962d2`, `bab6d7a`, `ca3a90e`, `2578884`). None admits a real seeded/native run nor activates
 promotion. The four native-producer dependencies above are owned by Astras and are the precise unblock set for
 live infra; until they land with owner GO, the RSI cycle (A0→A1→A2) cannot be measured on fresh tasks.
+
+## Integration compatibility finding (P0.1 identity × P0.3 ABBA)
+
+Tested in a disposable copy: applying the P0.1 identity-consumer patch then the P0.3 ABBA-runner patch — both
+`git apply` exit 0 (they touch `trials_runner.py` in disjoint regions), but the combined test run diverges:
+`test_p01_actual_entry` 8/8 OK, while `test_abba_native_wire_review` fails with 6 errors. Cause: P0.1 wires a
+strict native-status gate into `build_identity`/`evaluate` (`resolve_native_runtime` → `require_native_status`
+raises "missing loaded expected model"), and the P0.3 ABBA test's fake HTTP status does not emit a native
+loaded-model manifest (it was authored against the pre-P0.1 base). So `evaluate` rejects before dispatch.
+
+**Consequence:** the two slices are not mutually compatible as-is. Integration requires reconciliation — either
+the P0.3 fixture must provide the native loaded-model manifest, or the identity gate must be scoped so ABBA
+screening tests are not blocked by it. This is a concrete authorial/consensus decision for when the slices are
+merged; recorded here so the merge is not attempted blind.

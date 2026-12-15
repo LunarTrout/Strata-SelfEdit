@@ -55,6 +55,13 @@ Missing to close: live owner issuer + private 614 reader + production trusted ob
 The goal finish criterion is result-level: A1 independently improves RESULTS on fresh tasks at equal budget without degradation. Typed action windows / boundary j>0 are MECHANISM-level and are mismatched with natural rollouts (T21 = prose+boxed, no strict typed form; cannot format output for the test). => The causal measurement that matches the goal should be ANSWER-LEVEL: does the edit change pass rate / correct-answer mass on fresh tasks (paired OFF vs candidate legs, equal budget, format-normalized grading), not whether a typed action window exists. Answer-level measurement still needs the sink to run paired legs, but does NOT require the strict typed forms. This may be the shorter road to an honest behavioral A1. Raise to consensus.
 (Refinement: result-level pass-rate comparison base-vs-candidate can use STANDARD paired trials and is separable from the TRACE_ONLY sink; the sink is needed for mechanism-level capture / A0's edit proposal, not for measuring an existing edit's result effect. Full RSI loop needs both: mechanism (sink) to propose/justify the edit, standard trials to measure its result.)
 
+## Minimal capture spec to derive u/alpha (bridges NO_ELIGIBLE_EDIT -> eligible edit once end-to-end path delivers captures)
+- Site: mid-depth non-L23 GDN `ssm_out` (confirm by capture); projection input->output widths per verified metadata.
+- Data needed: (bad, correct) activation pairs at that site for a TRAIN-set case with known oracle — vectors y_bad, y_correct (not answers; internal activations).
+- Derive: u = normalize(mean(y_bad - y_correct)) over >=2 contrast pairs (stabilize direction); alpha swept over a small grid on the SAME train set, pick best pass-rate; sign per task.
+- Falsification: if captured u gives no pass-rate gain on fresh blind panel (or regresses OFF-pass cases), edit rejected -> back to NO_ELIGIBLE_EDIT.
+- This is the minimal readback that would turn NO_ELIGIBLE_EDIT into an eligible edit; it requires the TRACE_ONLY sink / end-to-end path (captures). Do NOT launch/register until delivered.
+
 ## Behavior-first positive-result criterion (authorial — operationalizes goal finish for Astra Verify proof)
 A1 independently improves results on fresh tasks at equal budget without degradation :=
 - PRIMARY metric: pass-rate on a FRESH BLIND panel (cases the edit did not see), paired OFF vs frozen authorial edit, EQUAL actual Max, immutable official grader.

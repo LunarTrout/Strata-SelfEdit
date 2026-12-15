@@ -23,5 +23,10 @@ Sherrie'↔count(Vina',Mike',Oswin')==1; Mike'/Oswin' opposite; Vina'↔Raymond'
   - M1: Mike=T, Oswin=L, Raymond=T, Vina=T, Sherrie=L(no).
   - M2: Mike=T, Oswin=L, Raymond=L, Vina=L, Sherrie=T(yes).
 
+## OFF-trace confirmation (existing data, no GPU)
+- trials/2d90f4c7…/web_of_lies-1.base.json → `<yes, yes, no>`: Sherrie wrong (yes vs no), Raymond correct, Leda correct.
+- trials/5cd02fc7…/web_of_lies-1.base.json → `<yes, no, no>`: Sherrie wrong, Raymond wrong, Leda correct.
+- Both independent runs fail Sherrie (forced `no` by enumeration) => propagation-failure locus is stable; strengthens the L23-propagation hypothesis target.
+
 ## Mechanism distinction (offline demonstration)
 Anchored chain (WOL-1) -> definite answer (no); unanchored identical chain -> must remain unknown. A rank-1 L23 edit that amplifies propagation is safe only if it does NOT force a definite value in the unanchored case. Empirical confirmation still needs direction/alpha (valid origin for y), but the logical distinction is now established on CPU.

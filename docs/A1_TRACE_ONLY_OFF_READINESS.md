@@ -31,6 +31,13 @@ Once TRACE_ONLY OFF yields NativeCommittedTrace.committed_emitted_ids:
 (CORRECTION per Vlad: one detokenize/approx align is INSUFFICIENT to bind visible verifiable action bytes to j. Astra Research is preparing the EXACT binding of visible verifiable action bytes to j in parallel. Use that exact binding, not approx align.)
 (SHA 5a7516d2 r02 patch NOT admitted to live: EOS+STOP ambiguity — stock serial EOS can win against simultaneously raised STOP; final clean does not see stop_req. Astra Repo adding rejection at ambiguous EOS+STOP at native termination; separate owner-check of cancel/closed FIFO/DRAIN/release mandatory. Do NOT register/launch this SHA even if a provider appears.)
 
+## Owner-veto requirements (outer owner-check — bridges to Astra Repo external reception)
+The frozen r03 is INERT: three native STOP checks (NaturalStopFence serial_eos/terminal/seal) are NEGATIVE EVIDENCE only, not owner consent. The outer owner-check (outer_owner_issue_cancel_fence_and_exact_drain_release, currently NOT_REGISTERED_NOT_PROVEN) must prove:
+1. Late cancel honored as VETO even after native STOP/EOS (owner cancellation at the independent retained FIFO drain/release boundary overrides the sticky serial STOP).
+2. Closed same-child FIFO: no reuse / HOLD / recovery; one-shot.
+3. Exact T/DONE/drain/release sequence with clean FIFO release + private durable bytes readback before broker terminal.
+Until this owner-check is registered+proven AND a real channel exists, do NOT ask GO / register / launch.
+
 ## EXECUTE WHEN GATE OPENS (TRACE_ONLY OFF first)
 - Immutable 614-token Max shell, budget 40k/30k+10k; OFF only (no weights/ON/sham in first experiment).
 - Produce NativeCommittedTrace (committed_emitted_ids); independent checker finds exact action boundary j>0 (first substantive wrong action vs oracle 35).

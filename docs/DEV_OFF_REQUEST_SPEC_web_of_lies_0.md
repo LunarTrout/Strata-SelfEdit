@@ -54,11 +54,13 @@ are the actual renderer.)
 - If `cap=500` truncates reasoning/answer, that is **truncated/INFRA**, not a logical FAIL.
 - Old E163 raw x/y do not give proof of a committed row; do not port guards from them.
 
-## Expected failure mode
+## Expected failure mode (DEV smoke — possible, not proven)
 
-- Decode yields a wrong yes/no triple (≠ `no, no, no`). Per prior analysis the error is localized in **decode**,
-  not prefill. An honest OFF run records the actual triple + per-token decode behaviour at the answer ordinals so
-  the later frozen edit can be compared PASS/FAIL at equal budget on this same request.
+- Owner status: web_of_lies-0 is accepted as a **DEV smoke**, not a proven failure. The *possible* failure mode
+  is decode yielding a wrong yes/no triple (≠ `no, no, no`); per prior analysis any error would localize in
+  **decode**, not prefill. The honest OFF run records the actual triple + per-token decode behaviour so the later
+  frozen edit is compared PASS/FAIL at equal budget on this same request — the smoke establishes the baseline,
+  it does not assert the case fails.
 
 ## Status
 

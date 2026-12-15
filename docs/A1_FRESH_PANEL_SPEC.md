@@ -15,5 +15,8 @@ Purpose: A1 acceptance = independent improvement on FRESH held-out tasks at equa
 - blind phase: needs ≥2 gaining families + frozen significance threshold (0 < p ≤ .05); primary arms must include both OFF/candidate orders.
 - Protected-guard failure = separate STOP (BLOCKED_PROTECTED_GUARD), not a capability claim.
 
+## Available held-out inventory (panel-building basis)
+`bench/bbeh23.json` (instances `-0`) and `bench/bbeh23b.json` (instances `-1`) each hold 23 cases, one per family => 46 held-out cases across 23 families: boardgame_qa, boolean_expressions, buggy_tables, causal_understanding, disambiguation_qa, dyck_languages, geometric_shapes, hyperbaton, linguini, movie_recommendation, multistep_arithmetic, nycc, object_counting, object_properties, sarc_triples, shuffled_objects, spatial_reasoning, sportqa, temporal_sequence, time_arithmetic, web_of_lies, word_sorting, zebra_puzzles. The >=6-primary panel across >=2 families is drawable from determinable families; prefer families NOT among bbeh-hard's 7 editor-seen cases for freshness. Each included case needs verified determinability (oracle) before inclusion — complex enumeration delegated to consensus/Astras.
+
 ## Status
 Spec prepared offline. Actual run requires owner GPU grant / live BW1 native receipts (a1_l23_check validates native receipts via behavior_receipt_gate). This panel is the ready target for the A1 comparison once direction/alpha exist.

@@ -1,0 +1,18 @@
+# First ANSWER-field failure vs first REASONING failure (Qwen next, per 00_READ_FIRST.md)
+
+Oracle: hard-original unique (no,yes,no); bbeh23b exposed-dev unique (no,no,yes) DEV. Question order Sherrie,Raymond,Leda.
+
+## Trace 2d90f4c7 `<yes,yes,no>`
+- First ANSWER-field failure: position 1 = Sherrie (yes vs oracle no). Raymond/Leda correct.
+- First verifiable REASONING failure: Kandi step — "Orin/Melinda: exactly one true" contradicts Orin<->Melinda equality (count must be in {0,2}). BUT downstream conclusion Kandi=true is CORRECT (Willian=T forces total in {1,3} => Kandi true regardless). Harmless here.
+- The Sherrie answer failure comes from a SEPARATE later reasoning error: Sherrie step sums Vina(true)+exactly-one({Mike,Oswin}) as "exactly one" (count 2 treated as 1) => Sherrie yes (wrong).
+
+## Trace 5cd02fc7 `<yes,no,no>`
+- First ANSWER-field failure: position 1 = Sherrie (yes vs no); position 2 = Raymond (no vs yes). 
+- First verifiable REASONING failure: SAME Kandi-step equality error (Orin/Melinda not collapsed), but here it flips the outcome: total counted as 2 => Kandi lies => Raymond no (wrong) => cascades Vina=no => Sherrie count=1 => Sherrie yes.
+
+## Difference in actual statements
+Both traces make the identical statement-level error at Kandi (mutual pair Orin<->Melinda treated as contributing exactly 1 instead of in {0,2}). The difference is downstream relevance: trace1's Kandi error is harmless (asked values don't depend on that count), trace2's flips Raymond. Trace1's Sherrie answer failure has a DIFFERENT cause (Vina-not-added at Sherrie step), so same wrong final element != same first reasoning cause (confirms Vlad).
+
+## ONE falsifiable author hypothesis (statement-level; NOT attributed to L23 — no exact token IDs; no dose/held-out authoring)
+H: In web_of_lies multi-hop chains the first verifiable reasoning failure is non-collapse of mutual-equality pairs (X<->Y) into count in {0,2} before summing with the rest; an asked value is wrong only when it depends on that count (trace2 Kandi->Raymond), and correct otherwise (trace1). Falsifiable: refuted if any trace that gets an asked value wrong does NOT make this equality-collapse error at the outcome-determining step, or if the oracle shows asked values independent of such counts. NO_TARGET not selected — the failure mode is present in both traces.
